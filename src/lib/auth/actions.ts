@@ -41,21 +41,24 @@ export async function signInAction(
     return { error: GENERIC };
   }
 
-  // const { data: profile } = await supabase
-  //   .from("profiles")
-  //   .select("status")
-  //   .eq("id", data.user.id) 
-  //   .single();
-  // if (profile?.status !== "active") {
-  //   await supabase.auth.signOut(); j
-  //   return { error: GENERIC };
-  // }
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("status")
+    .eq("id", data.user.id) 
+    .single();
+  if (profile?.status !== "active") {
+    await supabase.auth.signOut(); 
+    return { error: GENERIC };
+  }
 
   const target = safeNext(next); 
   // Only honour `next` if it belongs to this role's area
   return {
     redirectTo:
-      target && target.startsWith(roleHome[role]) ? target : roleHome[role],
+     target &&
+      (target === roleHome[role] || target.startsWith(roleHome[role] + "/"))
+        ? target
+        : roleHome[role],
   };
 }
 

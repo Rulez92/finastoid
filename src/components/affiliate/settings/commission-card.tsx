@@ -215,7 +215,7 @@ export function CommissionCard({
                         />
                         <span
                           className={
-                            "mt-1.5 max-w-full truncate font-sans  " +
+                            "mt-1.5 max-w-full font-sans text-[9px] tracking-tight sm:text-[12px] " +
                             (isCurrent
                               ? "font-semibold text-aff-gold-300"
                               : "text-aff-cream-50/65")

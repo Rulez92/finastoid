@@ -84,7 +84,7 @@ export default async function StockistRequestsPage() {
               <div className="min-w-0">
                 <h1 className="break-words font-display text-[24px] font-semibold leading-tight text-aff-cream-50 sm:text-[30px]">
                   Affiliate{" "}
-                  <span className="bg-gradient-to-r from-aff-gold-600 via-aff-gold-300 to-aff-gold-500 bg-clip-text text-transparent">
+                  <span className="inline-block pb-1 bg-gradient-to-r from-aff-gold-600 via-aff-gold-300 to-aff-gold-500 bg-clip-text text-transparent">
                     Requests
                   </span>
                 </h1>

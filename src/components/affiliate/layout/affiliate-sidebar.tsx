@@ -256,6 +256,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronLeft, LogOut, X } from "lucide-react";
 import { motion } from "motion/react";
+import { useFormStatus } from "react-dom";
 import { cn } from "@/lib/utils";
 import { signOutAction } from "@/lib/auth/actions";
 import { affiliateNav, isNavActive } from "./affiliate-nav";
@@ -263,6 +264,34 @@ import { affiliateNav, isNavActive } from "./affiliate-nav";
 // Affiliate sidebar: logo, nav list, sign out pinned to the bottom.
 // onNavigate closes the mobile drawer when a link (or the close button)
 // is tapped. Colors come from the aff-* tokens in globals.css.
+function SignOutButton({ collapsed }: { collapsed: boolean }) {
+  const { pending } = useFormStatus();
+  return (
+    <>
+      <button
+        type="submit"
+        disabled={pending}
+        title={collapsed ? "Sign out" : undefined}
+        className={cn(
+          "flex w-full cursor-pointer items-center gap-3.5 rounded-xl px-3.5 py-2.5 font-sans text-[14px] text-aff-cream-50/75 transition-colors hover:bg-aff-cream-50/5 hover:text-aff-gold-300 disabled:opacity-60",
+          collapsed && "lg:justify-center lg:gap-0 lg:px-0",
+        )}
+      >
+        <LogOut className="h-[18px] w-[18px]" strokeWidth={1.6} />
+        <span className={cn(collapsed && "lg:hidden")}>Sign out</span>
+      </button>
+
+      {pending && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-aff-green-950/90 backdrop-blur-sm">
+          <p className="font-sans text-[14px] text-aff-gold-300">
+            Signing out...
+          </p>
+        </div>
+      )}
+    </>
+  );
+}
+
 
 export function AffiliateSidebar({
   onNavigate,
@@ -446,17 +475,7 @@ export function AffiliateSidebar({
             whileTap={{ scale: 0.97 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
           >
-            <button
-              type="submit"
-              title={collapsed ? "Sign out" : undefined}
-              className={cn(
-                "flex w-full cursor-pointer items-center gap-3.5 rounded-xl px-3.5 py-2.5 font-sans text-[14px] text-aff-cream-50/75 transition-colors hover:bg-aff-cream-50/5 hover:text-aff-gold-300",
-                collapsed && "lg:justify-center lg:gap-0 lg:px-0",
-              )}
-            >
-              <LogOut className="h-[18px] w-[18px]" strokeWidth={1.6} />
-              <span className={cn(collapsed && "lg:hidden")}>Sign out</span>
-            </button>
+                         <SignOutButton collapsed={collapsed} />
           </motion.div>
         </form>
       </div>

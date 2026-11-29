@@ -11,6 +11,7 @@ import {
   BarChart3,
   type LucideIcon,
   Megaphone,
+  Banknote,
 } from "lucide-react";
 
 export type AdminNavItem = { label: string; href: string; icon: LucideIcon };
@@ -23,7 +24,12 @@ export const adminNav: AdminNavItem[] = [
   { label: "Affiliates", href: "/admin/affiliates", icon: Users },
   { label: "Orders", href: "/admin/orders", icon: ShoppingCart },
   { label: "Inventory", href: "/admin/inventory", icon: Boxes },
-  { label: "Commissions & Payouts", href: "/admin/payouts", icon: Wallet },
+   { label: "Affiliate  Payouts", href: "/admin/payouts", icon: Wallet },
+  {
+    label: "Stockist Payouts",
+    href: "/admin/stockist-payouts",
+    icon: Banknote,
+  },
   { label: "Requests", href: "/admin/requests", icon: Inbox },
   { label: "Announcement", href: "/admin/announcement", icon: Megaphone },
 ];

@@ -36,6 +36,7 @@ export type MyRequest = {
   affiliateName: string;
   affiliateEmail: string;
   description: string;
+   affiliatePhone: string | null;
   adminNote: string | null;
   createdAt: string;
   reviewedAt: string | null;
@@ -62,6 +63,7 @@ export async function getMyRequests(): Promise<MyRequest[]> {
     status: row.status,
     affiliateName: row.affiliate_name ?? "",
     affiliateEmail: row.affiliate_email ?? "",
+      affiliatePhone: row.affiliate_phone ?? null,
     description: row.description ?? "",
     adminNote: row.admin_note ?? null,
     createdAt: row.created_at,

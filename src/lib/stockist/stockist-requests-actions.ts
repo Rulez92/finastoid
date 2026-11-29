@@ -16,6 +16,7 @@
 // WHO is asking.
 
 import { z } from "zod";
+import { isValidPhoneNumber } from "libphonenumber-js";
 import { revalidatePath } from "next/cache";
 import { requireRole } from "@/lib/auth/server";
 import { createClient } from "@/lib/supabase/server"; // adjust to your server client helper
@@ -37,6 +38,10 @@ const submitSchema = z.object({
     .min(1, "Enter the affiliate's email")
     .max(254, "That email is too long")
     .email("Enter a valid email address"),
+  affiliatePhone: z
+    .string()
+    .trim()
+    .refine((v) => isValidPhoneNumber(v), "Enter a valid phone number"),
   description: z
     .string()
     .trim()
@@ -84,6 +89,7 @@ export async function submitStockistRequest(
   const { data, error } = await supabase.rpc("submit_stockist_request", {
     p_affiliate_name: parsed.data.affiliateName,
     p_affiliate_email: parsed.data.affiliateEmail,
+    p_affiliate_phone: parsed.data.affiliatePhone,
     p_description: parsed.data.description,
   });
 
