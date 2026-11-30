@@ -245,14 +245,14 @@ export function AdminShell({
                 <p className="hidden font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-aff-gold-600 sm:block">
                   Admin
                 </p>
-                <h1 className="truncate font-display text-[20px] font-semibold leading-tight tracking-tight text-aff-green-900 sm:text-[22px]">
+                <h1 className="line-clamp-2 font-display text-[16px] font-semibold leading-tight tracking-tight text-aff-green-900 sm:line-clamp-1 sm:text-[22px]">
                   {title}
                 </h1>
               </div>
             </div>
 
-            <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-              <CurrencyMenu />
+           <div className="flex shrink-0 items-center gap-1 sm:gap-3">
+  <CurrencyMenu />
               <NotificationBell />
 
               <span
