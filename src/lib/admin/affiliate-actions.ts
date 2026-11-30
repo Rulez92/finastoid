@@ -201,14 +201,53 @@ export async function inviteAffiliateUser(
   // Service-role client ONLY for Auth Admin calls.
   const admin = createAdminClient();
 
+  // TEMP DIAGNOSTIC: remove after debugging
+  const probe = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      from: "Finasto <noreply@finasto.id>",
+      to: affiliate.email,
+      subject: "SMTP probe",
+      html: "<p>probe</p>",
+    }),
+  });
+  console.log("[resend probe]", probe.status, await probe.text());
+  // END TEMP DIAGNOSTIC
+
+  // const { data: invited, error: inviteError } =
+  //   await admin.auth.admin.inviteUserByEmail(affiliate.email, {
+  //     data: { name: affiliate.name }, // display only, never trusted for access
+  //     //   redirectTo: `${process.env.NEXT_PUBLIC_SITE_URL}/auth/confirm`,
+  //     redirectTo: `${process.env.NEXT_PUBLIC_SITE_URL}/auth/accept`,
+  //   });
+
+  // if (inviteError || !invited.user) {
+  //   return {
+  //     success: false,
+  //     error: `Invite could not be sent: ${inviteError?.message}`,
+  //   };
+  // }
+
+    const redirectTo = `${process.env.NEXT_PUBLIC_SITE_URL}/auth/accept`;
+  console.log("[invite] sending to:", affiliate.email, "redirectTo:", redirectTo);
+
   const { data: invited, error: inviteError } =
     await admin.auth.admin.inviteUserByEmail(affiliate.email, {
       data: { name: affiliate.name }, // display only, never trusted for access
-      //   redirectTo: `${process.env.NEXT_PUBLIC_SITE_URL}/auth/confirm`,
-      redirectTo: `${process.env.NEXT_PUBLIC_SITE_URL}/auth/accept`,
+      redirectTo,
     });
 
   if (inviteError || !invited.user) {
+    console.error("[invite] FAILED", {
+      message: inviteError?.message,
+      status: inviteError?.status,
+      code: inviteError?.code,
+      name: inviteError?.name,
+    });
     return {
       success: false,
       error: `Invite could not be sent: ${inviteError?.message}`,

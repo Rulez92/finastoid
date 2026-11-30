@@ -10,6 +10,7 @@
 // product_country_prices. Until these tables exist, every function
 // returns a safe empty result instead of crashing the page.
 
+import { cache } from "react";
 import { requireRole } from "@/lib/auth/server";
 import { createClient } from "@/lib/supabase/server";
 import { getRates } from "@/lib/rates";
@@ -212,7 +213,7 @@ export async function listProducts(params: {
 /* Single product (for the edit form)                                  */
 /* ------------------------------------------------------------------ */
 
-export async function getProductById(
+export const getProductById = cache(async function getProductById(
   id: string,
 ): Promise<ProductDetail | null> {
   await requireRole("admin");
@@ -235,6 +236,7 @@ export async function getProductById(
     `,
     )
     .eq("id", id)
+    .order("position", { referencedTable: "product_images", ascending: true })
     .maybeSingle();
 
   if (error) {
@@ -296,7 +298,7 @@ salePriceIdr: v.sale_price_idr != null ? num(v.sale_price_idr) : null,
     createdAt: data.created_at,
     updatedAt: data.updated_at,
   };
-}
+})
 
 // Used by the create form to catch a duplicate slug before submit, and
 // by the server action as a defensive re-check.
@@ -336,11 +338,14 @@ export type FieldSuggestions = {
 export async function getFieldSuggestions(): Promise<FieldSuggestions> {
   await requireRole("admin");
   const supabase = await createClient();
-  const { data } = await supabase
-    .from("products")
-    .select(
-      "tagline, features, origin, tasting_note, category, product_variants ( name )",
-    );
+  const [{ data }, rates] = await Promise.all([
+    supabase
+      .from("products")
+      .select(
+        "tagline, features, origin, tasting_note, category, product_variants ( name )",
+      ),
+    getRates(),
+  ]);
 
   const uniq = (arr: (string | null | undefined)[]) =>
     Array.from(
@@ -350,7 +355,7 @@ export async function getFieldSuggestions(): Promise<FieldSuggestions> {
   const rows = data ?? [];
   // Only currencies with a fresh rate are offered, so the admin can't pick
   // one the server would refuse to save. USD is always available.
-  const rates = await getRates();
+  // const rates = await getRates();
   const currencies = [
     BASE_CURRENCY,
     ...Object.keys(rates)
@@ -414,7 +419,8 @@ export async function getStorefrontProducts(): Promise<StorefrontProductRow[]> {
     )
     .eq("status", "active")
     .order("featured", { ascending: false })
-    .order("created_at", { ascending: false });
+    .order("created_at", { ascending: false })
+    .order("position", { referencedTable: "product_images", ascending: true });
 
   if (error) {
     if (isMissingTable(error)) return [];

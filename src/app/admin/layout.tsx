@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { requireRole } from "@/lib/auth/server";
 import { AdminShell } from "./admin-shell";
+import { MarketProvider } from "@/components/providers/market-provider";
 
 export const metadata: Metadata = {
   title: "Admin — Finasto",
@@ -15,8 +16,10 @@ export default async function AdminLayout({
   // Authoritative server-side gate for everything under /admin.
   const { user, name } = await requireRole("admin");
   return (
-    <AdminShell name={name} email={user.email ?? ""}>
-      {children}
-    </AdminShell>
+        <MarketProvider canChooseCurrency>
+      <AdminShell name={name} email={user.email ?? ""}>
+        {children}
+      </AdminShell>
+    </MarketProvider>
   );
 }

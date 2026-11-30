@@ -119,6 +119,7 @@ export async function listStockists(params: {
         count: "exact",
       },
     )
+    .neq("status", "deleted")
     .order("updated_at", { ascending: false })
     .range(from, to);
 
@@ -192,6 +193,7 @@ export async function getStockistById(
       "id, name, email, phone, country, region, status, tier_id, profile_id, notes, created_at, updated_at, tier:associate_tiers ( name, commission_percent )",
     )
     .eq("id", id)
+     .neq("status", "deleted")
     .maybeSingle();
 
   if (error) {
@@ -404,7 +406,7 @@ export async function listTiers(): Promise<TierListItem[]> {
       )
       .order("sort_order")
       .order("created_at"),
-    supabase.from("stockists").select("tier_id"),
+        supabase.from("stockists").select("tier_id").neq("status", "deleted"),
   ]);
 
   if (tiers.error) {

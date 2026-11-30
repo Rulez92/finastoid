@@ -39,12 +39,12 @@ export default async function EditStockistPage({
   if (!stockist) notFound();
 
   return (
-    <div className="mx-auto flex max-w-[1100px] flex-col gap-6">
-      <div>
-        <h1 className="font-display text-[28px] leading-tight text-espresso">
+    <div className="mx-auto flex w-full max-w-[1100px] flex-col gap-6">
+      <header className="rounded-2xl border-b-2 border-aff-gold-600 bg-aff-green-900 px-6 py-5 shadow-[0_8px_24px_-12px_rgba(10,33,12,0.45)]">
+        <h2 className="font-display text-[26px] font-semibold leading-tight tracking-tight text-aff-gold-300 sm:text-[28px]">
           Edit Stockist
-        </h1>
-        <p className="mt-1 font-sans text-[14px] text-warm-gray">
+        </h2>
+        <p className="mt-1 font-sans text-[14px] text-cream">
           {stockist.name} · Last updated{" "}
           {new Intl.DateTimeFormat("en-GB", {
             day: "numeric",
@@ -52,7 +52,7 @@ export default async function EditStockistPage({
             year: "numeric",
           }).format(new Date(stockist.updatedAt))}
         </p>
-      </div>
+      </header>
 
       <AssignedAffiliatesPanel
         stockist={stockist}

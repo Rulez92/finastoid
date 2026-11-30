@@ -306,7 +306,7 @@ export function StockistShell({
               <p className="hidden font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-aff-gold-600 sm:block">
                 Stockist
               </p>
-              <h1 className="truncate font-display text-[20px] font-semibold leading-tight tracking-tight text-aff-green-900 sm:text-[22px]">
+              <h1 className="line-clamp-2 font-display text-[17px] font-semibold leading-tight tracking-tight text-aff-green-900 sm:line-clamp-1 sm:text-[22px]">
                 {title}
               </h1>
             </div>
@@ -369,7 +369,7 @@ export function StockistShell({
                 )}
               </div>
             <div className="min-w-0">
-  <p className="max-w-[90px] truncate font-sans text-[13px] leading-tight text-aff-green-900 sm:max-w-[160px]">
+  <p className="hidden max-w-[160px] truncate font-sans text-[13px] leading-tight text-aff-green-900 sm:block">
     {name || "Stockist"}
   </p>
   <p className="hidden max-w-[160px] truncate font-sans text-[11px] leading-tight text-aff-muted sm:block">

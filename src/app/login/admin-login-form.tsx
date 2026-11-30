@@ -76,7 +76,7 @@ export function AdminLoginForm() {
   async function onSubmit(values: Values) {
     setServerError(null);
     try {
-      const result = await signInAction({ ...values, next: "/admin" });
+     const result = await signInAction({ ...values, portal: "admin", next: "/admin" });
            if (result && "error" in result) {
         setServerError(result.error);
         return;

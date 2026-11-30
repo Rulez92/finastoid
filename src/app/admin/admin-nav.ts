@@ -20,7 +20,7 @@ export const adminNav: AdminNavItem[] = [
   { label: "Dashboard", href: "/admin", icon: LayoutDashboard },
   { label: "Products", href: "/admin/products", icon: Package },
   { label: "Stockists", href: "/admin/stockists", icon: Store },
-  { label: "Bulk Orders", href: "/admin/bulk-orders", icon: PackageOpen },
+  // { label: "Bulk Orders", href: "/admin/bulk-orders", icon: PackageOpen },
   { label: "Affiliates", href: "/admin/affiliates", icon: Users },
   { label: "Orders", href: "/admin/orders", icon: ShoppingCart },
   { label: "Inventory", href: "/admin/inventory", icon: Boxes },
@@ -31,7 +31,7 @@ export const adminNav: AdminNavItem[] = [
     icon: Banknote,
   },
   { label: "Requests", href: "/admin/requests", icon: Inbox },
-  { label: "Announcement", href: "/admin/announcement", icon: Megaphone },
+  { label: "Announcements", href: "/admin/announcement", icon: Megaphone },
 ];
 
 export function isNavActive(pathname: string, href: string) {

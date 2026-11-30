@@ -8,7 +8,8 @@ import { isRole, portalEnabled, roleHome } from "./roles";
 const schema = z.object({
   email: z.string().trim().toLowerCase().email().max(254),
   password: z.string().min(1).max(200),
-  next: z.string().optional(),
+   next: z.string().optional(),
+  portal: z.enum(["admin", "user"]).default("user"),
 });
 
 const GENERIC = "Invalid email or password.";
@@ -26,7 +27,7 @@ export async function signInAction(
 ): Promise<{ error: string } | { redirectTo: string }> {
   const parsed = schema.safeParse(input);
   if (!parsed.success) return { error: GENERIC };
-  const { email, password, next } = parsed.data;
+ const { email, password, next, portal } = parsed.data;
 
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signInWithPassword({
@@ -37,6 +38,12 @@ export async function signInAction(
 
   const role = data.user.app_metadata?.role;
   if (!isRole(role) || !portalEnabled[role]) {
+    await supabase.auth.signOut();
+    return { error: GENERIC };
+  }
+
+   // Each login page accepts only its own kind of account
+  if ((role === "admin") !== (portal === "admin")) {
     await supabase.auth.signOut();
     return { error: GENERIC };
   }

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Users } from "lucide-react";
 import {
   listAffiliates,
   type AffiliateStatus,
@@ -58,14 +58,32 @@ export default async function AffiliatesPage({
 
   return (
     <div className="flex flex-col gap-6">
-      <div>
-        <h1 className="font-display text-[28px] leading-tight text-espresso">
-          Affiliates
-        </h1>
-        <p className="mt-1 font-sans text-[14px] text-warm-gray">
-          Add affiliates, optionally assign them to a stockist, and track their
-          status.
-        </p>
+   <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-6">
+      <header className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border-b-2 border-aff-gold-600 bg-aff-green-900 px-6 py-5 shadow-[0_8px_24px_-12px_rgba(10,33,12,0.45)]">
+        <div className="min-w-0">
+          <h2 className="font-display text-[26px] font-semibold leading-tight tracking-tight text-aff-gold-300 sm:text-[28px]">
+            Affiliates
+          </h2>
+          <p className="mt-1 font-sans text-[14px] text-cream">
+            Add affiliates, optionally assign them to a stockist, and track
+            their status.
+          </p>
+        </div>
+
+        <div className="flex items-center gap-3 rounded-2xl border border-aff-gold-600/40 bg-aff-gold-300/10 py-2 pl-4 pr-2">
+          <div className="text-right">
+            <p className="font-sans text-[11px] uppercase tracking-wide text-aff-gold-400/80">
+              Total affiliates
+            </p>
+            <p className="font-display text-[20px] font-semibold leading-tight tabular-nums text-cream">
+              {result.total}
+            </p>
+          </div>
+          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-aff-gold-300 text-aff-green-900">
+            <Users className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
+          </span>
+        </div>
+      </header>
       </div>
 
       <AffiliateFilters
@@ -94,7 +112,7 @@ export default async function AffiliatesPage({
             {result.page > 1 ? (
               <Link
                 href={pageHref(result.page - 1)}
-                className="inline-flex h-9 items-center gap-1 rounded-full border border-border-strong px-4 text-espresso hover:border-copper"
+                className="inline-flex h-9 items-center gap-1 rounded-full border border-aff-border bg-white px-4 text-aff-green-900 transition-colors hover:border-aff-gold-500"
               >
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                 Previous
@@ -103,7 +121,7 @@ export default async function AffiliatesPage({
             {result.page < totalPages ? (
               <Link
                 href={pageHref(result.page + 1)}
-                className="inline-flex h-9 items-center gap-1 rounded-full border border-border-strong px-4 text-espresso hover:border-copper"
+                className="inline-flex h-9 items-center gap-1 rounded-full border border-aff-border bg-white px-4 text-aff-green-900 transition-colors hover:border-aff-gold-500"
               >
                 Next
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />

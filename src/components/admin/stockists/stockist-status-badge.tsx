@@ -24,12 +24,12 @@ const CONFIG: Record<
     bg: "var(--color-cream)",
     color: "var(--color-warm-gray)",
   },
-  //   deleted: {
-  //     label: "Deleted",
-  //     icon: Trash2,
-  //     bg: "color-mix(in srgb, var(--color-disabled) 20%, transparent)",
-  //     color: "var(--color-warm-gray)",
-  //   },
+    // deleted: {
+    //   label: "Deleted",
+    //   icon: Trash2,
+    //   bg: "color-mix(in srgb, var(--color-disabled) 20%, transparent)",
+    //   color: "var(--color-warm-gray)",
+    // },
 };
 
 export function StockistStatusBadge({ status }: { status: StockistStatus }) {
