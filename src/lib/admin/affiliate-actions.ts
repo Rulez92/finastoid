@@ -215,7 +215,7 @@ export async function inviteAffiliateUser(
       html: "<p>probe</p>",
     }),
   });
-  console.log("[resend probe]", probe.status, await probe.text());
+  // console.log("[resend probe]", probe.status, await probe.text());
   // END TEMP DIAGNOSTIC
 
   // const { data: invited, error: inviteError } =
@@ -233,7 +233,7 @@ export async function inviteAffiliateUser(
   // }
 
     const redirectTo = `${process.env.NEXT_PUBLIC_SITE_URL}/auth/accept`;
-  console.log("[invite] sending to:", affiliate.email, "redirectTo:", redirectTo);
+  // console.log("[invite] sending to:", affiliate.email, "redirectTo:", redirectTo);
 
   const { data: invited, error: inviteError } =
     await admin.auth.admin.inviteUserByEmail(affiliate.email, {
@@ -242,12 +242,12 @@ export async function inviteAffiliateUser(
     });
 
   if (inviteError || !invited.user) {
-    console.error("[invite] FAILED", {
-      message: inviteError?.message,
-      status: inviteError?.status,
-      code: inviteError?.code,
-      name: inviteError?.name,
-    });
+    // console.error("[invite] FAILED", {
+    //   message: inviteError?.message,
+    //   status: inviteError?.status,
+    //   code: inviteError?.code,
+    //   name: inviteError?.name,
+    // });
     return {
       success: false,
       error: `Invite could not be sent: ${inviteError?.message}`,

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
@@ -52,7 +53,8 @@ const CONTENT_DELAY = SPLIT_AT + 0.35;
 const PETALS = 12;
 
 export function AdminLoginForm() {
-  const reduce = useReducedMotion();
+    const reduce = useReducedMotion();
+  const router = useRouter();
   const [intro, setIntro] = useState(true);
   const [serverError, setServerError] = useState<string | null>(null);
   const [redirecting, setRedirecting] = useState(false);
@@ -76,12 +78,13 @@ export function AdminLoginForm() {
   async function onSubmit(values: Values) {
     setServerError(null);
     try {
-     const result = await signInAction({ ...values, portal: "admin", next: "/admin" });
-           if (result && "error" in result) {
-        setServerError(result.error);
+      const result = await signInAction({ ...values, portal: "admin", next: "/admin" });
+      if (!result || "error" in result) {
+        setServerError(result?.error ?? "Something went wrong. Please try again.");
         return;
       }
       setRedirecting(true);
+      router.replace(result.redirectTo);
     } catch {
       setServerError("Something went wrong. Please try again.");
     }
@@ -514,9 +517,7 @@ export function AdminLoginForm() {
                         />
                       )}
                       {busy && <Loader2 className="relative h-4 w-4 animate-spin" />}
-                      <span className="relative">
-                        {redirecting ? "Opening dashboard" : "Sign in"}
-                      </span>
+                     <span className="relative">{busy ? "Verifying…" : "Sign in"}</span>
                     </button>
                   </motion.div>
                 </form>
