@@ -372,6 +372,8 @@ export async function createOrder(
 
     const variant = pickCheapestActiveVariant(
       (product.product_variants ?? []) as RawVariant[],
+      Date.now(),
+      orderCurrency,
     );
     if (!variant) {
       return {

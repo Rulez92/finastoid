@@ -369,7 +369,7 @@ export function TopStockists({
   return (
     <RankedCard
       headingId="top-stockists-heading"
-      title="Top stockists"
+      title="Top associates"
       href="/admin/stockists"
       rows={stockists.map((s) => ({
         name: s.name,

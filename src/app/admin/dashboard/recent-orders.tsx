@@ -319,7 +319,7 @@ export function RecentOrders({
                       {row.affiliate ? `via ${row.affiliate}` : "Direct"}
                     </p>
                     {row.stockist && (
-                      <p className="truncate">Stockist: {row.stockist}</p>
+                      <p className="truncate">Associate: {row.stockist}</p>
                     )}
                   </div>
 

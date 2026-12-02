@@ -649,7 +649,7 @@ export default function StockistPayoutActions({
         styles={{ container: { borderRadius: 16 } }}
       >
         <p className="mt-0 text-aff-muted">
-          The stockist will see this reason, and the orders become available to
+          The associate will see this reason, and the orders become available to
           request again.
         </p>
         <Input.TextArea

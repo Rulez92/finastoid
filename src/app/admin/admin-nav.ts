@@ -19,14 +19,14 @@ export type AdminNavItem = { label: string; href: string; icon: LucideIcon };
 export const adminNav: AdminNavItem[] = [
   { label: "Dashboard", href: "/admin", icon: LayoutDashboard },
   { label: "Products", href: "/admin/products", icon: Package },
-  { label: "Stockists", href: "/admin/stockists", icon: Store },
+  { label: "Associates", href: "/admin/stockists", icon: Store },
   // { label: "Bulk Orders", href: "/admin/bulk-orders", icon: PackageOpen },
   { label: "Affiliates", href: "/admin/affiliates", icon: Users },
   { label: "Orders", href: "/admin/orders", icon: ShoppingCart },
   { label: "Inventory", href: "/admin/inventory", icon: Boxes },
-   { label: "Affiliate  Payouts", href: "/admin/payouts", icon: Wallet },
+   { label: "Affiliates  Payouts", href: "/admin/payouts", icon: Wallet },
   {
-    label: "Stockist Payouts",
+    label: "Associates Payouts",
     href: "/admin/stockist-payouts",
     icon: Banknote,
   },

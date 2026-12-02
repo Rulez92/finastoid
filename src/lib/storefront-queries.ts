@@ -38,33 +38,23 @@ async function fetchStorefrontProducts(): Promise<Product[]> {
     const variants = (p.product_variants ?? []).filter(
       (v: any) => v.status === "active",
     );
-   const cheapest = pickCheapestActiveVariant(p.product_variants ?? [], now);
-   
-// const onSale = !!cheapest && isOfferActive(cheapest, now);
+   // Pick the cheapest variant PER CURRENCY — a product can have variants
+   // where different ones are cheapest in USD vs. IDR, since both are
+   // independent fixed admin prices, not one converted from the other.
+   const cheapestUsd = pickCheapestActiveVariant(p.product_variants ?? [], now, "USD");
+   const cheapestIdr = pickCheapestActiveVariant(p.product_variants ?? [], now, "IDR");
 
-// // USD: fixed admin price. IDR: fixed admin price. No conversion.
-// const basePrice = cheapest ? effectivePrice(cheapest, now) : 0;
-// const compareAt: number | undefined = onSale ? Number(cheapest!.price) : undefined;
-// const idrPrice: number | undefined = !cheapest
-//   ? undefined
-//   : onSale && cheapest.sale_price_idr != null
-//     ? Number(cheapest.sale_price_idr)
-//     : cheapest.price_idr != null
-//       ? Number(cheapest.price_idr)
-//       : undefined;
-// const idrCompare: number | undefined =
-//   onSale && cheapest!.price_idr != null ? Number(cheapest!.price_idr) : undefined;
 // USD and IDR are both FIXED admin prices. No conversion. The same helpers
 // are used by checkout, so the price shown is the price charged.
-const basePrice = cheapest ? (priceForCurrency(cheapest, "USD", now) ?? 0) : 0;
-const compareAt: number | undefined = cheapest
-  ? (comparePriceForCurrency(cheapest, "USD", now) ?? undefined)
+const basePrice = cheapestUsd ? (priceForCurrency(cheapestUsd, "USD", now) ?? 0) : 0;
+const compareAt: number | undefined = cheapestUsd
+  ? (comparePriceForCurrency(cheapestUsd, "USD", now) ?? undefined)
   : undefined;
-const idrPrice: number | undefined = cheapest
-  ? (priceForCurrency(cheapest, "IDR", now) ?? undefined)
+const idrPrice: number | undefined = cheapestIdr
+  ? (priceForCurrency(cheapestIdr, "IDR", now) ?? undefined)
   : undefined;
-const idrCompare: number | undefined = cheapest
-  ? (comparePriceForCurrency(cheapest, "IDR", now) ?? undefined)
+const idrCompare: number | undefined = cheapestIdr
+  ? (comparePriceForCurrency(cheapestIdr, "IDR", now) ?? undefined)
   : undefined;
 const hasSale = compareAt !== undefined;
 const totalStock = variants.reduce((s: number, v: any) => s + v.stock, 0);
@@ -108,7 +98,7 @@ if (hasSale) {
       prices,
       compareAtPrice: compareAt,
       comparePrices: compareAt !== undefined ? comparePrices : undefined,
-            offerEndsAt: hasSale ? (cheapest?.sale_ends_at ?? undefined) : undefined,
+            offerEndsAt: hasSale ? (cheapestUsd?.sale_ends_at ?? undefined) : undefined,
       image: img?.url ?? "/product/placeholder.png",
       images: gallery.length > 0 ? gallery : ["/product/placeholder.png"],
       state,

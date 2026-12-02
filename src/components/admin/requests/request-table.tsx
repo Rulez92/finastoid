@@ -199,6 +199,8 @@
 //     </>
 //   );
 // }
+
+
 "use client";
 
 import { useState } from "react";
@@ -274,6 +276,21 @@ export function RequestTable({
           </div>
           <div className="truncate font-sans text-[12px] text-aff-muted">
             {r.affiliateEmail}
+          </div>
+        </div>
+      ),
+    },
+    {
+      title: "Phone / Country",
+      key: "contact",
+      width: 190,
+      render: (_, r) => (
+        <div className="min-w-0">
+          <div className="truncate font-sans text-[13px] tabular-nums text-aff-green-900">
+            {r.affiliatePhone ?? "—"}
+          </div>
+          <div className="truncate font-sans text-[12px] text-aff-muted">
+            {r.affiliateCountry ?? "—"}
           </div>
         </div>
       ),
@@ -384,7 +401,7 @@ export function RequestTable({
           dataSource={requests}
           pagination={false}
           className="aff-orders-table"
-          scroll={{ x: 1100 }}
+          scroll={{ x: 1300 }}
           locale={{
             emptyText: (
               <Empty

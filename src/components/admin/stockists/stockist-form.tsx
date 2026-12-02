@@ -176,7 +176,7 @@ export function StockistForm({
         {/* ─────────── Main column ─────────── */}
         <Col xs={24} lg={16}>
           <Space direction="vertical" size={16} className="w-full">
-            <Card title="Stockist details">
+            <Card title="Associate details">
               <Form.Item
                 label="Name"
                 name="name"

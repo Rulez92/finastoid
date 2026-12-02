@@ -280,7 +280,7 @@ export function KpiCards({
 
       <StatCard
         variant="tint"
-        label="Active stockists"
+        label="Active associates"
         value={count.format(kpis.activeStockists)}
         icon={Store}
         hint="Active right now"

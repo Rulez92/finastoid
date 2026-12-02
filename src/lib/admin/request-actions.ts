@@ -38,14 +38,6 @@ const approveNoteSchema = z
   .nullable()
   .optional();
 
-// Approve: the commission only matters when the approval creates a new
-// affiliate (an existing affiliate keeps their own). Same 0 to 100 rule as
-// the affiliate form.
-const commissionSchema = z
-  .number({ message: "Enter a commission percentage" })
-  .finite()
-  .min(0, "Commission cannot be below 0")
-  .max(100, "Commission cannot be above 100");
 
 // Reject: the note is required. A rejection must explain itself.
 const rejectNoteSchema = z
@@ -100,8 +92,7 @@ function revalidateAll() {
 
 export async function approveRequest(
   requestId: string,
-  note?: string | null,
-  commissionPercent?: number,
+    note?: string | null,
 ): Promise<ActionResult> {
   await requireRole("admin");
 
@@ -109,21 +100,11 @@ export async function approveRequest(
   if (!id.success) return { success: false, error: "Invalid request." };
 
   const parsedNote = approveNoteSchema.safeParse(note);
-  const parsedCommission = commissionSchema.safeParse(commissionPercent ?? 10);
-  if (!parsedNote.success || !parsedCommission.success) {
-    const fieldErrors: Record<string, string[]> = {};
-    if (!parsedNote.success) {
-      fieldErrors.note = parsedNote.error.issues.map((i) => i.message);
-    }
-    if (!parsedCommission.success) {
-      fieldErrors.commission = parsedCommission.error.issues.map(
-        (i) => i.message,
-      );
-    }
+  if (!parsedNote.success) {
     return {
       success: false,
       error: "Please fix the highlighted fields.",
-      fieldErrors,
+      fieldErrors: { note: parsedNote.error.issues.map((i) => i.message) },
     };
   }
 
@@ -134,7 +115,6 @@ export async function approveRequest(
   const { data, error } = await supabase.rpc("approve_stockist_request", {
     p_request_id: id.data,
     p_note: parsedNote.data || null,
-    p_commission_percent: parsedCommission.data,
   });
 
   if (error) return failure("approve", error);

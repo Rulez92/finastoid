@@ -247,7 +247,7 @@ export function AffiliateForm({
               </Form.Item>
 
               <Form.Item
-                label="Stockist"
+                label="Associate"
                 name="stockistId"
                 extra="Optional. Leave empty to keep this affiliate unassigned."
                 className="!mb-0"

@@ -15,6 +15,22 @@
 
 import { requireRole } from "@/lib/auth/server";
 import { createClient } from "@/lib/supabase/server"; // adjust to your server client helper
+import { parsePhoneNumberFromString } from "libphonenumber-js";
+
+// The request has no country field, so it is read from the phone number's
+// country code. It is the number's country, not proof of where they live.
+const regionNames = new Intl.DisplayNames(["en"], { type: "region" });
+
+function countryFromPhone(phone: string | null): string | null {
+  if (!phone) return null;
+  const code = parsePhoneNumberFromString(phone)?.country;
+  if (!code) return null;
+  try {
+    return regionNames.of(code) ?? code;
+  } catch {
+    return code;
+  }
+}
 
 const MISSING_CODES = new Set(["PGRST205", "PGRST204", "42P01", "42703"]);
 
@@ -44,6 +60,8 @@ export type RequestListItem = {
   // What the stockist typed.
   affiliateName: string;
   affiliateEmail: string;
+  affiliatePhone: string | null; // null on old requests made before phone existed
+  affiliateCountry: string | null; // worked out from the phone number
   // The stockist who is asking for the affiliate.
   requestedBy: { id: string; name: string };
   // The affiliate whose email matched, or null if no affiliate has that
@@ -73,7 +91,7 @@ const DEFAULT_PAGE_SIZE = 20;
 
 const SELECT = `
   id, status, description, admin_note, created_at, reviewed_at,
-  affiliate_name, affiliate_email,
+  affiliate_name, affiliate_email, affiliate_phone,
   requested_by:stockists!requesting_stockist_id ( id, name ),
   matched:affiliates!stockist_requests_affiliate_id_fkey (
     id, email, profiles ( name ),
@@ -133,6 +151,8 @@ export async function listRequests(params: {
       reviewedAt: row.reviewed_at ?? null,
       affiliateName: row.affiliate_name,
       affiliateEmail: row.affiliate_email,
+      affiliatePhone: row.affiliate_phone ?? null,
+      affiliateCountry: countryFromPhone(row.affiliate_phone ?? null),
       requestedBy: {
         id: requestedBy?.id ?? "",
         name: requestedBy?.name ?? "Unknown stockist",

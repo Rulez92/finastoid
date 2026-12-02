@@ -475,7 +475,7 @@ export function AffiliateTable({
       ),
     },
     {
-      title: "Stockist",
+      title: "Associate",
       dataIndex: "stockistName",
       render: (_, item) => <StockistCell item={item} />,
     },

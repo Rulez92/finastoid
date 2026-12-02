@@ -348,7 +348,7 @@ export function AffiliateFilters({
             optionFilterProp="label"
             aria-label="Filter by stockist"
             options={[
-              { value: "all", label: "All stockists" },
+              { value: "all", label: "All associates" },
               { value: "unassigned", label: "Unassigned" },
               ...stockistOptions.map((s) => ({
                 value: s.id,

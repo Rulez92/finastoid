@@ -70,7 +70,7 @@ export default async function AdminStockistPayoutDetailPage({
       <header className="flex items-center justify-between gap-4 rounded-2xl border-b-2 border-aff-gold-600 bg-aff-green-900 px-5 py-5 shadow-[0_8px_24px_-12px_rgba(10,33,12,0.18)] sm:px-6">
         <div className="min-w-0">
           <h2 className="font-display text-[24px] font-semibold leading-tight text-aff-gold-300">
-            Stockist Payout Request
+            Associate Payout Request
           </h2>
           <p className="mt-1 font-sans text-[14px] text-[#e6c399]/80">
             Review the request details and approve, reject or mark it as paid.

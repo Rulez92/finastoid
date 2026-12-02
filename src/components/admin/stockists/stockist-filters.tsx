@@ -121,7 +121,7 @@ export function StockistFilters({
           ) : (
             <Plus className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
           )}
-          Add Stockist
+          Add Associate
         </Link>
       </div>
 
@@ -156,7 +156,7 @@ export function StockistFilters({
                        (isSearchPending || isTabPending) && "opacity-60",
           )}
         >
-          {resultCount} {resultCount === 1 ? "stockist" : "stockists"}
+          {resultCount} {resultCount === 1 ? "associate" : "associates"}
         </span>
       </div>
     </div>

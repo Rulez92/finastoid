@@ -481,7 +481,7 @@ export default function StockistPayoutDetail({
                     href="/admin/stockist-payouts"
                     className="text-aff-muted transition-colors hover:text-aff-gold-600"
                   >
-                    Stockist Payouts
+                    Associate Payouts
                   </Link>
                 ),
               },
@@ -517,7 +517,7 @@ export default function StockistPayoutDetail({
       )}
 
       {/* Who asked */}
-      <SectionCard title="Stockist">
+      <SectionCard title="Associate">
         <Descriptions size="small" bordered column={{ xs: 1, sm: 2 }}>
           <Descriptions.Item label="Name">
             <Link

@@ -251,7 +251,7 @@ export default function StockistPayoutTable({ list, status, search }: Props) {
       ),
     },
     {
-      title: "Stockist",
+      title: "Associate",
       dataIndex: "stockistName",
       key: "stockistName",
       width: 180,
@@ -345,7 +345,7 @@ export default function StockistPayoutTable({ list, status, search }: Props) {
               description={
                 <div>
                   <p className="m-0 font-medium text-aff-green-900">
-                    No stockist payout requests found
+                    No associate payout requests found
                   </p>
                   <p className="m-0 text-[13px] text-aff-muted">
                     No stockist payout requests match this filter.

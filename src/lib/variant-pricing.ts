@@ -39,20 +39,27 @@ export function effectivePrice(
   return isOfferActive(v, now) ? Number(v.sale_price) : Number(v.price);
 }
 
-// The variant shown as "the" price for a product. Returns null when the
-// product has no active variant (everything disabled).
+// The variant shown as "the" price for a product, IN A GIVEN CURRENCY.
+// Returns null when the product has no active variant (everything
+// disabled), or when no active variant has a fixed price set for that
+// currency at all.
+//
+// currency defaults to "USD" so any existing caller that doesn't pass one
+// (e.g. checkout-actions.ts, until you update it) keeps working unchanged.
 export function pickCheapestActiveVariant<T extends RawVariant>(
   variants: T[],
   now: number = Date.now(),
+  currency: string = "USD",
 ): T | null {
   const active = variants.filter((v) => v.status === "active");
-  if (active.length === 0) return null;
-//   return active.reduce((a, b) =>
-//     effectivePrice(b, now) < effectivePrice(a, now) ? b : a,
-//   );
-// }
-  return active.reduce((a, b) =>
-    effectivePrice(b, now) < effectivePrice(a, now) ? b : a,
+  const priced = active.filter(
+    (v) => priceForCurrency(v, currency, now) != null,
+  );
+  if (priced.length === 0) return null;
+  return priced.reduce((a, b) =>
+    priceForCurrency(b, currency, now)! < priceForCurrency(a, currency, now)!
+      ? b
+      : a,
   );
 }
 

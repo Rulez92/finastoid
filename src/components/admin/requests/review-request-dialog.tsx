@@ -435,7 +435,6 @@ import {
   Button,
   Descriptions,
   Input,
-  InputNumber,
   Modal,
   message,
 } from "antd";
@@ -487,10 +486,7 @@ export function ReviewRequestDialog({
   const [note, setNote] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [noteError, setNoteError] = useState<string | null>(null);
-  // Only used when approving creates a new affiliate. Same default as the
-  // affiliate form; it can be changed later from the affiliate's Edit page.
-  const [commission, setCommission] = useState<number | null>(10);
-  const [commissionError, setCommissionError] = useState<string | null>(null);
+
 
   // A newly opened request always starts from a clean "review" step.
   useEffect(() => {
@@ -500,8 +496,6 @@ export function ReviewRequestDialog({
     setNote("");
     setError(null);
     setNoteError(null);
-    setCommission(10);
-    setCommissionError(null);
   }, [request]);
 
   if (!shown) return null;
@@ -519,27 +513,17 @@ export function ReviewRequestDialog({
     setError(null);
     setNoteError(null);
 
-    setCommissionError(null);
-
     if (kind === "reject" && note.trim() === "") {
       setNoteError("Add a short note explaining the rejection");
       return;
     }
 
-    // The commission only matters when approval creates a new affiliate.
-    if (
-      kind === "approve" &&
-      !r.matched &&
-      (commission === null || commission < 0 || commission > 100)
-    ) {
-      setCommissionError("Enter a commission between 0 and 100");
-      return;
-    }
+   
 
     startTransition(async () => {
       const result =
         kind === "approve"
-          ? await approveRequest(r.id, note, commission ?? 10)
+            ? await approveRequest(r.id, note)
           : await rejectRequest(r.id, note);
 
       if (result.success) {
@@ -569,8 +553,7 @@ export function ReviewRequestDialog({
       setError(result.error);
       const fieldMessage = result.fieldErrors?.note?.[0];
       if (fieldMessage) setNoteError(fieldMessage);
-      const commissionMessage = result.fieldErrors?.commission?.[0];
-      if (commissionMessage) setCommissionError(commissionMessage);
+      
     });
   }
 
@@ -679,6 +662,20 @@ export function ReviewRequestDialog({
             ),
           },
           {
+            key: "phone",
+            label: "Phone",
+            children: r.affiliatePhone ?? (
+              <span className="text-aff-muted">Not provided</span>
+            ),
+          },
+          {
+            key: "country",
+            label: "Country",
+            children: r.affiliateCountry ?? (
+              <span className="text-aff-muted">Unknown</span>
+            ),
+          },
+          {
             key: "requestedBy",
             label: "Requested by",
             children: (
@@ -783,32 +780,10 @@ export function ReviewRequestDialog({
             }
           />
           {!r.matched && (
-            <div className="mb-3">
-              <label className="mb-1 block text-[13px] text-aff-muted">
-                Commission % <span className="text-red-600">*</span>
-              </label>
-              <InputNumber
-                min={0}
-                max={100}
-                step={0.5}
-                precision={2}
-                suffix="%"
-                value={commission}
-                onChange={(v) => setCommission(v)}
-                disabled={isPending}
-                status={commissionError ? "error" : undefined}
-                className="!w-full"
-              />
-              <p className="mt-1 text-[12px] text-aff-muted">
-                The share of each sale this affiliate earns. You can change it
-                later from the affiliate&apos;s Edit page.
-              </p>
-              {commissionError && (
-                <p className="mt-1 text-[12px] text-red-600">
-                  {commissionError}
-                </p>
-              )}
-            </div>
+            <p className="mb-3 text-[12px] text-aff-muted">
+              The new affiliate starts on the Basic tier. Their commission is
+              calculated automatically from their monthly sales.
+            </p>
           )}
           <label className="mb-1 block text-[13px] text-aff-muted">
             Note (optional)
