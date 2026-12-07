@@ -43,13 +43,14 @@ export const stockistNav: StockistNavItem[] = [
     href: "/stockist/affiliate-requests",
        icon: UserPlus,
   },
-
+   { label: "Payouts Requests", href: "/stockist/payouts", icon: Wallet },
+{ label: "Promotions", href: "/stockist/promotions", icon: Gift },
 //  { label: "Personal Orders", href: "/shop", icon: BadgePercent },
-  { label: "Payouts Requests", href: "/stockist/payouts", icon: Wallet },
+ 
     { label: "Announcements", href: "/stockist/announcements", icon: Megaphone },
-     { label: "Promotions", href: "/stockist/promotions", icon: Gift },
+       { label: "Support", href: "/stockist/support", icon: MessageCircle },
   { label: "Settings", href: "/stockist/settings", icon: Settings },
-  { label: "Support", href: "/stockist/support", icon: MessageCircle },
+
 ];
 
 export function isNavActive(pathname: string, href: string) {

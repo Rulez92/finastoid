@@ -133,7 +133,7 @@ export default async function AdminStockistPayoutsPage({
               {list.total}
             </p>
           </div>
-          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-aff-gold-300/15 text-aff-gold-300 ring-1 ring-inset ring-aff-gold-600/40">
+          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-aff-gold-300 text-aff-green-900 text-aff-gold-300 ring-1 ring-inset ring-aff-gold-600/40">
             <Store className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
           </span>
         </div>

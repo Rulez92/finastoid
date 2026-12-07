@@ -486,14 +486,14 @@ export function AdminLoginForm() {
                     />
                   </motion.div>
 
-                  <motion.div variants={rise} className="-mt-1 flex justify-end">
+                  {/* <motion.div variants={rise} className="-mt-1 flex justify-end">
                     <Link
                       href="/forgot-password"
                       className="rounded font-sans text-[13px] text-white/65 underline-offset-4 transition-colors hover:text-[#fbe7a6] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8c06a]/60"
                     >
                       Forgot password?
                     </Link>
-                  </motion.div>
+                  </motion.div> */}
 
                   <motion.div variants={rise}>
                     <button

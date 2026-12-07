@@ -59,14 +59,17 @@
 // Right: tier steps, a month timer line, and one summary sentence.
 // Monthly sales is in USD. The month is a UTC calendar month.
 
-const TIERS = [
-  { name: "BASIC", minSales: 0, percent: 15 },
-  { name: "PLUS ", minSales: 100, percent: 18 },
-  { name: "SUPERIOR", minSales: 300, percent: 21 },
-  { name: "CHAMPION", minSales: 500, percent: 24 },
-] as const;
+import { getCommissionPeriod } from "@/lib/commission-period";
+import { ResetLocalTime } from "./reset-local-time";
 
-const DAY = 24 * 60 * 60 * 1000;
+// Names must match what the server sends in commissionTier ("Basic",
+// "Plus", ...). Uppercase is done in the display with CSS, never here.
+const TIERS = [
+  { name: "Basic", minSales: 0, percent: 15 },
+  { name: "Plus", minSales: 100, percent: 18 },
+  { name: "Superior", minSales: 300, percent: 21 },
+  { name: "Champion", minSales: 500, percent: 24 },
+] as const;
 const R = 52;
 const CIRC = 2 * Math.PI * R;
 
@@ -80,6 +83,7 @@ export function CommissionCard({
   commissionPercent: number;
   commissionTier: string;
   monthlySales?: number;
+  discountPercent?: number;
 }) {
   const isSet = commissionPercent > 0;
   const isCustom = commissionTier === "Custom";
@@ -104,21 +108,13 @@ export function CommissionCard({
     ? Math.max(0, Math.ceil(next.minSales - monthlySales))
     : 0;
 
-  // UTC calendar month, so server and viewer always agree.
-  const now = new Date();
-  const y = now.getUTCFullYear();
-  const m = now.getUTCMonth();
-  const monthStart = Date.UTC(y, m, 1);
-  const monthEnd = Date.UTC(y, m + 1, 1);
-  const monthProgress = clamp(
-    (now.getTime() - monthStart) / (monthEnd - monthStart),
-  );
-  const daysLeft = Math.max(1, Math.ceil((monthEnd - now.getTime()) / DAY));
-  const resetLabel = new Date(monthEnd).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "short",
-    timeZone: "UTC",
-  });
+  // One company-wide cutoff for every affiliate: the calendar month in
+  // Indonesia time (WIB). Calculated on the server, never from the
+  // visitor's clock.
+  const period = getCommissionPeriod();
+  const monthProgress = period.progress;
+  const daysLeft = period.daysLeft;
+  
 
   const summary = isCustom
     ? "A custom rate was set for you by the Finasto team."
@@ -215,7 +211,7 @@ export function CommissionCard({
                         />
                         <span
                           className={
-                            "mt-1.5 max-w-full font-sans text-[9px] tracking-tight sm:text-[12px] " +
+                            "mt-1.5 max-w-full font-sans text-[9px] uppercase tracking-tight sm:text-[12px] " +
                             (isCurrent
                               ? "font-semibold text-aff-gold-300"
                               : "text-aff-cream-50/65")
@@ -238,9 +234,10 @@ export function CommissionCard({
                   <span>
                     {daysLeft} day{daysLeft === 1 ? "" : "s"} left this month
                   </span>
-                  <span className="text-aff-cream-50/55">
-                    Resets on {resetLabel}
-                  </span>
+                  <ResetLocalTime
+                    endMs={period.endMs}
+                    className="text-aff-cream-50/55 sm:text-right"
+                  />
                 </div>
                 <div
                   className="relative mt-2 h-1.5 w-full rounded-full bg-aff-cream-50/10"

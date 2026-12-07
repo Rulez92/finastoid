@@ -57,6 +57,7 @@ export type AuthContext = {
   user: { id: string; email: string | null };
   role: Role;
   name: string | null;
+   aal: "aal1" | "aal2";
 };
 
 export const getAuthContext = cache(async (): Promise<AuthContext | null> => {
@@ -77,12 +78,29 @@ export const getAuthContext = cache(async (): Promise<AuthContext | null> => {
     user: { id: claims.sub, email: claims.email ?? null },
     role,
     name: (claims.user_metadata?.name as string | undefined) ?? null,
+    aal: claims.aal === "aal2" ? "aal2" : "aal1",
   };
 });
 
-export async function requireRole(required: Role): Promise<AuthContext> {
+// Set to false while you are still enrolling admin devices, then turn it on.
+const ENFORCE_ADMIN_MFA = process.env.ENFORCE_ADMIN_MFA === "true";
+
+export async function requireRole(
+  required: Role,
+  options: { allowAal1?: boolean } = {},
+): Promise<AuthContext> {
   const ctx = await getAuthContext();
   if (!ctx) redirect("/");
   if (ctx.role !== required) redirect(roleHome[ctx.role]);
+
+  // Admin pages and actions need the second step too.
+  if (
+    required === "admin" &&
+    ENFORCE_ADMIN_MFA &&
+    ctx.aal !== "aal2" &&
+    !options.allowAal1
+  ) {
+       redirect("/internal-admin-signin/security");
+  }
   return ctx;
 }

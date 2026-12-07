@@ -130,7 +130,7 @@ export function StockistSidebar({
             }
             aria-label={`Your tier: ${tierName}, ${commissionPercent}% commission`}
             className={cn(
-              "flex items-center gap-3 rounded-xl border border-aff-gold-400/40 bg-aff-cream-50/5 px-3.5 py-2.5 transition-colors hover:bg-aff-cream-50/10",
+              "flex items-center pointer-events-none cursor-default  gap-3 rounded-xl border border-aff-gold-400/40 bg-aff-cream-50/5 px-3.5 py-2.5 transition-colors hover:bg-aff-cream-50/10",
               collapsed && "lg:justify-center lg:gap-0 lg:px-0",
             )}
           >

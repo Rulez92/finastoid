@@ -29,9 +29,9 @@ export const SUPPORT_TEXT = {
   tips: {
     title: "Get help faster",
     items: [
-      "Include the order number or payout reference.",
+      // "Include the order number or payout reference.",
       "Describe what you expected and what happened.",
-      "Mention the date and amount, if it is about money.",
+      // "Mention the date and amount, if it is about money.",
     ],
   },
   form: {

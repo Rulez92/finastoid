@@ -10,6 +10,7 @@ import {
   Megaphone,
   Palette,
   BadgePercent,
+  ShoppingBasket,
 } from "lucide-react";
 
 // Single source of truth for the affiliate sidebar AND the top-bar title
@@ -28,9 +29,10 @@ export const affiliateNav: AffiliateNavItem[] = [
   { label: "Dashboard", href: "/affiliate", icon: LayoutDashboard },
   // { label: "Referral Links", href: "/affiliate/links", icon: Link2 },
   { label: "Orders", href: "/affiliate/orders", icon: ShoppingBag },
+   { label: "Personal Orders", href: "/shop", icon: ShoppingBasket },
   { label: "Payout Requests", href: "/affiliate/payouts", icon: Wallet },
  { label: "Announcements", href: "/affiliate/announcements", icon: Megaphone },
- { label: "Personal Orders", href: "/shop", icon: BadgePercent },
+
 
 // {
 //   label: "Marketing Tools",

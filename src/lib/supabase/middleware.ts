@@ -31,9 +31,16 @@ export async function updateSession(request: NextRequest) {
     (p) => path === p || path.startsWith(p + "/"),
   );
 
-  if (protectedArea && !user) {
+   if (protectedArea && !user) {
+    // Admin area: never reveal where the admin login is. Show a plain 404.
+    if (path === "/admin" || path.startsWith("/admin/")) {
+      return NextResponse.rewrite(new URL("/404-not-found", request.url), {
+        status: 404,
+      });
+    }
+    // Affiliates and stockists use the public sign-in page.
     const url = request.nextUrl.clone();
-    // url.pathname = "/login";
+    url.pathname = "/sign-in";
     url.search = `?next=${encodeURIComponent(path)}`;
     return NextResponse.redirect(url);
   }

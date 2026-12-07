@@ -278,7 +278,7 @@ export default async function AdminHomePage({
       </section>
 
       <section aria-label="People" className="flex flex-col gap-4 lg:gap-5">
-        <SectionLabel title="People" hint="Top affiliates and stockists" />
+        <SectionLabel title="People" hint="Top affiliates and associates" />
         <div className="grid gap-4 lg:grid-cols-2 lg:gap-5">
           <TopAffiliates
             className="min-w-0"

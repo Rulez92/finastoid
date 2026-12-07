@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { headers } from "next/headers";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { isRole, portalEnabled, roleHome } from "./roles";
@@ -28,6 +29,18 @@ export async function signInAction(
   const parsed = schema.safeParse(input);
   if (!parsed.success) return { error: GENERIC };
  const { email, password, next, portal } = parsed.data;
+
+  // The admin portal is only valid when the request really came from the
+  // secret admin login page. The client can't be trusted to say so.
+  if (portal === "admin") {
+    const secret = process.env.ADMIN_LOGIN_PATH;
+    const referer = (await headers()).get("referer") ?? "";
+    let refererPath = "";
+    try {
+      refererPath = new URL(referer).pathname;
+    } catch {}
+    if (!secret || refererPath !== secret) return { error: GENERIC };
+  }
 
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signInWithPassword({

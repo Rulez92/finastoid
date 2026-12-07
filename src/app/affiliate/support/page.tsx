@@ -118,6 +118,8 @@
 //     </div>
 //   );
 // }
+
+
 import type { Metadata } from "next";
 import {
   Clock,
@@ -180,7 +182,7 @@ export default async function AffiliateSupportPage() {
   return (
     <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-4 sm:gap-6">
       {/* Header */}
-      <Reveal>
+      {/* <Reveal>
         <header className="rounded-2xl bg-gradient-to-br from-aff-gold-600 via-aff-gold-300 to-aff-gold-500 p-[1.5px] shadow-[0_18px_44px_-20px_rgba(172,131,78,0.55)]">
           <div className="relative isolate overflow-hidden rounded-[15px] bg-gradient-to-br from-aff-green-950 via-aff-green-900 to-aff-green-800">
             <span
@@ -222,7 +224,7 @@ export default async function AffiliateSupportPage() {
             </div>
           </div>
         </header>
-      </Reveal>
+      </Reveal> */}
 
       {/* Body: form on the main column, context on the side. No empty gutter. */}
       <div className="grid items-start gap-4 sm:gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">

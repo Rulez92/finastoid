@@ -24,12 +24,13 @@ export const adminNav: AdminNavItem[] = [
   { label: "Affiliates", href: "/admin/affiliates", icon: Users },
   { label: "Orders", href: "/admin/orders", icon: ShoppingCart },
   { label: "Inventory", href: "/admin/inventory", icon: Boxes },
-   { label: "Affiliates  Payouts", href: "/admin/payouts", icon: Wallet },
+  
   {
     label: "Associates Payouts",
     href: "/admin/stockist-payouts",
     icon: Banknote,
   },
+   { label: "Affiliates  Payouts", href: "/admin/payouts", icon: Wallet },
   { label: "Requests", href: "/admin/requests", icon: Inbox },
   { label: "Announcements", href: "/admin/announcement", icon: Megaphone },
 ];

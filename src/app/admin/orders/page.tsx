@@ -89,7 +89,7 @@
 //   );
 // }
 import type { Metadata } from "next";
-import { ShoppingBag } from "lucide-react";
+import { ShoppingBag, ShoppingBasket } from "lucide-react";
 import { listOrders } from "@/lib/admin/order-queries";
 import { OrderFilters } from "@/components/admin/orders/order-filters";
 import { OrderTable } from "@/components/admin/orders/order-table";
@@ -174,7 +174,7 @@ export default async function AdminOrdersPage({
             </p>
           </div>
           <span className="flex h-11 w-11 items-center justify-center rounded-full bg-aff-gold-300 text-aff-green-900">
-            <ShoppingBag
+            <ShoppingBasket
               className="h-5 w-5"
               strokeWidth={1.6}
               aria-hidden="true"

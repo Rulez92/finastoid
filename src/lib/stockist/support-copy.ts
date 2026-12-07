@@ -28,9 +28,9 @@ export const SUPPORT_TEXT = {
   tips: {
     title: "Get help faster",
     items: [
-      "Include the order number or payment reference.",
+      // "Include the order number or payment reference.",
       "Describe what you expected and what happened.",
-      "Mention the date, product and quantity, if it is about stock.",
+      // "Mention the date, product and quantity, if it is about stock.",
     ],
   },
   form: {
@@ -46,9 +46,9 @@ export const SUPPORT_TEXT = {
     shortcut: "Ctrl + Enter to send",
   },
   topicChips: [
-    { key: "orders", label: "Bulk orders", subject: "Question about a bulk order" },
+    // { key: "orders", label: "Bulk orders", subject: "Question about a bulk order" },
     { key: "payments", label: "Payments", subject: "Payment question" },
-    { key: "stock", label: "Stock", subject: "Stock or inventory question" },
+    // { key: "stock", label: "Stock", subject: "Stock or inventory question" },
     { key: "affiliates", label: "Affiliates", subject: "Question about my affiliates" },
     { key: "other", label: "Other", subject: "" },
   ],

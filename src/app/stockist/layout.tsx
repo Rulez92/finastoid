@@ -48,7 +48,7 @@ export default async function StockistLayout({
             Account unavailable
           </h1>
           <p className="mt-3 font-sans text-[14px] leading-relaxed text-warm-gray">
-            Your stockist account is currently inactive or has been removed.
+            Your associate account is currently inactive or has been removed.
             Please contact the Finasto team if you think this is a mistake.
           </p>
           <form action={signOutAction} className="mt-6">

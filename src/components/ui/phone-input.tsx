@@ -36,9 +36,9 @@ type Props = {
 export function PhoneInput({
   value,
   onChange,
-  defaultCountry = "PK",
+  defaultCountry = "US",
   disabled,
-  placeholder = "300 1234567",
+  placeholder = "+1 202 555 0123",
 }: Props) {
   // Split a saved +E.164 number into country + national part once, when
   // the field first appears. After that the two parts are the field's
