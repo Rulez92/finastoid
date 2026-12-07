@@ -367,7 +367,7 @@ export function ResetPasswordForm() {
 
         <div className="mt-6 flex justify-center">
           <Link
-            href="/login"
+            href="/sign-in"
             className="inline-flex items-center gap-1.5 font-sans text-[13px] text-espresso/70 underline-offset-4 transition-colors hover:text-green-deep hover:underline"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />

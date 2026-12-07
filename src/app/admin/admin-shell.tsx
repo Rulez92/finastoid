@@ -130,7 +130,7 @@ import { LogOut, Menu } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { signOutAction } from "@/lib/auth/actions";
 import { AdminSidebar } from "./admin-sidebar";
-import { CurrencyMenu } from "./currency-menu";
+// import { CurrencyMenu } from "./currency-menu";
 import { adminNav, isNavActive } from "./admin-nav";
 import { NotificationBell } from "@/components/admin/layout/notification-bell";
 
@@ -252,7 +252,7 @@ export function AdminShell({
             </div>
 
            <div className="flex shrink-0 items-center gap-1 sm:gap-3">
-  <CurrencyMenu />
+  {/* <CurrencyMenu /> */}
               <NotificationBell />
 
               <span
