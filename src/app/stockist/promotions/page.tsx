@@ -31,7 +31,7 @@
 
 import { Gift } from "lucide-react";
 import { listStockistPromotions } from "@/lib/stockist/promotion-queries";
-import { PromotionList } from "@/components/stockist/promotions/promotion-list";
+import { PromotionList } from "@/components/associate/promotions/promotion-list";
 
 export const metadata = { title: "Promotions — Finasto Stockist" };
 

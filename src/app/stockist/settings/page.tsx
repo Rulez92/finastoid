@@ -39,9 +39,9 @@
 
 import type { Metadata } from "next";
 import { getMyStockistProfile } from "@/lib/stockist/settings-queries";
-import { StockistProfileForm } from "@/components/stockist/settings/profile-form";
-import { StockistTierCard } from "@/components/stockist/settings/stockist-tier-card";
-import { StockistBankDetailsForm } from "@/components/stockist/settings/bank-details-form";
+import { StockistProfileForm } from "@/components/associate/settings/profile-form";
+import { StockistTierCard } from "@/components/associate/settings/stockist-tier-card";
+import { StockistBankDetailsForm } from "@/components/associate/settings/bank-details-form";
 
 // Server component: reads the stockist's own profile, then hands it to the
 // client form. getMyStockistProfile() calls requireRole("stockist") itself,

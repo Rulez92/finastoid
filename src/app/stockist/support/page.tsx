@@ -199,7 +199,7 @@
 import type { Metadata } from "next";
 import { Clock, Lightbulb, Mail, MessageCircle, User } from "lucide-react";
 import { getMyStockistProfile } from "@/lib/stockist/settings-queries";
-import { SupportEmailForm } from "@/components/stockist/support/support-email-form";
+import { SupportEmailForm } from "@/components/associate/support/support-email-form";
 import { Reveal } from "@/components/affiliate/dashboard/reveal";
 import { SUPPORT_TEXT, whatsappGreeting } from "@/lib/stockist/support-copy";
 

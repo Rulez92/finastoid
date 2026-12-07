@@ -183,7 +183,7 @@ import type {
   AdminStockistPayoutList,
   AdminStockistPayoutRow,
 } from "@/lib/admin/stockist-payout-queries";
-import PayoutStatusBadge from "@/components/stockist/payouts/payout-status-badge";
+import PayoutStatusBadge from "@/components/associate/payouts/payout-status-badge";
 
 const usd = (n: number) =>
   new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(

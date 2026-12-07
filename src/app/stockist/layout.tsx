@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { requireRole } from "@/lib/auth/server";
 import { createClient } from "@/lib/supabase/server";
 import { signOutAction } from "@/lib/auth/actions";
-import { StockistShell } from "@/components/stockist/layout/stockist-shell";
+import { StockistShell } from "@/components/associate/layout/stockist-shell";
 import { getMyUnreadPartnerAnnouncementCount } from "@/lib/partner/announcement-queries";
 
 export const metadata: Metadata = {

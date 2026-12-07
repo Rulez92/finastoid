@@ -48,8 +48,8 @@
 import type { Metadata } from "next";
 import { requireRole } from "@/lib/auth/server";
 import { getMyRequests } from "@/lib/stockist/stockist-requests-queries";
-import { RequestForm } from "@/components/stockist/requests/request-form";
-import { RequestsList } from "@/components/stockist/requests/requests-list";
+import { RequestForm } from "@/components/associate/requests/request-form";
+import { RequestsList } from "@/components/associate/requests/requests-list";
 import { Reveal } from "@/components/affiliate/dashboard/reveal";
 
 // Stockist Requests page: ask Finasto to assign an affiliate to me by typing

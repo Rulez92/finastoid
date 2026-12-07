@@ -102,7 +102,8 @@ export default async function AffiliateOrdersPage({
                   </span>
                 </h1>
                 <p className="mt-1.5 max-w-xl font-sans text-[13px] leading-relaxed text-aff-cream-50/75 sm:text-[14px]">
-                View orders placed through your referral links, track their status, and see the commission earned on each order.
+                
+Track orders placed through your referral links, monitor their status, and view your commission earnings.
                 </p>
                 
               </div>

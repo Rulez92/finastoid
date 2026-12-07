@@ -4,8 +4,8 @@
 
 import { redirect } from "next/navigation";
 import { getMyPayoutPageData } from "@/lib/stockist/stockist-payout-queries";
-import EligibleOrdersTable from "@/components/stockist/payouts/eligible-orders-table";
-import PayoutRequestsList from "@/components/stockist/payouts/payout-requests-list";
+import EligibleOrdersTable from "@/components/associate/payouts/eligible-orders-table";
+import PayoutRequestsList from "@/components/associate/payouts/payout-requests-list";
 import { Reveal } from "@/components/affiliate/dashboard/reveal";
 
 export const metadata = { title: "Payouts" };

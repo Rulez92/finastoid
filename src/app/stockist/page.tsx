@@ -7,12 +7,12 @@ import { requireRole } from "@/lib/auth/server";
 import { getMyStockistDashboard } from "@/lib/stockist/dashboard-queries";
 import { getMyStockistProfile } from "@/lib/stockist/settings-queries";
 import { parseRange } from "@/lib/affiliate/dashboard-ranges";
-import { StatCards } from "@/components/stockist/dashboard/stat-cards";
-import { SalesChart } from "@/components/stockist/dashboard/sales-chart";
+import { StatCards } from "@/components/associate/dashboard/stat-cards";
+import { SalesChart } from "@/components/associate/dashboard/sales-chart";
 import {
   RecentCommissionsCard,
   TopAffiliatesCard,
-} from "@/components/stockist/dashboard/dashboard-lists";
+} from "@/components/associate/dashboard/dashboard-lists";
 import { Reveal } from "@/components/affiliate/dashboard/reveal";
 
 // Server component. The period comes from the URL (?range=30d) and is

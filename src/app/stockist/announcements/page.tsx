@@ -1,5 +1,5 @@
 import { getMyPartnerAnnouncements } from "@/lib/partner/announcement-queries";
-import { StockistAnnouncementsList } from "@/components/stockist/announcements/announcements-list";
+import { StockistAnnouncementsList } from "@/components/associate/announcements/announcements-list";
 
 export const metadata = { title: "Announcements" };
 

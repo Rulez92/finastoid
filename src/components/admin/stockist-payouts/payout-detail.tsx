@@ -352,7 +352,7 @@ import type {
   AdminStockistPayoutEvent,
   AdminStockistPayoutItem,
 } from "@/lib/admin/stockist-payout-queries";
-import PayoutStatusBadge from "@/components/stockist/payouts/payout-status-badge";
+import PayoutStatusBadge from "@/components/associate/payouts/payout-status-badge";
 import StockistPayoutActions from "./payout-actions";
 
 const usd = (n: number) =>
