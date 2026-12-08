@@ -85,12 +85,12 @@ export function StockistTable({
       ),
     },
     {
-      title: "Stockist",
+      title: "Associates",
       dataIndex: "name",
       render: (_, item) => (
         <div className="min-w-0">
           <Link
-            href={`/admin/stockists/${item.id}`}
+            href={`/admin/associates/${item.id}`}
             className="block truncate font-sans text-[14px] font-medium text-aff-green-900 transition-colors hover:text-aff-gold-600"
           >
             {item.name}
@@ -182,11 +182,11 @@ export function StockistTable({
                 description={
                   <div>
                     <p className="m-0 font-medium text-aff-green-900">
-                      No stockists found
+                      No associates found
                     </p>
                     <p className="m-0 text-[13px] text-aff-muted">
                       Try a different search or status filter, or add your
-                      first stockist.
+                      first associate.
                     </p>
                   </div>
                 }
@@ -297,7 +297,7 @@ function RowActions({
   function handleClick({ key }: { key: string }) {
    if (key === "edit") {
       setIsNavigating(true);
-      router.push(`/admin/stockists/${item.id}`);
+      router.push(`/admin/associates/${item.id}`);
     }
     if (key === "delete") onDelete();
   }

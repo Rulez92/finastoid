@@ -77,7 +77,7 @@
 //             </p>
 //           )}
 //           <p className="mt-1 font-sans text-[12px] text-warm-gray">
-//             Total across all statuses
+//             Total across All status
 //           </p>
 //         </div>
 //       )}
@@ -289,7 +289,7 @@
 //             </p>
 //           )}
 //           <p className="mt-1 font-sans text-[12px] text-white/60">
-//             Total across all statuses
+//             Total across All status
 //           </p>
 //         </div>
 //       )}
@@ -521,7 +521,7 @@ export function EarningsDonut({
             </p>
           )} */}
           <p className="mt-1 font-sans text-[12px] text-aff-cream-50/70">
-           Total Earnings Across All Statuses
+           Total Earnings Across All status
           </p>
         </div>
       )}

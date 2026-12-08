@@ -168,7 +168,7 @@ export async function inviteStockistUser(
 
   const { data: invited, error: inviteError } =
     await admin.auth.admin.inviteUserByEmail(email, {
-      data: { name }, // becomes user_metadata.name — display only, never trusted for access
+      data: { name, role: "stockist" }, // becomes user_metadata.name — display only, never trusted for access
       //   redirectTo: `${process.env.NEXT_PUBLIC_SITE_URL}/auth/confirm`,
       redirectTo: `${process.env.NEXT_PUBLIC_SITE_URL}/auth/accept`,
     });

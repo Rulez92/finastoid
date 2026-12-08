@@ -237,7 +237,7 @@ export async function inviteAffiliateUser(
 
   const { data: invited, error: inviteError } =
     await admin.auth.admin.inviteUserByEmail(affiliate.email, {
-      data: { name: affiliate.name }, // display only, never trusted for access
+      data: { name: affiliate.name, role: "affiliate" }, // display only, never trusted for access
       redirectTo,
     });
 

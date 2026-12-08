@@ -74,7 +74,7 @@
 //         onChange={(v) => apply({ status: v })}
 //         style={{ flex: "1 1 160px", maxWidth: 220 }}
 //         options={[
-//           { value: "", label: "All statuses" },
+//           { value: "", label: "All status" },
 //           ...STATUSES.map((s) => ({ value: s, label: STATUS_LABELS[s] })),
 //         ]}
 //       />
@@ -158,7 +158,7 @@ export default function PayoutFilters({ status, search }: Props) {
         className="ml-auto"
         style={{ flex: "1 1 160px", maxWidth: 220 }}
         options={[
-          { value: "", label: "All statuses" },
+          { value: "", label: "All status" },
           ...STATUSES.map((s) => ({ value: s, label: STATUS_LABELS[s] })),
         ]}
       />

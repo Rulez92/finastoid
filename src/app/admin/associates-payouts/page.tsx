@@ -33,7 +33,7 @@
 // }) {
 //   const sp = await searchParams;
 
-//   // Only a known status is kept. Anything else means "all statuses".
+//   // Only a known status is kept. Anything else means "All status".
 //   const rawStatus = first(sp.status);
 //   const status = STOCKIST_PAYOUT_STATUSES.some((s) => s === rawStatus)
 //     ? rawStatus
@@ -101,7 +101,7 @@ export default async function AdminStockistPayoutsPage({
 }) {
   const sp = await searchParams;
 
-  // Only a known status is kept. Anything else means "all statuses".
+  // Only a known status is kept. Anything else means "All status".
   const rawStatus = first(sp.status);
   const status = STOCKIST_PAYOUT_STATUSES.some((s) => s === rawStatus)
     ? rawStatus

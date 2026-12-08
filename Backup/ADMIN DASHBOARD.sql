@@ -285,7 +285,7 @@ begin
                        where status = 'active' and stock = 0)
     ),
 
-    -- 5) Latest orders (all statuses) -------------------------------------
+    -- 5) Latest orders (All status) -------------------------------------
     'recent_orders', coalesce((
       select jsonb_agg(row_to_json(t)) from (
         select o.id,

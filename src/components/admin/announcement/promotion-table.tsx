@@ -113,7 +113,7 @@ export function PromotionTable({ items }: { items: PromotionItem[] }) {
     modal.confirm({
       title: "Delete this promotion?",
       content:
-        "It disappears for all stockists and its banner is removed. This cannot be undone.",
+        "It disappears for all associates and its banner is removed. This cannot be undone.",
       okText: "Delete",
       okButtonProps: { danger: true },
       onOk: async () => {
@@ -140,7 +140,7 @@ export function PromotionTable({ items }: { items: PromotionItem[] }) {
               item,
               "published",
               "Publish this promotion?",
-              "Stockists will see it from its start date.",
+              "Associates will see it from its start date.",
               "Publish",
             )
           }
@@ -160,7 +160,7 @@ export function PromotionTable({ items }: { items: PromotionItem[] }) {
               item,
               "draft",
               "Unpublish this promotion?",
-              "It goes back to draft and stockists stop seeing it.",
+              "It goes back to draft and associates stop seeing it.",
               "Unpublish",
             )
           }
@@ -181,7 +181,7 @@ export function PromotionTable({ items }: { items: PromotionItem[] }) {
               item,
               "rewarded",
               "Mark as rewarded?",
-              "Use this after the winners have received their reward. Stockists will see it as Rewarded.",
+              "Use this after the winners have received their reward. Associate will see it as Rewarded.",
               "Mark rewarded",
             )
           }
@@ -308,7 +308,7 @@ export function PromotionTable({ items }: { items: PromotionItem[] }) {
         <div>
           <h2 className="text-xl font-semibold">Promotions</h2>
           <p className="text-sm opacity-70">
-            Offers and rewards shown to stockists only.
+            Offers and rewards shown to associates only.
           </p>
         </div>
         <Button type="primary" icon={<PlusOutlined />} onClick={openCreate}>

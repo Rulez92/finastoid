@@ -34,7 +34,7 @@
 // }) {
 //   const sp = await searchParams;
 
-//   // Only a known status is kept. Anything else means "all statuses".
+//   // Only a known status is kept. Anything else means "All status".
 //   const rawStatus = first(sp.status);
 //   const status = PAYOUT_STATUSES.some((s) => s === rawStatus) ? rawStatus : "";
 //   const search = first(sp.search).trim().slice(0, 40);
@@ -113,7 +113,7 @@ export default async function AdminPayoutsPage({
 }) {
   const sp = await searchParams;
 
-  // Only a known status is kept. Anything else means "all statuses".
+  // Only a known status is kept. Anything else means "All status".
   const rawStatus = first(sp.status);
   const status = PAYOUT_STATUSES.some((s) => s === rawStatus) ? rawStatus : "";
   const search = first(sp.search).trim().slice(0, 40);

@@ -256,7 +256,7 @@ export function AffiliateForm({
                   allowClear
                   showSearch
                   optionFilterProp="label"
-                  placeholder="No stockist (unassigned)"
+                  placeholder="No associate (unassigned)"
                   options={options.map((s) => ({
                     value: s.id,
                     label: s.name,

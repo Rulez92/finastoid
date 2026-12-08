@@ -19,7 +19,7 @@ export async function generateMetadata({
   return {
     title: stockist
       ? `Edit ${stockist.name} — Finasto Admin`
-      : "Edit Stockist — Finasto Admin",
+      : "Edit Associate — Finasto Admin",
     robots: { index: false, follow: false },
   };
 }

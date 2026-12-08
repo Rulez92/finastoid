@@ -370,14 +370,14 @@ export function TopStockists({
     <RankedCard
       headingId="top-stockists-heading"
       title="Top associates"
-      href="/admin/stockists"
+      href="/admin/associates"
       rows={stockists.map((s) => ({
         name: s.name,
         detail: ordersLabel(s.orders),
         revenue: s.revenue,
       }))}
-      emptyTitle="No stockist sales in this period"
-      emptyText="Your best stockists appear here once orders come in."
+      emptyTitle="No associate sales in this period"
+      emptyText="Your best associate appear here once orders come in."
       rates={rates}
       currency={currency}
       className={className}

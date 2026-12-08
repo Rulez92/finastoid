@@ -45,7 +45,7 @@ export function StockistFilters({
   const [isAdding, startAdding] = useTransition();
   
   useEffect(() => {
-    router.prefetch("/admin/stockists/new");
+    router.prefetch("/admin/assocites/new");
   }, [router]);
 
     const [query, setQuery] = useState(search);
@@ -101,14 +101,14 @@ export function StockistFilters({
         />
 
         <Link
-          href="/admin/stockists/new"
+          href="/admin/associates/new"
           aria-busy={isAdding}
           onClick={(e) => {
             // Let the browser handle new-tab clicks (Ctrl/Cmd/middle click).
             if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
             e.preventDefault();
             startAdding(() => {
-              router.push("/admin/stockists/new");
+              router.push("/admin/associates/new");
             });
           }}
           className={cn(

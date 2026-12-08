@@ -132,7 +132,7 @@ export function StockistForm({
           : await updateStockist(stockist!.id, input);
 
       if (result.success) {
-        router.push("/admin/stockists");
+        router.push("/admin/associates");
         router.refresh();
         return;
       }
@@ -337,7 +337,7 @@ export function StockistForm({
                 <Space.Compact block>
                   <div className="flex gap-3">
                     <Button
-                      onClick={() => router.push("/admin/stockists")}
+                      onClick={() => router.push("/admin/associates")}
                       disabled={isPending}
                       style={{ width: "35%" }}
                       size="large"
