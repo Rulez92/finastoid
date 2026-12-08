@@ -185,13 +185,13 @@ export async function requestResetAction(
   try {
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
     const from = process.env.SUPPORT_FROM_EMAIL;
-    const apiKey = process.env.RESEND_API_KEY;
+    const apiKey = process.env.RESEND_KEY;
 
     if (!siteUrl || !from || !apiKey) {
       console.error("[reset] Missing env vars", {
         NEXT_PUBLIC_SITE_URL: !!siteUrl,
         RESEND_FROM_EMAIL: !!from,
-        RESEND_API_KEY: !!apiKey,
+        RESEND_KEY: !!apiKey,
       });
       return { ok: true };
     }
