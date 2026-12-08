@@ -6,7 +6,7 @@ import { StockistShell } from "@/components/associate/layout/stockist-shell";
 import { getMyUnreadPartnerAnnouncementCount } from "@/lib/partner/announcement-queries";
 
 export const metadata: Metadata = {
-  title: "Stockist — Finasto",
+  title: "Associate — Finasto",
   robots: { index: false, follow: false },
 };
 

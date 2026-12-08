@@ -33,27 +33,27 @@ export type StockistNavItem = {
 };
 
 export const stockistNav: StockistNavItem[] = [
-  { label: "Dashboard", href: "/stockist", icon: LayoutDashboard },
+  { label: "Dashboard", href: "/associate", icon: LayoutDashboard },
   // { label: "Products", href: "/stockist/products", icon: Package },
   // { label: "Bulk Orders", href: "/stockist/bulk-orders", icon: Boxes },
   // { label: "Inventory", href: "/stockist/inventory", icon: Warehouse },
   // { label: "Orders", href: "/stockist/orders", icon: ShoppingBag },
   {
     label: "Affiliate Requests",
-    href: "/stockist/affiliate-requests",
+    href: "/associate/affiliate-requests",
        icon: UserPlus,
   },
-   { label: "Payouts Requests", href: "/stockist/payouts", icon: Wallet },
-{ label: "Promotions", href: "/stockist/promotions", icon: Gift },
+   { label: "Payouts Requests", href: "/associate/payouts", icon: Wallet },
+{ label: "Promotions", href: "/associate/promotions", icon: Gift },
 //  { label: "Personal Orders", href: "/shop", icon: BadgePercent },
  
-    { label: "Announcements", href: "/stockist/announcements", icon: Megaphone },
-       { label: "Support", href: "/stockist/support", icon: MessageCircle },
-  { label: "Settings", href: "/stockist/settings", icon: Settings },
+    { label: "Announcements", href: "/associate/announcements", icon: Megaphone },
+       { label: "Support", href: "/associate/support", icon: MessageCircle },
+  { label: "Settings", href: "/associate/settings", icon: Settings },
 
 ];
 
 export function isNavActive(pathname: string, href: string) {
-  if (href === "/stockist") return pathname === "/stockist";
+  if (href === "/associate") return pathname === "/associate";
   return pathname === href || pathname.startsWith(href + "/");
 }

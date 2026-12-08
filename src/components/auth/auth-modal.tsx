@@ -1165,7 +1165,7 @@ export function AuthModal({
    className="block h-[2px] w-14 rounded-full bg-gradient-to-r from-green to-copper"
   />
   <p className="text-center font-sans text-[13px] leading-relaxed text-espresso/65">
-    Exclusive access for registered FINASTO™ Brand Promoters and Stockists.
+    Exclusive access for registered FINASTO™ Brand Promoters and Associates.
   </p>
 </motion.div>
                     </form>

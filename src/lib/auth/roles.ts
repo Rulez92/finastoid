@@ -3,7 +3,7 @@ export type Role = "admin" | "affiliate" | "stockist";
 export const roleHome: Record<Role, string> = {
   admin: "/admin",
   affiliate: "/affiliate",
-  stockist: "/stockist",
+  stockist: "/associate",
 };
 
 // Flip to true as each portal gets built

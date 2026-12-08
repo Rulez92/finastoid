@@ -27,7 +27,7 @@ export async function updateSession(request: NextRequest) {
   const user = data?.claims ?? null;
 
   const path = request.nextUrl.pathname;
-  const protectedArea = ["/admin", "/affiliate", "/stockist"].some(
+  const protectedArea = ["/admin", "/affiliate", "/associate"].some(
     (p) => path === p || path.startsWith(p + "/"),
   );
 

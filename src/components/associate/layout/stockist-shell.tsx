@@ -216,7 +216,7 @@ export function StockistShell({
   const pathname = usePathname();
   // Until username, phone and country are saved, only Settings is usable.
   const needsProfile =
-    !profileLocked && !pathname.startsWith("/stockist/settings");
+    !profileLocked && !pathname.startsWith("/associate/settings");
   const title =
     stockistNav.find((i) => isNavActive(pathname, i.href))?.label ?? "Stockist";
   const initials = (name || email || "S").trim().slice(0, 2).toUpperCase();
@@ -403,7 +403,7 @@ export function StockistShell({
                 commissions.
               </p>
               <Link
-                href="/stockist/settings"
+                href="/associate/settings"
                 className="group mt-6 inline-flex h-11 touch-manipulation items-center justify-center gap-2 rounded-full border border-aff-gold-500/60 bg-gradient-to-br from-green-deep to-green px-6 font-sans text-[14px] font-medium text-aff-cream-50 shadow-[0_12px_28px_-12px_rgba(35,77,42,0.9)] transition-all duration-200 active:scale-[0.97] active:from-aff-green-800 active:to-aff-green-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aff-gold-600 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:from-aff-green-800 hover:to-aff-green-900"
               >
                 Go to Settings
@@ -416,7 +416,7 @@ export function StockistShell({
             </div>
           ) : (
             <>
-              {!bankComplete && !pathname.startsWith("/stockist/settings") && (
+             {!bankComplete && !pathname.startsWith("/associate/settings") && (
                 <div
                   role="status"
                   className="mb-4 flex flex-col gap-3 rounded-xl border border-aff-gold-500/50 bg-aff-ivory p-4 sm:mb-6 sm:flex-row sm:items-center sm:justify-between"

@@ -272,9 +272,9 @@ export function ForgotPasswordForm({
                 className="h-6 w-6 text-green-deep"
                 aria-hidden="true"
               />
-              <p className="font-sans text-[14px] leading-relaxed text-espresso">
-               Check your inbox and spam folder.
-              </p>
+             <p className="font-sans text-[14px] leading-relaxed text-espresso">
+  Didn't receive the email? Check your spam or junk folder.
+</p>
             </div>
 
             <button

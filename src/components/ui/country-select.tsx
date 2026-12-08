@@ -13,7 +13,10 @@ const regionNames = new Intl.DisplayNames(["en"], { type: "region" });
 export type CountryOption = { code: CountryCode; name: string };
 
 // Built once when the file loads, not on every render.
+const EXCLUDED = new Set<string>(["ID"]); // Indonesia; add more codes here if needed
+
 export const COUNTRIES: CountryOption[] = getCountries()
+  .filter((code) => !EXCLUDED.has(code))
   .map((code) => ({ code, name: regionNames.of(code) ?? code }))
   .sort((a, b) => a.name.localeCompare(b.name));
 

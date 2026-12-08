@@ -98,13 +98,13 @@ export default async function StockistDashboardPage({
 
               <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
                 <Link
-                  href="/stockist/payouts"
+                  href="/associate/payouts"
                   className="inline-flex h-11 touch-manipulation items-center justify-center rounded-full bg-gradient-to-r from-aff-gold-600 via-aff-gold-300 to-aff-gold-500 px-6 font-sans text-[14px] font-semibold text-aff-green-950 shadow-[0_10px_26px_-12px_rgba(241,204,156,0.7)] transition-all duration-200 active:scale-[0.97] motion-reduce:transition-none [@media(hover:hover)]:hover:-translate-y-0.5"
                 >
                   Payout request
                 </Link>
                 <Link
-                  href="/stockist/affiliate-requests"
+                  href="/associate/affiliate-requests"
                   className="inline-flex h-11 touch-manipulation items-center justify-center rounded-full border border-aff-gold-400/40 bg-aff-green-950/60 px-6 font-sans text-[14px] font-medium text-aff-gold-300 transition-colors active:scale-[0.97] [@media(hover:hover)]:hover:border-aff-gold-300 [@media(hover:hover)]:hover:bg-aff-green-950"
                 >
                   Affiliate requests
