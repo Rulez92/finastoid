@@ -27,7 +27,7 @@ export function AffiliateSalesPanel({
   return (
     <section className="aff-card rounded-2xl border border-aff-border bg-white p-5 shadow-[0_8px_24px_-12px_rgba(10,33,12,0.18)] sm:p-6">
       <h2 className="font-display text-[20px] font-semibold leading-tight text-aff-green-900">
-        Stockist &amp; Sales
+        Associates &amp; Sales
       </h2>
 
       {/* Assigned stockist */}
@@ -37,11 +37,11 @@ export function AffiliateSalesPanel({
         </span>
         <div className="min-w-0">
           <p className="font-sans text-[12px] text-aff-muted">
-            Assigned stockist
+            Assigned associate
           </p>
           {affiliate.stockistId && affiliate.stockistName ? (
             <Link
-              href={`/admin/stockists/${affiliate.stockistId}`}
+              href={`/admin/associate/${affiliate.stockistId}`}
               className="block truncate font-sans text-[14px] font-medium text-aff-green-900 transition-colors hover:text-aff-gold-600"
             >
               {affiliate.stockistName}
