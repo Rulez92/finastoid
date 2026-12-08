@@ -184,7 +184,7 @@ export async function requestResetAction(
 
   try {
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
-    const from = process.env.RESEND_FROM_EMAIL;
+    const from = process.env.SUPPORT_FROM_EMAIL;
     const apiKey = process.env.RESEND_API_KEY;
 
     if (!siteUrl || !from || !apiKey) {
