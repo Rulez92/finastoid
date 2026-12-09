@@ -16,8 +16,8 @@ export default async function AffiliateLinksPage() {
   return (
     <div className="mx-auto max-w-3xl">
       <p className="mb-6 max-w-xl font-sans text-[14px] leading-relaxed text-warm-gray">
-        Copy your link and share it. Orders placed through it are credited to
-        you.
+        Customers receive this discount when they shop using your referral link.
+
       </p>
 
       {link ? (

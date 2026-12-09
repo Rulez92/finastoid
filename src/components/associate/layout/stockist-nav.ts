@@ -39,8 +39,8 @@ export const stockistNav: StockistNavItem[] = [
   // { label: "Inventory", href: "/stockist/inventory", icon: Warehouse },
   // { label: "Orders", href: "/stockist/orders", icon: ShoppingBag },
   {
-    label: "Affiliate Requests",
-    href: "/associate/affiliate-requests",
+    label: "My Affiliates",
+    href: "/associate/my-affiliate",
        icon: UserPlus,
   },
    { label: "Payouts Requests", href: "/associate/payouts", icon: Wallet },

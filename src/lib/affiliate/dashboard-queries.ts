@@ -17,6 +17,7 @@ import { createClient } from "@/lib/supabase/server";
 import { listMyOrders, type MyOrderRow } from "@/lib/affiliate/orders-queries";
 import {
   DEFAULT_RANGE,
+  type CustomRange,
   type DashboardRange,
 } from "@/lib/affiliate/dashboard-ranges";
 
@@ -95,6 +96,7 @@ const RECENT_ORDERS = 5;
 // blocks that first, so this is only a safety net).
 export async function getMyDashboard(
   range: DashboardRange = DEFAULT_RANGE,
+  custom: CustomRange | null = null,
 ): Promise<MyDashboard | null> {
   const { user } = await requireRole("affiliate");
   const supabase = await createClient();
@@ -108,7 +110,11 @@ export async function getMyDashboard(
   if (!affiliate) return null;
 
   const [statsResult, earningsResult, recent] = await Promise.all([
-    supabase.rpc("my_dashboard_stats", { p_range: range }),
+    supabase.rpc("my_dashboard_stats", {
+      p_range: custom ? "custom" : range,
+      p_from: custom?.from ?? null,
+      p_to: custom?.to ?? null,
+    }),
     supabase.rpc("affiliate_earnings_summary", {
       p_affiliate_id: affiliate.id,
     }),

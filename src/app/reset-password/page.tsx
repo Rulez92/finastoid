@@ -56,7 +56,7 @@ export default async function ResetPasswordPage() {
   if (!data.user) redirect("/forgot-password?error=expired");
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-cream px-4 py-10">
+    <main className=" bg-pattern flex min-h-screen items-center justify-center bg-cream px-4 py-10">
       <ResetPasswordForm />
     </main>
   );

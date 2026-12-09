@@ -253,7 +253,7 @@ export async function updateStockist(
   if (await isStockistEmailTaken(data.email, id)) {
     return {
       success: false,
-      error: "A stockist with this email already exists.",
+      error: "A associate with this email already exists.",
       fieldErrors: { email: ["Already in use"] },
     };
   }

@@ -6,7 +6,7 @@ import { BadgePercent } from "lucide-react";
 import { requireRole } from "@/lib/auth/server";
 import { getMyStockistDashboard } from "@/lib/stockist/dashboard-queries";
 import { getMyStockistProfile } from "@/lib/stockist/settings-queries";
-import { parseRange } from "@/lib/affiliate/dashboard-ranges";
+import { parseRange, parseCustomRange } from "@/lib/affiliate/dashboard-ranges";
 import { StatCards } from "@/components/associate/dashboard/stat-cards";
 import { SalesChart } from "@/components/associate/dashboard/sales-chart";
 import {
@@ -27,14 +27,24 @@ export const metadata: Metadata = {
 export default async function StockistDashboardPage({
   searchParams,
 }: {
-  searchParams: Promise<{ range?: string }>;
+  searchParams: Promise<{
+    range?: string | string[];
+    from?: string | string[];
+    to?: string | string[];
+  }>;
 }) {
   const { name } = await requireRole("stockist");
-  const { range } = await searchParams;
+  const sp = await searchParams;
+  const first = (v?: string | string[]) => (Array.isArray(v) ? v[0] : v);
+  const range = parseRange(first(sp.range));
+  const custom =
+    first(sp.range) === "custom"
+      ? parseCustomRange(first(sp.from), first(sp.to))
+      : null;
 
   // Independent reads run together instead of one after another.
   const [data, profile] = await Promise.all([
-    getMyStockistDashboard(parseRange(range)),
+    getMyStockistDashboard(range, custom),
     getMyStockistProfile(),
   ]);
 
@@ -73,8 +83,7 @@ export default async function StockistDashboardPage({
                   ) : null}
                 </h1>
                 <p className="mt-1.5 max-w-xl font-sans text-[13px] leading-relaxed text-aff-cream-50/75 sm:text-[14px]">
-                  Here is an overview of your commission earnings, affiliate
-                  sales and payouts for the selected period.
+                 View your commission earnings, affiliate sales and payout summary for the selected period.
                 </p>
 
                 {profile && (
@@ -117,7 +126,12 @@ export default async function StockistDashboardPage({
 
       <StatCards data={data} />
 
-      <SalesChart daily={data.daily} range={data.range} bucket={data.bucket} />
+      <SalesChart
+        daily={data.daily}
+        range={data.range}
+        bucket={data.bucket}
+        custom={custom}
+      />
 
       <div className="grid gap-4 sm:gap-6 lg:grid-cols-2">
         <TopAffiliatesCard affiliates={data.topAffiliates} />

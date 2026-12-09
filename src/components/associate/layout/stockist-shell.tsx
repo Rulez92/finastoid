@@ -434,13 +434,12 @@ export function StockistShell({
                         Add your bank details
                       </p>
                       <p className="mt-0.5 font-sans text-[13px] leading-relaxed text-aff-muted">
-                       Finasto™ needs them to pay your commissions. You
-                        can&apos;t request a payout until they are saved.
+                       Finasto™ needs your bank details to pay your commissions. You can request a payout once your bank details have been saved.
                       </p>
                     </div>
                   </div>
                   <Link
-                    href="/stockist/settings"
+                    href="/associate/settings"
                     className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-full border border-aff-gold-500/60 bg-gradient-to-br from-green-deep to-green px-5 font-sans text-[13px] font-medium text-aff-cream-50 transition-all active:scale-[0.97]"
                   >
                     Add bank details

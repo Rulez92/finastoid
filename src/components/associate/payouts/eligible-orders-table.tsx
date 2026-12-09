@@ -27,7 +27,7 @@ import type {
 import RequestPayoutDialog from "./request-payout-dialog";
 
 const MAX_ORDERS = 200; // same limit as request_stockist_payout()
-const SETTINGS_PATH = "/stockist/settings";
+const SETTINGS_PATH = "/associate/settings";
 
 const usd = (n: number) =>
   new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(

@@ -58,8 +58,7 @@ export default async function StockistPromotionsPage() {
               Promotions
             </h1>
             <p className="mt-1.5 font-sans text-[14px] text-aff-cream-50/70">
-              Offers and rewards from Finasto™. Hit your target before the
-              timer ends.
+              Explore exclusive offers and rewards from Finasto™. Check available promotions and their terms.
             </p>
           </div>
         </div>

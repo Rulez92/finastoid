@@ -22,6 +22,7 @@ import { requireRole } from "@/lib/auth/server";
 import { createClient } from "@/lib/supabase/server";
 import {
   DEFAULT_RANGE,
+  type CustomRange,
   type DashboardRange,
 } from "@/lib/affiliate/dashboard-ranges";
 
@@ -143,13 +144,18 @@ type RawDashboard = {
 
 export async function getMyStockistDashboard(
   range: DashboardRange = DEFAULT_RANGE,
+  custom: CustomRange | null = null,
 ): Promise<StockistDashboard> {
   await requireRole("stockist");
   const supabase = await createClient();
 
   const { data, error } = await supabase.rpc(
     "my_stockist_commission_dashboard",
-    { p_range: range },
+    {
+      p_range: custom ? "custom" : range,
+      p_from: custom?.from ?? null,
+      p_to: custom?.to ?? null,
+    },
   );
 
   if (error) {

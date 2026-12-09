@@ -99,7 +99,7 @@ export function RecentOrders({
               aria-hidden="true"
             />
           </span>
-          Recent orders
+          Recent Orders
         </p>
         {orders.length > 0 && (
           <Link
@@ -120,7 +120,7 @@ export function RecentOrders({
         <div className="flex flex-1 items-center justify-center px-4 pb-6">
           <Empty
             image={Empty.PRESENTED_IMAGE_SIMPLE}
-            description="No orders yet. When someone buys through your link, the order shows up here."
+            description="No orders yet. Share your referral link to start generating sales."
           />
         </div>
       ) : (

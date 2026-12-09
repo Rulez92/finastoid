@@ -574,7 +574,7 @@ export function OrdersFilters({
                 allowClear
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search by order number"
+                placeholder="Search by Order Number"
                 className="w-full sm:w-[320px]"
                 aria-label="Search orders by order number"
               />

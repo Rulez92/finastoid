@@ -41,9 +41,8 @@ export default async function StockistPayoutsPage() {
                   </span>
                 </h1>
                 <p className="mt-1.5 max-w-xl font-sans text-[13px] leading-relaxed text-aff-cream-50/75 sm:text-[14px]">
-                  Commission on verified sales of your assigned affiliates.
-                  Select sales for payout, submit your request, and track
-                  payment status.
+                  View commissions earned from eligible sales by your assigned affiliates. Submit payout requests and track their payment status.
+
                 </p>
               </div>
 

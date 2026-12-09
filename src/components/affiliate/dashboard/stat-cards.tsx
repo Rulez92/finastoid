@@ -697,7 +697,7 @@ function HeroCard({
                 aria-hidden
                 className="h-2 w-2 rounded-full bg-aff-gold-300"
               />
-             Pending (Refund Period)
+             Pending 
             </dt>
             <dd className="font-semibold text-aff-cream-50 [font-variant-numeric:tabular-nums]">
               {pending}
@@ -768,17 +768,17 @@ export function StatCards({
       />
 
       {/* 1 per row on small phones, 3 across from 640px. */}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <QuietCard
           index={1}
           tone="orders"
-          title="Total orders"
+          title="Total Orders"
           icon={ShoppingBag}
           value={counts.totalOrders}
           format={(n) => count.format(Math.round(n))}
           hint={`${count.format(counts.paidOrders)} paid`}
         />
-        <QuietCard
+        {/* <QuietCard
           index={2}
           tone="refunds"
           title="Refunds"
@@ -786,11 +786,11 @@ export function StatCards({
           value={counts.refundedOrders}
           format={(n) => count.format(Math.round(n))}
           hint="Refunded Orders"
-        />
+        /> */}
         <QuietCard
           index={3}
           tone="paid"
-          title="Paid out"
+          title="Paid Out"
           icon={BadgeCheck}
           value={earnings.paidUsd}
           format={usd}

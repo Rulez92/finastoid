@@ -13,6 +13,57 @@
   --sb-blend: #c58a35;         /* solid fallback (Firefox, new Chrome) */
 }
 
+/* Date range picker: brand theme + mobile */
+.aff-range-picker.ant-picker {
+  border-color: var(--color-aff-border);
+  background: var(--color-aff-ivory);
+  border-radius: 12px;
+}
+.aff-range-picker.ant-picker:hover,
+.aff-range-picker.ant-picker-focused {
+  border-color: var(--color-aff-gold-600);
+  box-shadow: none;
+}
+.aff-range-picker .ant-picker-active-bar {
+  background: var(--color-aff-gold-600);
+}
+
+.aff-range-popup .ant-picker-panel-container {
+  border: 1px solid var(--color-aff-gold-500);
+  border-radius: 14px;
+}
+.aff-range-popup .ant-picker-header-view button:hover {
+  color: var(--color-aff-gold-600);
+}
+.aff-range-popup .ant-picker-cell-in-view.ant-picker-cell-range-start .ant-picker-cell-inner,
+.aff-range-popup .ant-picker-cell-in-view.ant-picker-cell-range-end .ant-picker-cell-inner,
+.aff-range-popup .ant-picker-cell-in-view.ant-picker-cell-selected .ant-picker-cell-inner {
+  background: var(--color-aff-green-900);
+  color: var(--color-aff-gold-300);
+}
+.aff-range-popup .ant-picker-cell-in-view.ant-picker-cell-in-range::before,
+.aff-range-popup .ant-picker-cell-in-view.ant-picker-cell-range-start::before,
+.aff-range-popup .ant-picker-cell-in-view.ant-picker-cell-range-end::before {
+  background: color-mix(in srgb, var(--color-aff-gold-300) 30%, transparent);
+}
+.aff-range-popup .ant-picker-cell-today .ant-picker-cell-inner::before {
+  border-color: var(--color-aff-gold-600);
+}
+
+/* Phones: stack the two months and keep the popup inside the screen */
+@media (max-width: 640px) {
+  .aff-range-popup {
+    max-width: calc(100vw - 16px);
+  }
+  .aff-range-popup .ant-picker-panels {
+    flex-direction: column;
+  }
+  .aff-range-popup .ant-picker-panel-container {
+    max-width: calc(100vw - 16px);
+    overflow-x: auto;
+  }
+}
+
 /* Firefox and Chrome 121+ (solid color only, transparent track) */
 * {
   scrollbar-width: thin;

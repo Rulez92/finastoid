@@ -200,7 +200,7 @@ export function StockistAnnouncementsList({
               </h1>
               <p className="mt-1 font-sans text-[13px] leading-relaxed text-aff-cream-50/75">
                 {items.length === 0
-                  ? "News, updates and files from the Finasto™ team."
+                  ? "News and updates from the Finasto™ team."
                   : `${unreadCount} New · ${items.length} Total `}
               </p>
             </div>
@@ -256,7 +256,7 @@ export function StockistAnnouncementsList({
           <p className="mt-1 max-w-xs font-sans text-[13px] leading-relaxed text-aff-muted">
             {filter === "unread"
               ? "Nothing new since your last visit."
-              : "When the Finasto™ team shares something, it will appear here."}
+              : "When the Finasto™ team shares an update, it will appear here."}
           </p>
         </div>
       ) : (

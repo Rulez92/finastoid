@@ -239,7 +239,7 @@ export function ForgotPasswordForm({
           </h1>
           <p className="mt-1.5 font-sans text-[13px] text-espresso/70">
             {sentTo
-              ? "We've sent you a link to reset your password"
+              ? "We've sent you a password reset link. Please follow the instructions in the email to reset your password."
               : "Enter your email and we'll send you a reset link"}
           </p>
         </div>
@@ -273,7 +273,7 @@ export function ForgotPasswordForm({
                 aria-hidden="true"
               />
              <p className="font-sans text-[14px] leading-relaxed text-espresso">
-  Didn't receive the email? Check your spam or junk folder.
+  Didn't receive the email? Please check your spam or junk folder.
 </p>
             </div>
 
@@ -284,7 +284,7 @@ export function ForgotPasswordForm({
               className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-green-deep font-sans text-[15px] font-medium text-cream-soft transition-all hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-70"
             >
               {resending && <Loader2 className="h-4 w-4 animate-spin" />}
-              {cooldown > 0 ? `Resend email in ${cooldown}s` : "Resend email"}
+              {cooldown > 0 ? `Resend Email in ${cooldown}s` : "Resend Email"}
             </button>
 
             <button
@@ -354,7 +354,7 @@ export function ForgotPasswordForm({
             className="inline-flex items-center gap-1.5 font-sans text-[13px] text-espresso/70 underline-offset-4 transition-colors hover:text-green-deep hover:underline"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            Back to sign in
+            Back to Sign In
           </Link>
         </div>
       </div>

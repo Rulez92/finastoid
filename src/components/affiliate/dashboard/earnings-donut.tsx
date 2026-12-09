@@ -533,8 +533,7 @@ export function EarningsDonut({
             className="h-20 w-20 rounded-full border-[6px] border-dashed border-aff-gold-400/30"
           />
           <p className="text-center font-sans text-[13px] text-aff-cream-50/70">
-            No earnings yet. Your split will appear here after your first
-            commission.
+            No earnings yet. Your commission breakdown will appear here once you earn your first commission.
           </p>
         </div>
       ) : (

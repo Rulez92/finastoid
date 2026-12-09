@@ -24,3 +24,18 @@ export function parseRange(value: unknown): DashboardRange {
     ? (value as DashboardRange)
     : DEFAULT_RANGE;
 }
+export type CustomRange = { from: string; to: string }; // "YYYY-MM-DD"
+
+const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
+const MAX_CUSTOM_DAYS = 366;
+
+// Safe parse of ?from=&to= from the URL. Returns null if anything is wrong.
+export function parseCustomRange(from: unknown, to: unknown): CustomRange | null {
+  if (typeof from !== "string" || typeof to !== "string") return null;
+  if (!ISO_DAY.test(from) || !ISO_DAY.test(to)) return null;
+  const a = Date.parse(`${from}T00:00:00Z`);
+  const b = Date.parse(`${to}T00:00:00Z`);
+  if (Number.isNaN(a) || Number.isNaN(b) || a > b) return null;
+  if ((b - a) / 86_400_000 > MAX_CUSTOM_DAYS) return null;
+  return { from, to };
+}

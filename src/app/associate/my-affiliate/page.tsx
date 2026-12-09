@@ -58,7 +58,7 @@ import { Reveal } from "@/components/affiliate/dashboard/reveal";
 // requests, and hands plain data to the two components.
 
 export const metadata: Metadata = {
-  title: "Requests",
+  title: "My-Affiliates",
 };
 
 export default async function StockistRequestsPage() {
@@ -83,14 +83,13 @@ export default async function StockistRequestsPage() {
             <div className="relative z-10 flex flex-col gap-3 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-6">
               <div className="min-w-0">
                 <h1 className="break-words font-display text-[24px] font-semibold leading-tight text-aff-cream-50 sm:text-[30px]">
-                  Affiliate{" "}
+                 Affiliate Assignment{" "}
                   <span className="inline-block pb-1 bg-gradient-to-r from-aff-gold-600 via-aff-gold-300 to-aff-gold-500 bg-clip-text text-transparent">
                     Requests
                   </span>
                 </h1>
                 <p className="mt-1.5 max-w-xl font-sans text-[13px] leading-relaxed text-aff-cream-50/75 sm:text-[14px]">
-                  Ask Finasto™ to assign an affiliate to you, and follow the
-                  status of every request you send.
+                 Request an affiliate assignment from Finasto™ and track the status of each request.
                 </p>
               </div>
 
@@ -117,7 +116,7 @@ export default async function StockistRequestsPage() {
 
       <section>
         <h2 className="mb-3 font-display text-[20px] font-semibold leading-tight text-aff-green-900">
-          My requests
+          My affiliates
         </h2>
         <RequestsList requests={requests} />
       </section>

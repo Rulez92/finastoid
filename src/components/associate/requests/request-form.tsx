@@ -71,9 +71,7 @@ export function RequestForm() {
         Request an affiliate
       </h2>
       <p className="mb-5 mt-1 max-w-2xl font-sans text-[13px] leading-relaxed text-aff-muted">
-        Enter the affiliate&apos;s details and tell us why they should be
-        assigned to you. Finasto™ reviews every request, and nothing changes
-        until an admin approves it.
+        Submit the affiliate's details and explain why you are requesting this assignment. Each request is subject to review and approval by Finasto™.
       </p>
 
       {formError && (
@@ -98,10 +96,10 @@ export function RequestForm() {
         <Row gutter={[16, 0]}>
           <Col xs={24} md={12}>
             <Form.Item
-              label="Affiliate name"
+              label="Full Name"
               name="affiliateName"
               rules={[
-                { required: true, message: "Enter the affiliate's name" },
+                { required: true, message: "Enter  Name" },
                 { min: 2, message: "Enter at least 2 characters" },
                 { max: 100, message: "Keep the name under 100 characters" },
               ]}
@@ -112,10 +110,10 @@ export function RequestForm() {
 
           <Col xs={24} md={12}>
             <Form.Item
-              label="Affiliate email"
+              label="Email Address"
               name="affiliateEmail"
               rules={[
-                { required: true, message: "Enter the affiliate's email" },
+                { required: true, message: "Enter the  Email Adress" },
                 { type: "email", message: "Enter a valid email address" },
                 { max: 254, message: "That email is too long" },
               ]}
@@ -133,10 +131,10 @@ export function RequestForm() {
 
           <Col xs={24} md={12}>
             <Form.Item
-              label="Affiliate phone"
+              label="Phone Number "
               name="affiliatePhone"
               rules={[
-                { required: true, message: "Enter the affiliate's phone number" },
+                { required: true, message: "Enter  Phone Number" },
                 phoneRule,
               ]}
             >
@@ -146,7 +144,7 @@ export function RequestForm() {
 
           <Col xs={24}>
             <Form.Item
-              label="Description"
+              label="Reason for Request"
               name="description"
               rules={[
                 { required: true, message: "Please add a description" },

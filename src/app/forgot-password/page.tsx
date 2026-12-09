@@ -14,7 +14,7 @@ export default async function ForgotPasswordPage({
 }) {
   const { error } = await searchParams;
   return (
-    <main className="flex min-h-screen items-center justify-center bg-cream px-4 py-10">
+    <main className="flex min-h-screen items-center justify-center bg-pattern px-4 py-10">
       <ForgotPasswordForm linkExpired={error === "expired"} />
     </main>
   );

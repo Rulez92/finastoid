@@ -24,7 +24,8 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { Empty, Segmented, Select, Skeleton } from "antd";
+import { DatePicker, Empty, Segmented, Select, Skeleton } from "antd";
+import dayjs from "dayjs";
 import { motion, useReducedMotion } from "motion/react";
 import { TrendingUp } from "lucide-react";
 import { cn, formatPrice } from "@/lib/utils";
@@ -70,10 +71,12 @@ export function SalesChart({
   daily,
   range,
   bucket,
+  custom = null,
 }: {
   daily: StockistDashboardDay[];
   range: DashboardRange;
   bucket: "day" | "month";
+  custom?: { from: string; to: string } | null;
 }) {
   const router = useRouter();
   const reduce = useReducedMotion();
@@ -98,8 +101,20 @@ export function SalesChart({
     itemStyle: { color: "var(--color-aff-green-900)", fontWeight: 600 },
   };
 
-  const label =
-    DASHBOARD_RANGES.find((r) => r.value === range)?.label ?? "Chart";
+  const label = custom
+    ? `${custom.from} to ${custom.to}`
+    : (DASHBOARD_RANGES.find((r) => r.value === range)?.label ?? "Chart");
+
+  const onCustomChange = (
+    dates: [dayjs.Dayjs | null, dayjs.Dayjs | null] | null,
+  ) => {
+    if (!dates?.[0] || !dates?.[1]) return;
+    const from = dates[0].format("YYYY-MM-DD");
+    const to = dates[1].format("YYYY-MM-DD");
+    startTransition(() => {
+      router.replace(`?range=custom&from=${from}&to=${to}`, { scroll: false });
+    });
+  };
 
   const totalOrders = daily.reduce((sum, d) => sum + d.orders, 0);
   const totalCommission = daily.reduce((sum, d) => sum + d.commissionUsd, 0);
@@ -164,16 +179,16 @@ export function SalesChart({
           </motion.p>
           <p className="mt-1.5 break-words font-sans text-[12px] text-aff-muted">
             {metric === "commission"
-              ? `${totalOrders} ${totalOrders === 1 ? "order" : "orders"} earned commission`
+              ? `${totalOrders} ${totalOrders === 1 ? "order" : "orders"} generated commission`
               : `${formatPrice(totalCommission, "USD")} commission`}
             {" · "}
             <span className="text-aff-muted/80">
-              {bucket === "month" ? "Months are UTC" : "Days are UTC"}
+              {bucket === "month" ? "Aall Months are displayed in UTC" : "All Days are displayed in UTC"}
             </span>
           </p>
         </div>
 
-        <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center">
+        <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:justify-end">
                   <div
             role="tablist"
             aria-label="Chart metric"
@@ -199,7 +214,8 @@ export function SalesChart({
           </div>
           <Select<DashboardRange>
             size="large"
-            value={range}
+            value={custom ? undefined : range}
+            placeholder="Custom range"
             onChange={onRangeChange}
             options={DASHBOARD_RANGES.map((r) => ({
               value: r.value,
@@ -208,6 +224,20 @@ export function SalesChart({
             className="w-full sm:w-[170px]"
             aria-label="Chart period"
           />
+              <DatePicker.RangePicker
+  size="large"
+  className="aff-range-picker w-full sm:w-[270px]"
+  popupClassName="aff-range-popup"
+  placement="bottomRight"
+  format="DD MMM YYYY"
+  separator={<span className="text-aff-gold-600">→</span>}
+  placeholder={["Start date", "End date"]}
+  value={custom ? [dayjs(custom.from), dayjs(custom.to)] : null}
+  onChange={onCustomChange}
+  disabledDate={(d) => d.isAfter(dayjs(), "day")}
+  allowClear={false}
+  inputReadOnly
+/>
         </div>
       </div>
 
@@ -219,7 +249,7 @@ export function SalesChart({
         <div className="mt-4 flex min-h-[220px] flex-1 items-center justify-center rounded-xl border border-dashed border-aff-gold-500/40 bg-aff-ivory">
           <Empty
             image={Empty.PRESENTED_IMAGE_SIMPLE}
-            description="No commission in this period. Verified sales from your affiliates will appear here."
+            description="No commissions earned during this period. Commissions from eligible affiliate sales will appear here."
           />
         </div>
       ) : (

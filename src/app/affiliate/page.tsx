@@ -389,6 +389,8 @@
 // Desktop (lg: 1024px and up) keeps the exact same classes as before.
 // Only mobile (base), small (sm) and tablet (md) values were changed or added.
 
+
+
 import Image from "next/image";
 import { getMyDashboard } from "@/lib/affiliate/dashboard-queries";
 
@@ -399,7 +401,7 @@ import { EarningsDonut } from "@/components/affiliate/dashboard/earnings-donut";
 import { ReferralStrip } from "@/components/affiliate/dashboard/referral-strip";
 import { getMyReferralLink } from "@/lib/affiliate/referral-link-queries";
 import { getAffiliateDisplay } from "@/lib/affiliate/display-currency";
-import { parseRange } from "@/lib/affiliate/dashboard-ranges";
+import { parseRange, parseCustomRange } from "@/lib/affiliate/dashboard-ranges";
 import { Reveal } from "@/components/affiliate/dashboard/reveal";
 import { getMySettings } from "@/lib/affiliate/settings-queries";
 import { CommissionCard } from "@/components/affiliate/settings/commission-card";
@@ -414,13 +416,22 @@ export const metadata = { title: "Affiliate - Dashboard" };
 export default async function AffiliateDashboardPage({
   searchParams,
 }: {
-  searchParams: Promise<{ range?: string | string[] }>;
+  searchParams: Promise<{
+    range?: string | string[];
+    from?: string | string[];
+    to?: string | string[];
+  }>;
 }) {
-  const { range: rawRange } = await searchParams;
-  const range = parseRange(Array.isArray(rawRange) ? rawRange[0] : rawRange);
+  const sp = await searchParams;
+  const first = (v?: string | string[]) => (Array.isArray(v) ? v[0] : v);
+  const range = parseRange(first(sp.range));
+  const custom =
+    first(sp.range) === "custom"
+      ? parseCustomRange(first(sp.from), first(sp.to))
+      : null;
   // Independent reads run together instead of one after another.
  const [data, { currency, rates }, link, settings] = await Promise.all([
-    getMyDashboard(range),
+      getMyDashboard(range, custom),
     getAffiliateDisplay(), // locked display currency + rates (display only)
     getMyReferralLink(),
      getMySettings(),
@@ -495,7 +506,7 @@ if (!data || !settings) {
                 </h1>
                 <p className="mt-1.5 font-sans text-[12.5px] leading-relaxed text-aff-cream-50/75 min-[400px]:text-[13px] sm:text-[14px]">
                   {isNew
-                    ? "Your account is ready. Share your referral link to earn your first commission."
+                    ? "Your account is ready! Share your referral link and start earning commissions on eligible sales."
                     : "Track your performance, manage orders and grow your earnings."}
                 </p>
               </div>
@@ -528,8 +539,8 @@ if (!data || !settings) {
     </p>
     <p className="mt-1 font-sans text-[10px] text-aff-cream-50/55">
       {settings.discountPercent > 0
-        ? "Discount for customers who shop through your referral link."
-        : "no discount on your link"}
+        ? "Customers receive this discount when they shop using your referral link."
+        : "No discount on your link"}
     </p>
   </div>
 
@@ -589,7 +600,7 @@ if (!data || !settings) {
 
           {/* Below lg the card sizes itself (its header wraps on small screens
               and needs the room). From lg up it is the same fixed 380px as before. */}
-          <div className="min-w-0 lg:h-[380px]">
+          <div className="flex min-w-0 flex-col lg:min-h-[380px]">
             <OrdersChart
               daily={data.daily}
               range={data.range}

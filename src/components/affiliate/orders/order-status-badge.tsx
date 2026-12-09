@@ -99,7 +99,7 @@ const COMMISSION_STATE: Record<CommissionState, Entry> = {
     description: "Paid. Your commission starts counting once the order ships.",
   },
   in_window: {
-    label: "Refund window open",
+    label: "",
     tone: "info",
     icon: Hourglass,
     description:

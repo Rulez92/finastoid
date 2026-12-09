@@ -202,7 +202,7 @@ export function PromotionList({ items }: { items: StockistPromotionItem[] }) {
           No promotions yet
         </p>
         <p className="max-w-sm font-sans text-[14px] leading-relaxed text-aff-muted">
-          When Finasto™ runs an offer for stockists, it will show up here.
+         No promotions available at the moment. New offers and rewards from Finasto™ will appear here.
         </p>
       </div>
     );

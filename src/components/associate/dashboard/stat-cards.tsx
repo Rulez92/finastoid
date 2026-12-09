@@ -178,28 +178,29 @@ export function StatCards({ data }: { data: StockistDashboard }) {
           value={formatPrice(summary.availableUsd, "USD")}
           icon={Wallet}
           tone="hero"
-          hint="Ready for a payout request"
+          hint="Available for payout"
         />
         <StatCard
           title="Pending"
           value={formatPrice(summary.pendingUsd, "USD")}
           icon={Clock}
           tone="gold"
-          hint="Not shipped or in refund window"
+          hint="Not yet eligible for payout
+"
         />
         <StatCard
           title="In review"
           value={formatPrice(summary.inReviewUsd, "USD")}
           icon={Hourglass}
           tone="teal"
-          hint="Inside a requested payout"
+          hint="Included in a pending payout request"
         />
         <StatCard
           title="Paid"
           value={formatPrice(summary.paidUsd, "USD")}
           icon={BadgeCheck}
           tone="emerald"
-          hint="Already paid to you"
+          hint="Successfully paid to you"
         />
       </div>
 

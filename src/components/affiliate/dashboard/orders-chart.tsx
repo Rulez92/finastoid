@@ -30,7 +30,8 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { Empty, Segmented, Select, Skeleton } from "antd";
+import { DatePicker, Empty, Segmented, Select, Skeleton } from "antd";
+import dayjs from "dayjs";
 import { motion } from "motion/react";
 import { TrendingUp } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -80,12 +81,14 @@ export function OrdersChart({
   bucket,
   rates,
   currency,
+  custom = null,
 }: {
   daily: DashboardDay[];
   range: DashboardRange;
   bucket: "day" | "month";
   rates: RateMap;
   currency: string;
+  custom?: { from: string; to: string } | null;
 }) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
@@ -113,8 +116,20 @@ export function OrdersChart({
   // Amounts stay USD; the affiliate's locked currency is shown as "approx.".
   const amount = (n: number) => withApprox(n, "USD", currency, rates);
 
-  const label =
-    DASHBOARD_RANGES.find((r) => r.value === range)?.label ?? "Chart";
+  const label = custom
+    ? `${custom.from} to ${custom.to}`
+    : (DASHBOARD_RANGES.find((r) => r.value === range)?.label ?? "Chart");
+
+  const onCustomChange = (
+    dates: [dayjs.Dayjs | null, dayjs.Dayjs | null] | null,
+  ) => {
+    if (!dates?.[0] || !dates?.[1]) return;
+    const from = dates[0].format("YYYY-MM-DD");
+    const to = dates[1].format("YYYY-MM-DD");
+    startTransition(() => {
+      router.replace(`?range=custom&from=${from}&to=${to}`, { scroll: false });
+    });
+  };
 
   const totalOrders = daily.reduce((sum, d) => sum + d.orders, 0);
   const totalCommission = daily.reduce((sum, d) => sum + d.commissionUsd, 0);
@@ -197,7 +212,7 @@ export function OrdersChart({
           </p>
         </div> 
 
-        <div className="flex w-full flex-col gap-2 sm:w-auto sm:shrink-0 sm:flex-row sm:items-center">
+        <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:justify-end">
           <Segmented<"commission" | "orders">
             size="large"
             className="shrink-0 touch-manipulation font-medium [&_.ant-segmented-item-label]:!overflow-visible [&_.ant-segmented-item-label]:!text-clip [&_.ant-segmented-item-selected]:!bg-aff-green-900 [&_.ant-segmented-item-selected]:!text-aff-gold-300 [&_.ant-segmented-thumb]:!bg-aff-green-900"
@@ -210,8 +225,8 @@ export function OrdersChart({
           />
           <Select<DashboardRange>
             size="large"
-            placeholder=""
-            value={range}
+            placeholder="Custom range"
+            value={custom ? undefined : range}
             onChange={onRangeChange}
             options={DASHBOARD_RANGES.map((r) => ({
               value: r.value,
@@ -219,6 +234,20 @@ export function OrdersChart({
             }))}
             className="w-full sm:w-[170px]"
             aria-label="Chart period"
+          />
+          <DatePicker.RangePicker
+            size="large"
+            className="aff-range-picker w-full sm:w-[270px]"
+            popupClassName="aff-range-popup"
+            placement="bottomRight"
+            format="DD MMM YYYY"
+            separator={<span className="text-aff-gold-600">→</span>}
+            placeholder={["Start date", "End date"]}
+            value={custom ? [dayjs(custom.from), dayjs(custom.to)] : null}
+            onChange={onCustomChange}
+            disabledDate={(d) => d.isAfter(dayjs(), "day")}
+            allowClear={false}
+            inputReadOnly
           />
         </div>
       </div>
@@ -231,7 +260,7 @@ export function OrdersChart({
         <div className="mt-4 flex min-h-[220px] flex-1 items-center justify-center rounded-xl border border-dashed border-aff-gold-500/40 bg-aff-ivory">
           <Empty
             image={Empty.PRESENTED_IMAGE_SIMPLE}
-            description="No orders in this period. Share your link and they will appear here."
+            description="No orders yet. Orders placed through your referral link will appear here."
           />
         </div>
       ) : (
