@@ -174,7 +174,7 @@ const schema = z
   .object({
     password: z.string().min(8, "At least 8 characters").max(72),
     confirm: z.string().min(1, "Confirm your password"),
-  })
+  })  
   .refine((v) => v.password === v.confirm, {
     path: ["confirm"],
     message: "Passwords don't match",
@@ -371,7 +371,7 @@ export function ResetPasswordForm() {
             className="inline-flex items-center gap-1.5 font-sans text-[13px] text-espresso/70 underline-offset-4 transition-colors hover:text-green-deep hover:underline"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            Back to sign in
+            Back to sign In
           </Link>
         </div>
       </div>

@@ -520,33 +520,33 @@ export function OrdersFilters({
               value={status}
               onChange={(value) => updateParams({ status: value ?? "" })}
               allowClear
-              placeholder="All order status"
+              placeholder="All Orders status"
               className="w-full lg:w-[200px]"
               aria-label="Filter by order status"
               options={ORDER_STATUS_OPTIONS}
             />
 
-            <Select
+            {/* <Select
               size="large"
               value={paymentStatus}
               onChange={(value) => updateParams({ payment: value ?? "" })}
               allowClear
-              placeholder="All payment status"
+              placeholder="All Payment status"
               className="w-full lg:w-[210px]"
               aria-label="Filter by payment status"
               options={PAYMENT_STATUS_OPTIONS}
-            />
+            /> */}
 
-            <Select
+            {/* <Select
               size="large"
               value={commissionState}
               onChange={(value) => updateParams({ commission: value ?? "" })}
               allowClear
-              placeholder="All   status"
+              placeholder="All  status"
               className="w-full sm:col-span-2 lg:col-span-1 lg:w-[220px]"
               aria-label="Filter by commission state"
               options={COMMISSION_STATE_OPTIONS}
-            />
+            /> */}
 
             {hasFilters && (
               <button

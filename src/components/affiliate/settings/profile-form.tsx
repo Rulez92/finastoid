@@ -169,7 +169,7 @@ export function ProfileForm({
             <div className="font-display text-[18px] font-semibold text-aff-green-900">
               Profile
             </div>
-            <div className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-aff-gold-600">
+            <div className="mt-1.5 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-aff-gold-600">
               Finasto™ · Brand Affiliate
             </div>
           </div>
@@ -302,7 +302,7 @@ export function ProfileForm({
         <Form.Item
           label="Email"
           name="email"
-          extra="Your email is your login and can't be changed here."
+          extra= {<span className="text-[11px]">Your email is your login and can't be changed here.</span>}
         >
           <Input
             prefix={

@@ -12,8 +12,8 @@ export const SUPPORT_TEXT = {
     whatsappOff: "WhatsApp chat is unavailable right now",
   },
   composer: {
-    title: "Send us a message",
-    subtitle: "We will respond to your registered email address.",
+    title: "Send us a Message",
+    subtitle: "Our support team will reply to the email address of your account affiliate account.",
   },
   details: {
     title: "Your details",
@@ -30,7 +30,7 @@ export const SUPPORT_TEXT = {
     title: "Get help faster",
     items: [
       // "Include the order number or payout reference.",
-      "Describe what you expected and what happened.",
+      "Kindly describe the issue in detail so our team can assist you better.",
       // "Mention the date and amount, if it is about money.",
     ],
   },
@@ -39,7 +39,7 @@ export const SUPPORT_TEXT = {
     subject: "Subject",
     subjectPlaceholder: "e.g. Question about a payout",
     message: "Message",
-    messagePlaceholder: "Describe what you need help with",
+    messagePlaceholder: "Describe your question or issue in detail.",
     send: "Send message",
     sending: "Sending...",
     repliesGoTo: "Replies go to",

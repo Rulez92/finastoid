@@ -265,19 +265,19 @@ export default async function AffiliateSupportPage() {
 
               <dl className="mt-4 flex flex-col divide-y divide-aff-border font-sans text-[13px]">
                 <div className="flex items-center justify-between gap-3 py-2.5 first:pt-0">
-                  <dt className="text-aff-muted">{T.details.name}</dt>
+                  <dt className="text-aff-cream-50/65">{T.details.name}</dt>
                   <dd className="min-w-0 break-words text-end font-medium text-cream">
                     <bdi>{affiliate?.name ?? T.details.none}</bdi>
                   </dd>
                 </div>
                 <div className="flex items-center justify-between gap-3 py-2.5">
-                  <dt className="text-aff-muted">{T.details.code}</dt>
+                  <dt className="text-aff-cream-50/65">{T.details.code}</dt>
                   <dd className="min-w-0 break-words text-end font-medium text-cream">
                     <bdi>{affiliate?.referral_code ?? T.details.none}</bdi>
                   </dd>
                 </div>
                 <div className="flex items-center justify-between gap-3 py-2.5 last:pb-0">
-                  <dt className="text-aff-muted">{T.details.email}</dt>
+                  <dt className="text-aff-cream-50/65">{T.details.email}</dt>
                   <dd className="min-w-0 break-all text-end font-medium text-cream">
                     <bdi>{email || T.details.none}</bdi>
                   </dd>
@@ -297,7 +297,7 @@ export default async function AffiliateSupportPage() {
                   {T.response.title}
                 </h2>
               </div>
-              <p className="mt-3 font-sans text-[13px] leading-relaxed text-aff-muted">
+              <p className="mt-3 font-sans text-[13px] leading-relaxed text-aff-cream-50/65">
                 {T.response.body}
               </p>
             </section>
@@ -314,7 +314,7 @@ export default async function AffiliateSupportPage() {
                   {T.tips.title}
                 </h2>
               </div>
-              <ul className="mt-3 flex flex-col gap-2 font-sans text-[13px] leading-relaxed text-aff-muted">
+              <ul className="mt-3 flex flex-col gap-2 font-sans text-[13px] leading-relaxed text-aff-cream-50/65">
                 {T.tips.items.map((tip) => (
                   <li key={tip} className="flex items-start gap-2.5">
                     <span

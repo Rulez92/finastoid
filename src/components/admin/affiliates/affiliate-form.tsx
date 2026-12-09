@@ -189,16 +189,15 @@ export function AffiliateForm({
               </Form.Item>
 
               <Form.Item
-                label="Email"
+                label="Email Address"
                 name="email"
                 rules={[
                   { required: true, message: "Enter an email address" },
                   { type: "email", message: "Enter a valid email" },
                 ]}
                 extra={
-                  mode === "edit"
-                    ? "Email is the affiliate's login and can't be changed here."
-                    : "The invite email is sent to this address."
+                 <span className="text-[11px]">The invite email is sent to this address</span>
+                    
                 }
               >
                 <Input
@@ -234,7 +233,9 @@ export function AffiliateForm({
                 rules={[
                   { required: true, message: "Enter a discount (0 for none)" },
                 ]}
-                extra={`Percent off the product price for customers who buy through this affiliate's link. 0 = no discount. Maximum ${MAX_DISCOUNT_PERCENT}. Taken from company margin.`}
+                extra={<span className="text-[11px]">
+                  Percent off the product price for customers who buy through this affiliate's link. 0 = no discount. Maximum ${MAX_DISCOUNT_PERCENT}. 
+                </span>}
               >
                 <InputNumber
                   min={0}
@@ -249,7 +250,7 @@ export function AffiliateForm({
               <Form.Item
                 label="Associate"
                 name="stockistId"
-                extra="Optional. Leave empty to keep this affiliate unassigned."
+                // extra="Optional. Leave empty to keep this affiliate unassigned."
                 className="!mb-0"
               >
                 <Select

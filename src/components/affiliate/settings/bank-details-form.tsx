@@ -136,16 +136,12 @@ export function BankDetailsForm({
           <div className="font-display text-[18px] font-semibold text-aff-green-900">
             Bank details
           </div>
-          <div className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-aff-gold-600">
+          <div className="mt-1.5 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-aff-gold-600">
             Finasto™ pays only to your own account
           </div>
         </div>
       }
-      extra={
-        <span className="hidden text-[13px] text-aff-muted sm:inline">
-          Where Finasto pays your commissions
-        </span>
-      }
+      
     >
       <Form<FormValues>
         form={form}
@@ -245,7 +241,7 @@ export function BankDetailsForm({
                   message: "Use a 3-letter code, e.g. USD",
                 },
               ]}
-              extra="The currency you want to be paid in."
+              extra={<span className="text-[11px]">The currency you want to be paid in.</span>}
             >
               <AutoComplete
                 allowClear
@@ -272,7 +268,7 @@ export function BankDetailsForm({
               },
             },
           ]}
-          extra="Use your IBAN if you have one, otherwise your local account number."
+          extra={<span className="text-[11px]">Use your IBAN if you have one, otherwise your local account number.</span>}
         >
           <Input autoComplete="off" placeholder="IBAN or account number" />
         </Form.Item>
@@ -294,7 +290,7 @@ export function BankDetailsForm({
                   },
                 },
               ]}
-              extra="Recommended for international transfers."
+              extra={<span className="text-[11px]">Recommended for international transfers.</span>}
             >
               <Input placeholder="e.g. DEUTDEFF" maxLength={11} />
             </Form.Item>
@@ -304,7 +300,7 @@ export function BankDetailsForm({
               label="Routing code"
               name="routingCode"
               rules={[{ max: 30, message: "Max 30 characters" }]}
-              extra="Sort code, IFSC, ABA routing number, etc. Optional."
+              extra={<span className="text-[11px]">Sort code, IFSC, ABA routing number, etc. Optional.</span>}
             >
               <Input placeholder="Optional" />
             </Form.Item>

@@ -128,7 +128,7 @@ export function TopAffiliatesCard({
     <div className={CARD}>
       <TopLine />
       <CardHeader
-        title="Your  affiliates"
+        title="My affiliates"
         href="/associate/affiliate-requests"
         linkLabel="View all"
       />

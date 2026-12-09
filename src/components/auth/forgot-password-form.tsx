@@ -235,12 +235,12 @@ export function ForgotPasswordForm({
             />
           </Link>
           <h1 className="mt-4 font-display text-[30px] leading-tight text-green-deep">
-            {sentTo ? "Check your email" : "Forgot password"}
+            {sentTo ? "Check your email" : "Forgot Password"}
           </h1>
           <p className="mt-1.5 font-sans text-[13px] text-espresso/70">
             {sentTo
               ? "We've sent you a password reset link. Please follow the instructions in the email to reset your password."
-              : "Enter your email and we'll send you a reset link"}
+              : "Enter your email address, and we'll send you a password reset link"}
           </p>
         </div>
 
@@ -319,7 +319,7 @@ export function ForgotPasswordForm({
                 htmlFor="email"
                 className="font-sans text-[13px] font-medium text-espresso"
               >
-                Email
+                Email Address
               </label>
               <input
                 id="email"
@@ -343,7 +343,7 @@ export function ForgotPasswordForm({
               className="mt-1 flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-green-deep font-sans text-[15px] font-medium text-cream-soft transition-all hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-70"
             >
               {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
-              {isSubmitting ? "Sending…" : "Send reset link"}
+              {isSubmitting ? "Sending…" : "Send Reset Link"}
             </button>
           </form>
         )}

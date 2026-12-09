@@ -31,7 +31,7 @@ export const adminNav: AdminNavItem[] = [
     icon: Banknote,
   },
    { label: "Affiliates  Payouts", href: "/admin/payouts", icon: Wallet },
-  { label: "Requests", href: "/admin/requests", icon: Inbox },
+  { label: "New Affiliate Requests", href: "/admin/requests", icon: Inbox },
   { label: "Announcements", href: "/admin/announcement", icon: Megaphone },
 ];
 

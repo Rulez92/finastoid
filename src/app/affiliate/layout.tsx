@@ -31,19 +31,22 @@ export default async function AffiliateLayout({
 
   if (!affiliate || affiliate.status !== "active") {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-pattern p-6">
-        <div className="w-full max-w-md rounded-2xl border border-border bg-white p-8 text-center">
-          <h1 className="font-display text-[24px] leading-tight text-espresso">
+      <div className="flex min-h-screen items-center justify-center bg-aff-ivory p-6">
+        <div className="relative w-full max-w-md overflow-hidden rounded-2xl border border-aff-border bg-gradient-to-b from-aff-ivory to-white p-8 text-center shadow-[0_10px_30px_-22px_rgba(172,131,78,0.45)]">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-aff-gold-600 via-aff-gold-300 to-aff-gold-600 opacity-70"
+          />
+          <h1 className="font-display text-[24px] leading-tight text-aff-green-900">
             Account unavailable
           </h1> 
-          <p className="mt-3 font-sans text-[14px] leading-relaxed text-warm-gray">
-            Your affiliate account is currently inactive or has been removed.
-            Please contact the Finasto team if you think this is a mistake.
+          <p className="mt-3 font-sans text-[14px] leading-relaxed text-aff-muted">
+            Your affiliate account is currently inactive or unavailable. If you believe this is an error, please contact the Finasto™ Support Team for assistance.
           </p>
           <form action={signOutAction} className="mt-6">
             <button
               type="submit"
-              className="inline-flex h-11 cursor-pointer items-center justify-center rounded-full bg-espresso px-6 font-sans text-[14px] font-medium text-cream transition-colors hover:bg-espresso-deep"
+              className="inline-flex h-11 cursor-pointer items-center justify-center rounded-full bg-aff-green-900 px-6 font-sans text-[14px] font-medium text-aff-gold-300 transition-colors hover:bg-aff-green-950"
             >
               Sign out
             </button>

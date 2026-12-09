@@ -76,8 +76,7 @@ export function OrdersTable({
           No orders found
         </p>
         <p className="mt-1 max-w-xs font-sans text-[13px] text-aff-muted">
-          Try a different search or filter. Orders placed through your referral
-          links will appear here.
+         Try a different search or filter. Orders placed through your referral link will appear here.
         </p>
       </div>
     );

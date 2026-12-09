@@ -216,7 +216,7 @@ export function StockistForm({
                         />
                       }
                       disabled={mode === "edit"}
-                      placeholder="stockist@example.com"
+                      placeholder="associate@example.com"
                     />
                   </Form.Item>
                 </Col>
@@ -266,7 +266,7 @@ export function StockistForm({
                 label="Associate tier"
                 name="tierId"
                 rules={[{ required: true, message: "Choose a tier" }]}
-                extra="Commission is earned on verified sales of assigned affiliates, at this tier's rate."
+                extra= {<span className="text-[11px]">Commission is earned on verified sales of assigned affiliates, at this tier's rate.</span>}
                 className="!mb-0"
               >
                 <Select
@@ -286,7 +286,7 @@ export function StockistForm({
               title="Internal notes"
               extra={
                 <span className="text-[13px] text-neutral-500">
-                  Visible to admin only, never shown to the stockist
+                  Visible to admin only, never shown to the associate
                 </span>
               }
             >
@@ -329,7 +329,7 @@ export function StockistForm({
 
                 {mode === "create" && (
                   <p className="mb-4 text-[13px] leading-relaxed text-neutral-500">
-                    An invite email is sent automatically when the stockist is
+                    An invite email is sent automatically when the associate is
                     created, so they can set their own password and log in.
                   </p>
                 )}
