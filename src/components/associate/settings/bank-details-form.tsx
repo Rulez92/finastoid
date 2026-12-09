@@ -137,7 +137,7 @@ export function StockistBankDetailsForm({
           <div className="font-display text-[18px] font-semibold text-aff-green-900">
             Bank details
           </div>
-          <div className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-aff-gold-600">
+          <div className="mt-1.5 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-aff-gold-600">
             Finasto™ pays only to your own account
           </div>
         </div>
@@ -147,7 +147,7 @@ export function StockistBankDetailsForm({
       <Form<FormValues>
         form={form}
         layout="vertical"
-        requiredMark="optional"
+        // requiredMark="optional"
         initialValues={initialValues}
         onFinish={handleFinish}
         scrollToFirstError={{ behavior: "smooth", block: "center" }}
@@ -157,7 +157,7 @@ export function StockistBankDetailsForm({
           <Alert
             type="info"
             showIcon
-            message="Add your bank details so Finasto™ can pay your commissions."
+            message="Add your bank details to receive your commission payments."
             className="mb-4"
           />
         )}
@@ -242,7 +242,7 @@ export function StockistBankDetailsForm({
                   message: "Use a 3-letter code, e.g. USD",
                 },
               ]}
-              extra="The currency you want to be paid in."
+             extra={<span className="text-[11px]">The currency you want to be paid in.</span>}
             >
               <AutoComplete
                 allowClear
@@ -269,7 +269,7 @@ export function StockistBankDetailsForm({
               },
             },
           ]}
-          extra="Use your IBAN if you have one, otherwise your local account number."
+          extra={<span className="text-[11px]">Use your IBAN if you have one, otherwise your local account number.</span>}
         >
           <Input autoComplete="off" placeholder="IBAN or account number" />
         </Form.Item>
@@ -291,7 +291,7 @@ export function StockistBankDetailsForm({
                   },
                 },
               ]}
-              extra="Recommended for international transfers."
+              extra= {<span className="text-[11px]">Recommended for international transfers.</span>}
             >
               <Input placeholder="e.g. DEUTDEFF" maxLength={11} />
             </Form.Item>
@@ -300,8 +300,8 @@ export function StockistBankDetailsForm({
             <Form.Item
               label="Routing code"
               name="routingCode"
-              rules={[{ max: 30, message: "Max 30 characters" }]}
-              extra="Sort code, IFSC, ABA routing number, etc. Optional."
+              rules={[{ max: 30, message: "Max 30 characters" }]} 
+              extra=  {<span className="text-[11px]">Sort code, IFSC, ABA routing number, etc. Optional.</span>}
             >
               <Input placeholder="Optional" />
             </Form.Item>

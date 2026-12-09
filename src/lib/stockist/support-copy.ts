@@ -11,8 +11,8 @@ export const SUPPORT_TEXT = {
     whatsappOff: "WhatsApp chat is unavailable right now",
   },
   composer: {
-    title: "Send us a message",
-    subtitle: "We will reply to your login email.",
+    title: "Send Us a Message",
+    subtitle: "Our support team will reply to the email address associated with your account.",
   },
   details: {
     title: "Your details",
@@ -29,19 +29,19 @@ export const SUPPORT_TEXT = {
     title: "Get help faster",
     items: [
       // "Include the order number or payment reference.",
-      "Describe what you expected and what happened.",
+      "Kindly describe the issue in detail so our team can assist you better.",
       // "Mention the date, product and quantity, if it is about stock.",
     ],
   },
   form: {
     topics: "Quick topic",
     subject: "Subject",
-    subjectPlaceholder: "e.g. Question about a bulk order",
+    subjectPlaceholder: "e.g. Question about Payout Date",
     message: "Message",
-    messagePlaceholder: "Describe what you need help with",
+    messagePlaceholder: "Describe your question or issue in detail.",
     send: "Send message",
     sending: "Sending...",
-    repliesGoTo: "Replies go to",
+    repliesGoTo: "Replies will be sent to your registered email address.",
     sent: "Message sent. We will reply to",
     shortcut: "Ctrl + Enter to send",
   },
@@ -56,6 +56,6 @@ export const SUPPORT_TEXT = {
 
 export function whatsappGreeting(name?: string | null, email?: string | null) {
   return name && email
-    ? `Hello Finasto, I'm ${name} (stockist, ${email}). I need help with: `
-    : "Hello Finasto, I'm a stockist. I need help with: ";
+    ? `Hello Finasto, I'm ${name} (associate, ${email}). I need help with: `
+    : "Hello Finasto, I'm a associate. I need help with: ";
 }

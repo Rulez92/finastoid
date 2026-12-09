@@ -22,7 +22,7 @@ const dateFmt = new Intl.DateTimeFormat("en-GB", {
 });
 
 const CARD =
-  "relative isolate flex h-full flex-col overflow-hidden rounded-2xl border border-aff-border bg-gradient-to-b from-aff-ivory to-white p-4 pt-5 shadow-[0_10px_30px_-22px_rgba(172,131,78,0.45)] sm:p-5 sm:pt-6";
+  "relative isolate flex h-full flex-col overflow-hidden rounded-2xl border border-aff-gold-600/30 bg-gradient-to-b from-aff-green-900 to-aff-green-950 p-4 pt-5 shadow-[0_10px_30px_-22px_rgba(172,131,78,0.45)] sm:p-5 sm:pt-6";
 
 function CardHeader({
   title,
@@ -35,12 +35,12 @@ function CardHeader({
 }) {
   return (
     <div className="flex items-center justify-between gap-2">
-      <p className="font-sans text-[13px] font-semibold text-aff-green-900">
+      <p className="font-sans text-[13px] font-semibold text-white">
         {title}
       </p>
       <Link
         href={href}
-        className="group inline-flex shrink-0 items-center gap-1 rounded-full border border-aff-border bg-white px-3 py-1 font-sans text-[12px] font-medium text-aff-green-900 transition-colors [@media(hover:hover)]:hover:border-aff-gold-500 [@media(hover:hover)]:hover:bg-aff-ivory"
+        className="group inline-flex shrink-0 items-center gap-1 rounded-full border border-aff-gold-600/50 px-3 py-1 font-sans text-[12px] font-medium text-aff-gold-300 transition-colors [@media(hover:hover)]:hover:bg-white/10"
       >
         {linkLabel}
         <ArrowRight
@@ -63,8 +63,8 @@ function TopLine() {
 
 function EmptyState({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mt-3 flex flex-1 items-center justify-center rounded-xl border border-dashed border-aff-gold-500/40 bg-aff-ivory px-4 py-8 text-center">
-      <p className="font-sans text-[14px] text-aff-muted">{children}</p>
+    <div className="mt-3 flex flex-1 items-center justify-center rounded-xl border border-dashed border-aff-gold-500/40 bg-white/5 px-4 py-8 text-center">
+      <p className="font-sans text-[14px] text-white/60">{children}</p>
     </div>
   );
 }
@@ -77,27 +77,27 @@ function EmptyState({ children }: { children: React.ReactNode }) {
 const STATUS: Record<CommissionStatus, { label: string; cls: string }> = {
   pending: {
     label: "Pending",
-    cls: "border-aff-gold-600/40 bg-aff-gold-400/25 text-[#7A5526]",
+    cls: "border-aff-gold-600/40 bg-aff-gold-400/25 text-aff-gold-300",
   },
   available: {
     label: "Available",
-    cls: "border-[#2F9E6B]/40 bg-[rgba(47,158,107,0.12)] text-[#1F7A52]",
+    cls: "border-[#2F9E6B]/40 bg-[rgba(47,158,107,0.12)] text-[#6FD3A4]",
   },
   in_review: {
     label: "In review",
-    cls: "border-[#2E6F86]/40 bg-[rgba(46,111,134,0.10)] text-[#1F4E5F]",
+    cls: "border-[#2E6F86]/40 bg-[rgba(46,111,134,0.10)] text-[#8CC7DB]",
   },
   paid: {
     label: "Paid",
-    cls: "border-aff-green-900/30 bg-aff-green-900 text-aff-gold-300",
+    cls: "border-aff-green-900/30 bg-white/10 text-aff-gold-300",
   },
   refunded: {
     label: "Refunded",
-    cls: "border-[rgba(190,60,50,0.3)] bg-[rgba(190,60,50,0.08)] text-[#A3342B]",
+    cls: "border-[rgba(190,60,50,0.3)] bg-[rgba(190,60,50,0.08)] text-[#F08A80]",
   },
   cancelled: {
     label: "Cancelled",
-    cls: "border-aff-border bg-white text-aff-muted",
+    cls: "border-white/20 bg-white/10 text-white/70",
   },
 };
 
@@ -139,7 +139,7 @@ export function TopAffiliatesCard({
           appear here.
         </EmptyState>
       ) : (
-        <ul className="mt-3 divide-y divide-aff-border">
+        <ul className="mt-3 divide-y divide-white/10">
           {affiliates.map((a, i) => (
             <li
               key={`${a.name}-${i}`}
@@ -152,7 +152,7 @@ export function TopAffiliatesCard({
                     "flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-sans text-[12px] font-semibold",
                     i === 0
                       ? "bg-gradient-to-br from-aff-gold-300 via-aff-gold-400 to-aff-gold-600 text-aff-green-950"
-                      : "bg-aff-green-900 text-aff-gold-300",
+                      : "bg-white/10 text-aff-gold-300",
                   )}
                 >
                   {i === 0 ? (
@@ -162,20 +162,20 @@ export function TopAffiliatesCard({
                   )}
                 </span>
                 <div className="min-w-0">
-                  <p className="truncate font-sans text-[14px] font-semibold text-aff-green-900">
+                  <p className="truncate font-sans text-[14px] font-semibold text-white">
                     {a.name}
                   </p>
-                  <p className="truncate font-sans text-[12px] text-aff-muted">
+                  <p className="truncate font-sans text-[12px] text-white/60">
                     {a.orders} {a.orders === 1 ? "order" : "orders"} ·{" "}
                     {formatPrice(a.salesUsd, "USD")} sales
                   </p>
                 </div>
               </div>
               <div className="shrink-0 text-right">
-                <p className="font-sans text-[14px] font-semibold tabular-nums text-aff-green-900">
+                <p className="font-sans text-[14px] font-semibold tabular-nums text-white">
                   {formatPrice(a.commissionUsd, "USD")}
                 </p>
-                <p className="font-sans text-[11px] text-aff-muted">
+                <p className="font-sans text-[11px] text-white/60">
                   commission
                 </p>
               </div>
@@ -210,7 +210,7 @@ export function RecentCommissionsCard({
           No commissions yet. They appear here when an affiliate order is paid.
         </EmptyState>
       ) : (
-        <ul className="mt-3 divide-y divide-aff-border">
+        <ul className="mt-3 divide-y divide-white/10">
           {items.map((r) => (
             <li
               key={r.orderNumber}
@@ -219,15 +219,15 @@ export function RecentCommissionsCard({
               <div className="flex min-w-0 items-center gap-3">
                 <span
                   aria-hidden
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-aff-green-900 font-sans text-[12px] font-semibold text-aff-gold-300"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/10 font-sans text-[12px] font-semibold text-aff-gold-300"
                 >
                   {(r.affiliateName || "?").trim().slice(0, 1).toUpperCase()}
                 </span>
                 <div className="min-w-0">
-                  <p className="truncate font-sans text-[14px] font-semibold text-aff-green-900">
+                  <p className="truncate font-sans text-[14px] font-semibold text-white">
                     {r.orderNumber}
                   </p>
-                  <p className="truncate font-sans text-[12px] text-aff-muted">
+                  <p className="truncate font-sans text-[12px] text-white/60">
                     {r.affiliateName} · {dateFmt.format(new Date(r.createdAt))}
                   </p>
                 </div>
@@ -235,7 +235,7 @@ export function RecentCommissionsCard({
 
               <div className="flex items-center gap-3">
                 <div className="text-right">
-                  <p className="inline-flex items-center gap-1 font-sans text-[14px] font-semibold tabular-nums text-aff-green-900">
+                  <p className="inline-flex items-center gap-1 font-sans text-[14px] font-semibold tabular-nums text-white">
                     <Wallet
                       className="h-3.5 w-3.5 text-aff-gold-600"
                       strokeWidth={1.8}
@@ -243,7 +243,7 @@ export function RecentCommissionsCard({
                     />
                     {formatPrice(r.commissionUsd, "USD")}
                   </p>
-                  <p className="font-sans text-[11px] tabular-nums text-aff-muted">
+                  <p className="font-sans text-[11px] tabular-nums text-white/60">
                     {r.commissionPercent}% of{" "}
                     {formatPrice(r.orderTotalUsd, "USD")}
                   </p>

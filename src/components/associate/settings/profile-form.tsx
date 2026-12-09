@@ -225,6 +225,7 @@
 //     </Card>
 //   );
 // }
+
 "use client";
 
 import { useRef, useState, useTransition } from "react";
@@ -382,8 +383,8 @@ export function StockistProfileForm({ profile }: { profile: StockistProfile }) {
             <div className="font-display text-[18px] font-semibold text-aff-green-900">
               Profile
             </div>
-            <div className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-aff-gold-600">
-              Finasto™ · Stockist
+            <div className="mt-1.5 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-aff-gold-600">
+              Finasto™ · Brand Associate
             </div>
           </div>
         </div>
