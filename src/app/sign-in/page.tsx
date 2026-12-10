@@ -542,8 +542,8 @@ export default function SignInPage() {
                       aria-hidden="true"
                       className="block h-[2px] w-14 rounded-full bg-gradient-to-r from-green to-copper"
                     />
-                    <p className="text-center font-sans text-[13px] leading-relaxed text-green">
-                     Exclusive Global Access for Registered FINASTO™ Brand Promoters and Brand Associates. 
+                    <p className="text-center font-sans text-[15px] leading-relaxed text-green">
+                     Exclusive Global Access for Registered FINASTO™ Brand Promoters. 
                     </p>
                   </motion.div>
                 </form>

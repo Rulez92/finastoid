@@ -12,6 +12,7 @@ import {
   type LucideIcon,
   Megaphone,
   Banknote,
+  Layers,
 } from "lucide-react";
 
 export type AdminNavItem = { label: string; href: string; icon: LucideIcon };
@@ -19,7 +20,9 @@ export type AdminNavItem = { label: string; href: string; icon: LucideIcon };
 export const adminNav: AdminNavItem[] = [
   { label: "Dashboard", href: "/admin", icon: LayoutDashboard },
   { label: "Products", href: "/admin/products", icon: Package },
+  { label: "Associate Tiers", href: "/admin/associate-tiers", icon: Layers },
   { label: "Associates", href: "/admin/associates", icon: Store },
+  
   // { label: "Bulk Orders", href: "/admin/bulk-orders", icon: PackageOpen },
   { label: "Affiliates", href: "/admin/affiliates", icon: Users },
   { label: "Orders", href: "/admin/orders", icon: ShoppingCart },

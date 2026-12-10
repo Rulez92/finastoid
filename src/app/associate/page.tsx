@@ -72,7 +72,7 @@ export default async function StockistDashboardPage({
             <div className="relative z-10 flex flex-col justify-center gap-4 px-5 py-5 sm:min-h-[140px] sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-6">
               <div className="min-w-0">
                 <h1 className="break-words font-display text-[24px] font-semibold leading-tight text-aff-cream-50 sm:text-[32px]">
-                 Welcome to 
+                 Welcome 
                   {displayName ? (
                     <>
                     

@@ -17,7 +17,7 @@ const CONFIG: Record<
 > = {
   pending: { label: "Pending", color: "gold", icon: <ClockCircleOutlined /> },
   approved: {
-    label: "Approved",
+    label: "Active",
     color: "green",
     icon: <CheckCircleOutlined />,
   },

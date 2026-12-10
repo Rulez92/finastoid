@@ -236,9 +236,7 @@ export function AffiliateShell({
                 Complete your profile
               </h1>
               <p className="mt-3 font-sans text-[14px] leading-relaxed text-aff-muted">
-                 Add your phone number and country first so the Finasto™ team can
-                reach you. You can then add your bank details to receive
-                commissions.
+                Please add your phone number and country to your profile so the Finasto™ team can contact you. Once completed, you can add your bank details to receive your commissions.
               </p>
               <Link
                 href="/affiliate/settings"

@@ -128,7 +128,7 @@ export function TopAffiliatesCard({
     <div className={CARD}>
       <TopLine />
       <CardHeader
-        title="My affiliates"
+        title="My Affiliates"
         href="/associate/my-affiliates"
         linkLabel="View all"
       />
@@ -200,7 +200,7 @@ export function RecentCommissionsCard({
     <div className={CARD}>
       <TopLine />
       <CardHeader
-        title="Recent commissions"
+        title="Recent Commissions"
         href="/associate/payouts"
         linkLabel="Payouts"
       />
