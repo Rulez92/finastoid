@@ -75,8 +75,8 @@ const FEATURES = [
   },
   {
     icon: Boxes,
-    title: "Inventory Insights",
-    text: "Access your orders, purchase records, order history and detailed order information.",
+    title: "Discover More",
+    text: "Find out what makes our products distinctive, valuable, and worth exploring.",
   },
 ];
 
@@ -506,9 +506,9 @@ export default function SignInPage() {
                   <motion.div variants={rise} className="-mt-1 flex justify-end">
                     <Link
                       href="/forgot-password"
-                      className="rounded font-sans text-[14px] text-espresso/70 underline-offset-4 transition-colors hover:text-[#8a6420] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8c06a]/70"
+                      className="rounded font-sans text-[14px] text-green font-bold underline-offset-4 transition-colors hover:text-[#8a6420] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8c06a]/70"
                     >
-                      Forgot password?
+                      Forgot Password?
                     </Link>
                   </motion.div>
 
@@ -542,8 +542,8 @@ export default function SignInPage() {
                       aria-hidden="true"
                       className="block h-[2px] w-14 rounded-full bg-gradient-to-r from-green to-copper"
                     />
-                    <p className="text-center font-sans text-[13px] leading-relaxed text-espresso/65">
-                      Exclusive access for registered FINASTO™ Brand Promoters and Stockists.
+                    <p className="text-center font-sans text-[13px] leading-relaxed text-green">
+                     Exclusive Global Access for Registered FINASTO™ Brand Promoters and Brand Associates. 
                     </p>
                   </motion.div>
                 </form>

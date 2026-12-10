@@ -35,7 +35,7 @@ export function AffiliateShell({
   const [open, setOpen] = useState(false);
 
   
-    const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
@@ -207,7 +207,7 @@ export function AffiliateShell({
                 )}
               </div>
               <div className="hidden min-w-0 md:block">
-                <p className="max-w-[160px] truncate font-sans text-[13px] leading-tight text-aff-green-900">
+                <p className="max-w-[160px] truncate font-sans font-bold text-[13px] leading-tight text-aff-green-900">
                   {name || "Brand Affiliate  "}
                 </p>
                 {/* <p className="max-w-[160px] truncate font-sans text-[11px] leading-tight text-aff-muted">
@@ -236,8 +236,9 @@ export function AffiliateShell({
                 Complete your profile
               </h1>
               <p className="mt-3 font-sans text-[14px] leading-relaxed text-aff-muted">
-                Add your username, phone number and country first. Your country
-                decides the currency your prices are shown in.
+                 Add your phone number and country first so the Finasto™ team can
+                reach you. You can then add your bank details to receive
+                commissions.
               </p>
               <Link
                 href="/affiliate/settings"

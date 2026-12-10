@@ -173,7 +173,8 @@ export async function completeMyProfile(input: unknown): Promise<ActionResult> {
     p_country_name: d.countryName,
   });
 
-  if (error) {
+    if (error) {
+    console.error("[completeMyProfile]", error.code, error.message);
     // P0001 = a message the SQL function raised on purpose (for example
     // "That username is already taken"). Anything else is a real fault.
     return {

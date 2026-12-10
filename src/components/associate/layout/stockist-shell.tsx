@@ -369,12 +369,12 @@ export function StockistShell({
                 )}
               </div>
             <div className="min-w-0">
-  <p className="hidden max-w-[160px] truncate font-sans text-[13px] leading-tight text-aff-green-900 sm:block">
+  <p className="hidden max-w-[160px] truncate font-sans text-[13px] font-bold leading-tight text-aff-green-900 sm:block">
     {name || "Stockist"}
   </p>
-  <p className="hidden max-w-[160px] truncate font-sans text-[11px] leading-tight text-aff-muted sm:block">
+  {/* <p className="hidden max-w-[160px] truncate font-sans text-[11px] leading-tight text-aff-muted sm:block">
     {email}
-  </p>
+  </p> */}
 </div>
             </div>
           </div>
@@ -398,7 +398,7 @@ export function StockistShell({
                 Complete your profile
               </h1>
               <p className="mt-3 font-sans text-[14px] leading-relaxed text-aff-muted">
-                Add your phone number and country first so the Finasto team can
+                Add your phone number and country first so the Finasto™ team can
                 reach you. You can then add your bank details to receive
                 commissions.
               </p>

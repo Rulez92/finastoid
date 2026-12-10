@@ -129,7 +129,7 @@ export function TopAffiliatesCard({
       <TopLine />
       <CardHeader
         title="My affiliates"
-        href="/associate/affiliate-requests"
+        href="/associate/my-affiliates"
         linkLabel="View all"
       />
 

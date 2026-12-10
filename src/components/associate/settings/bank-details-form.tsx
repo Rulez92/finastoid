@@ -310,8 +310,7 @@ export function StockistBankDetailsForm({
 
         <p className="mb-4 text-[13px] leading-relaxed text-aff-muted">
           Finasto™ pays commissions only to a bank account held in your own
-          name, so the account holder name must match your profile. Your bank
-          details are visible only to you and the Finasto™ admin team.
+          name, so the account holder name must match your profile.
         </p>
 
         <div className="flex justify-end">

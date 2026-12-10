@@ -72,9 +72,10 @@ export default async function StockistDashboardPage({
             <div className="relative z-10 flex flex-col justify-center gap-4 px-5 py-5 sm:min-h-[140px] sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-6">
               <div className="min-w-0">
                 <h1 className="break-words font-display text-[24px] font-semibold leading-tight text-aff-cream-50 sm:text-[32px]">
-                  Welcome back
+                 Welcome to 
                   {displayName ? (
                     <>
+                    
                       ,{" "}
                       <span className="bg-gradient-to-r from-aff-gold-600 via-aff-gold-300 to-aff-gold-500 bg-clip-text text-transparent">
                         {displayName}
@@ -113,7 +114,7 @@ export default async function StockistDashboardPage({
                   Payout request
                 </Link>
                 <Link
-                  href="/associate/affiliate-requests"
+                  href="/associate/my-affiliates"
                   className="inline-flex h-11 touch-manipulation items-center justify-center rounded-full border border-aff-gold-400/40 bg-aff-green-950/60 px-6 font-sans text-[14px] font-medium text-aff-gold-300 transition-colors active:scale-[0.97] [@media(hover:hover)]:hover:border-aff-gold-300 [@media(hover:hover)]:hover:bg-aff-green-950"
                 >
                   Affiliate requests

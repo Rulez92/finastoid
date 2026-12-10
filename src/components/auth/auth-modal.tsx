@@ -1128,9 +1128,9 @@ export function AuthModal({
                         <Link
                           href="/forgot-password"
                           onClick={onClose}
-                          className="rounded font-sans text-[14px] text-espresso/70 underline-offset-4 transition-colors hover:text-[#8a6420] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8c06a]/70"
+                          className="rounded font-sans text-[14px] text-green font-bold underline-offset-4 transition-colors hover:text-[#8a6420] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8c06a]/70"
                         >
-                          Forgot password?
+                          Forgot Password?
                         </Link>
                       </motion.div>
 

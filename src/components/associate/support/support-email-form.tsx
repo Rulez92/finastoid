@@ -219,9 +219,9 @@ export function SupportEmailForm({ replyTo }: { replyTo: string }) {
 
       <div className="flex flex-col gap-3 border-t border-aff-border pt-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
-          <p className="break-words font-sans text-[12px] text-aff-muted">
+          <p className="break-words font-sans text-[13px] text-aff-muted">
             {TEXT.repliesGoTo}{" "}
-            <bdi className="font-medium text-aff-green-900">{replyTo}</bdi>
+            {/* <bdi className="font-medium text-aff-green-900">{replyTo}</bdi> */}
           </p>
           <p className="mt-0.5 hidden font-sans text-[11px] text-aff-muted/80 sm:block">
             {TEXT.shortcut}
