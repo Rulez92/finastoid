@@ -4,7 +4,7 @@ import { AdminShell } from "./admin-shell";
 import { MarketProvider } from "@/components/providers/market-provider";
 
 export const metadata: Metadata = {
-  title: "Admin — Finasto",
+  title: "Dashboard — Finasto™",
   robots: { index: false, follow: false },
 };
 

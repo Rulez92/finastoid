@@ -5,7 +5,7 @@ import {
   listTierOptions,
 } from "@/lib/admin/stockist-queries";
 export const metadata: Metadata = {
-  title: "Add Associate — Finasto Admin",
+  title: "Add Associate — Finasto™",
   robots: { index: false, follow: false },
 };
 

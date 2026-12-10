@@ -5,6 +5,20 @@ import { getCurrencyContext } from "@/lib/rates";
 import { AffiliateForm } from "@/components/admin/affiliates/affiliate-form";
 import { AffiliateSalesPanel } from "@/components/admin/affiliates/affiliate-sales-panel";
 
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const affiliate = UUID_RE.test(id) ? await getAffiliateById(id) : null;
+  return {
+    title: affiliate
+      ? `Edit ${affiliate.name} — Finasto™`
+      : "Edit Affiliate — Finasto™",
+    robots: { index: false, follow: false },
+  };
+}
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 

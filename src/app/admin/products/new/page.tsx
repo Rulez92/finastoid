@@ -4,7 +4,7 @@ import { ProductForm } from "../../../../components/admin/products/product-form"
 import { getFieldSuggestions } from "@/lib/admin/product-queries";
 
 export const metadata: Metadata = {
-  title: "Add Product — Finasto Admin",
+  title: "Add Product — Finasto™",
   robots: { index: false, follow: false },
 };
 

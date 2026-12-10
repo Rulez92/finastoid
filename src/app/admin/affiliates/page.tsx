@@ -8,7 +8,11 @@ import {
 import { listActiveStockistOptions } from "@/lib/admin/stockist-queries";
 import { AffiliateFilters } from "@/components/admin/affiliates/affiliate-filters";
 import { AffiliateTable } from "@/components/admin/affiliates/affiliate-table";
-
+import { Metadata } from "next";
+export const metadata: Metadata = {
+  title: "Affilates — Finasto™",
+  robots: { index: false, follow: false },
+};
 const PAGE_SIZE = 20;
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -65,7 +69,7 @@ export default async function AffiliatesPage({
             Affiliates
           </h2>
           <p className="mt-1 font-sans text-[14px] text-cream">
-            Add affiliates, optionally assign them to a stockist, and track
+            Add affiliates, optionally assign them to a associate, and track
             their status.
           </p>
         </div>

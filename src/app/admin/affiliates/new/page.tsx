@@ -1,6 +1,10 @@
 import { listActiveStockistOptions } from "@/lib/admin/stockist-queries";
 import { AffiliateForm } from "@/components/admin/affiliates/affiliate-form";
-
+import { Metadata } from "next";
+export const metadata: Metadata = {
+  title: "Add Affiliate — Finasto™",
+  robots: { index: false, follow: false },
+};
 export default async function NewAffiliatePage() {
   const stockistOptions = await listActiveStockistOptions();
 

@@ -18,8 +18,8 @@ export async function generateMetadata({
   const stockist = await getStockistById(id);
   return {
     title: stockist
-      ? `Edit ${stockist.name} — Finasto Admin`
-      : "Edit Associate — Finasto Admin",
+      ? `Edit ${stockist.name} — Finasto™`
+      : "Edit Associate — Finasto™",
     robots: { index: false, follow: false },
   };
 }

@@ -6,7 +6,7 @@ import { StockistTable } from "@/components/admin/stockists/stockist-table";
 import type { StockistStatus } from "@/lib/admin/stockist-queries";
 
 export const metadata: Metadata = {
-  title: "Associates — Finasto Admin",
+  title: "Associates — Finasto™ Admin",
   robots: { index: false, follow: false },
 };
 

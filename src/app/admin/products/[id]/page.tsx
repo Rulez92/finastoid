@@ -13,8 +13,8 @@ export async function generateMetadata({
   const product = await getProductById(id);
   return {
     title: product
-      ? `Edit ${product.name} — Finasto Admin`
-      : "Edit Product — Finasto Admin",
+      ? `Edit ${product.name} — Finasto™ `
+      : "Edit Product — Finasto™",
     robots: { index: false, follow: false },
   };
 }
