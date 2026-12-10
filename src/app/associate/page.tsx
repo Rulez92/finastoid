@@ -78,7 +78,7 @@ export default async function StockistDashboardPage({
                     
                       ,{" "}
                       <span className="bg-gradient-to-r from-aff-gold-600 via-aff-gold-300 to-aff-gold-500 bg-clip-text text-transparent">
-                        {displayName}
+                        {displayName}!
                       </span>
                     </>
                   ) : null}
