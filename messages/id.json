@@ -1,0 +1,36 @@
+{
+  "Header": {
+    "home": "Beranda Finasto",
+    "primaryNav": "Navigasi utama",
+    "switchLanguage": "Ganti ke bahasa Inggris",
+    "market": "Pasar: {country}, mata uang {currency}",
+    "account": "Akun",
+    "openBag": "Buka keranjang",
+    "openBagCount": "Buka keranjang, {count} produk",
+    "openMenu": "Buka menu",
+    "searchProducts": "Cari produk",
+    "closeSearch": "Tutup pencarian"
+  },
+  "Nav": {
+  "Home": "Beranda",
+  "Brand": "Merek",
+  "Shop": "Belanja",
+  "Track Order": "Lacak Pesanan",
+  "Contact": "Kontak",
+  "Exclusive Offers": "Penawaran Eksklusif",
+  "Customer Care": "Layanan Pelanggan",
+  "Shipping & Delivery": "Pengiriman",
+  "Returns & Refunds": "Pengembalian Barang & Dana",
+  "About Finasto": "Tentang Finasto",
+  "Our Story": "Kisah Kami",
+  "Vision & Mission": "Visi & Misi",
+  "Our Commitment to Quality": "Komitmen Kami terhadap Kualitas"
+},
+"MobileNav": {
+  "siteMenu": "Menu situs",
+  "home": "Beranda Finasto",
+  "closeMenu": "Tutup menu",
+  "mobilePrimary": "Navigasi utama seluler",
+  "signIn": "Masuk"
+}
+}

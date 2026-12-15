@@ -1,0 +1,40 @@
+"use client";
+
+// src/components/checkout/checkout-client.tsx  (NEW)
+//
+// Holds the one piece of state the form and the order summary share: the
+// order code a partner has applied. page.tsx stays a server component.
+
+import { useState } from "react";
+import { Row, Col } from "antd";
+import { CheckoutForm } from "@/components/checkout/checkout-form";
+import { OrderSummary } from "@/components/checkout/order-summary";
+import type { CodePreview } from "@/lib/checkout/offline-order-actions";
+
+export function CheckoutClient({
+  canUseCodes,
+  initialCode,
+}: {
+  canUseCodes: boolean;
+  initialCode?: string;
+}) {
+  const [codePreview, setCodePreview] = useState<CodePreview | null>(null);
+
+  return (
+        <Row gutter={[32, 32]} className="mt-6">
+      <Col xs={24} lg={16}>
+        <CheckoutForm
+          canUseCodes={canUseCodes}
+          initialCode={initialCode}
+          onCodePreviewChange={setCodePreview}
+        />
+      </Col>
+      <Col xs={24} lg={8}>
+        {/* Stays in view while the form scrolls on desktop */}
+        <div className="lg:sticky lg:top-6">
+          <OrderSummary codePreview={codePreview} />
+        </div>
+      </Col>
+    </Row>
+  );
+}

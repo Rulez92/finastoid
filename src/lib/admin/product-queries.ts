@@ -355,7 +355,7 @@ export async function getFieldSuggestions(): Promise<FieldSuggestions> {
   const rows = data ?? [];
   // Only currencies with a fresh rate are offered, so the admin can't pick
   // one the server would refuse to save. USD is always available.
-  // const rates = await getRates();
+
   const currencies = [
     BASE_CURRENCY,
     ...Object.keys(rates)

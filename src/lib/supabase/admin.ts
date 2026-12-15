@@ -22,7 +22,8 @@ import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 // The "server-only" import makes any accidental client-side import of
 // this file a build error, not just a runtime leak.
 
-let cached: ReturnType<typeof createSupabaseClient> | null = null;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+let cached: ReturnType<typeof createSupabaseClient<any, "public", any>> | null = null;
 
 export function createAdminClient() {
   if (cached) return cached;
@@ -37,7 +38,7 @@ export function createAdminClient() {
     );
   }
 
-  cached = createSupabaseClient(url, serviceRoleKey, {
+    cached = createSupabaseClient<any, "public", any>(url, serviceRoleKey, {
     auth: { autoRefreshToken: false, persistSession: false },
   });
   return cached;

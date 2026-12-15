@@ -92,7 +92,13 @@ const checkoutInputSchema = z
 export type CheckoutInput = z.infer<typeof checkoutInputSchema>;
 
 export type CheckoutResult =
-  | { success: true; orderId: string; trackingCode: string }
+  | {
+      success: true;
+      orderId: string;
+      trackingCode: string;
+      orderCurrency: "USD" | "IDR";
+      total: number;
+    }
   | { success: false; error: string; fieldErrors?: Record<string, string[]> };
 
 /* ------------------------------------------------------------------ */
@@ -481,7 +487,12 @@ export async function createOrder(
     subtotal_amount: discount.subtotal,
     referral_discount_percent: referral ? discount.discountPercent : null,
     discount_amount: discount.discountAmount,
-    total_amount: discount.total,
+       total_amount: discount.total,
+    // USD value of the total after the discount, for reports and commissions.
+    total_base:
+      discount.subtotal > 0
+        ? Math.round(subtotalUsd * (discount.total / discount.subtotal) * 100) / 100
+        : subtotalUsd,
     exchange_rate_at_order: exchangeRate,
   });
 
@@ -515,5 +526,5 @@ export async function createOrder(
     };
   }
 
-  return { success: true, orderId, trackingCode };
+  return { success: true, orderId, trackingCode, orderCurrency, total: discount.total, };
 }

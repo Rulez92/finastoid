@@ -2,9 +2,6 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-// Shared card shell for the admin dashboard sections. Presentational only:
-// no hooks and no data fetching, so it works in server components.
-// Uses the .aff-card class from globals.css (ivory gradient, gold top line).
 
 export function AffCard({
   headingId,

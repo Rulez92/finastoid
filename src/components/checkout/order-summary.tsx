@@ -123,6 +123,7 @@ import { useMarket } from "@/components/providers/market-provider";
 import { getPriceInfo } from "@/data/products";
 import { useProducts } from "@/components/providers/products-provider";
 import { formatPrice } from "@/lib/utils";
+import { CodePreview } from "@/lib/checkout/offline-order-actions";
 
 // Read-only order summary for the checkout page. Deliberately reuses the
 // exact same data/calculation pattern as CartDrawer (products prop +
@@ -136,7 +137,11 @@ import { formatPrice } from "@/lib/utils";
 const CARD =
   "rounded-3xl border border-border bg-cream-soft shadow-[0_1px_2px_rgba(60,40,25,0.04),0_18px_40px_-18px_rgba(60,40,25,0.18)]";
 
-export function OrderSummary() {
+export function OrderSummary({
+  codePreview,
+}: {
+  codePreview?: CodePreview | null;
+}) {
   const products = useProducts();
   const { lines } = useCart();
   const { market } = useMarket();
@@ -266,7 +271,7 @@ export function OrderSummary() {
               Shipping
             </span>
             <span className="font-sans text-[13px] text-warm-gray">
-              After confirmation
+              Arranged after payment
             </span>
           </div>
           <div className="flex items-end justify-between border-t border-dashed border-border-strong pt-4">
@@ -278,7 +283,8 @@ export function OrderSummary() {
             </span>
           </div>
           <p className="font-sans text-[12px] leading-relaxed text-warm-gray">
-            Shipping and taxes are calculated after order confirmation.
+            Shipping and taxes are arranged after payment. Any referral
+            discount is applied to the total you pay.
           </p>
         </div>
 

@@ -13,6 +13,7 @@ import {
   Megaphone,
   Banknote,
   Layers,
+  Ticket,
 } from "lucide-react";
 
 export type AdminNavItem = { label: string; href: string; icon: LucideIcon };
@@ -25,6 +26,7 @@ export const adminNav: AdminNavItem[] = [
   
   // { label: "Bulk Orders", href: "/admin/bulk-orders", icon: PackageOpen },
   { label: "Affiliates", href: "/admin/affiliates", icon: Users },
+  { label: "Order Codes", href: "/admin/order-codes", icon: Ticket },
   { label: "Orders", href: "/admin/orders", icon: ShoppingCart },
   { label: "Inventory", href: "/admin/inventory", icon: Boxes },
   

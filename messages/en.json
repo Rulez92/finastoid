@@ -1,0 +1,37 @@
+{
+  "Header": {
+    "home": "Finasto home",
+    "primaryNav": "Primary",
+    "switchLanguage": "Switch to Indonesian",
+    "market": "Market: {country}, currency {currency}",
+    "account": "Account",
+    "openBag": "Open bag",
+    "openBagCount": "Open bag, {count, plural, one {# item} other {# items}}",
+    "openMenu": "Open menu",
+    "searchProducts": "Search products",
+    "closeSearch": "Close search"
+  },
+  "Nav": {
+  "Home": "Home",
+  "Brand": "Brand",
+  "Shop": "Shop",
+  "Track Order": "Track Order",
+  "Contact": "Contact",
+  "Exclusive Offers": "Exclusive Offers",
+  "Customer Care": "Customer Care",
+  "Shipping & Delivery": "Shipping & Delivery",
+  "Returns & Refunds": "Returns & Refunds",
+  "About Finasto": "About Finasto",
+  "Our Story": "Our Story",
+  "Vision & Mission": "Vision & Mission",
+  "Our Commitment to Quality": "Our Commitment to Quality"
+},
+
+"MobileNav": {
+  "siteMenu": "Site menu",
+  "home": "Finasto home",
+  "closeMenu": "Close menu",
+  "mobilePrimary": "Mobile primary",
+  "signIn": "Sign in"
+}
+}

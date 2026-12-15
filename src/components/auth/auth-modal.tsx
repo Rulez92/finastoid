@@ -1126,7 +1126,7 @@ export function AuthModal({
 
                       <motion.div variants={rise} className="-mt-1 flex justify-end">
                         <Link
-                          href="/forgot-password"
+                          href="/forgot-password" 
                           onClick={onClose}
                           className="rounded font-sans text-[14px] text-green font-bold underline-offset-4 transition-colors hover:text-[#8a6420] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8c06a]/70"
                         >
