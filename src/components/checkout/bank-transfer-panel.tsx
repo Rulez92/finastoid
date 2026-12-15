@@ -76,11 +76,11 @@ function AccountCard({
   return (
     <div
       className={[
-        "rounded-2xl border bg-white p-4 sm:p-5",
-        primary ? "border-green ring-1 ring-green/30" : "border-border",
+        "rounded-2xl border  p-4 sm:p-5",
+        primary ? "border-green bg-pattern ring-1 ring-green/30" : "border-border",
       ].join(" ")}
     >
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 bg-aff-green-800">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 ">
         <p className="font-sans text-[13px] font-semibold text-espresso">
           {account.country} · {account.currency}
         </p>
@@ -93,12 +93,12 @@ function AccountCard({
 
       <dl className="flex flex-col gap-3">
         {rows.map((row) => (
-          <div key={row.label} className="flex items-center gap-3">
+          <div key={row.label} className="flex items-center gap-3 ">
             <div className="min-w-0 flex-1">
               <dt className="font-sans text-[11px] uppercase tracking-[0.14em] text-warm-gray">
                 {row.label}
               </dt>
-              <dd className="break-all font-sans text-[14px] font-medium text-espresso">
+              <dd className="break-all font-sans text-[14px] font-medium text-copper">
                 {row.value}
               </dd>
             </div>
@@ -112,7 +112,7 @@ function AccountCard({
 
 export function BankAccountList({ currency }: { currency: "USD" | "IDR" }) {
   return (
-    <div className="flex flex-col gap-3 bg-aff-green-800">
+    <div className="flex flex-col gap-3 ">
       {accountsFor(currency).map((account) => (
         <AccountCard
           key={account.id}
@@ -225,7 +225,7 @@ export function BankTransferPanel({
           href={buildWhatsappLink(trackingCode, amountText)}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-6 inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-full bg-green font-sans text-[15px] font-medium text-cream shadow-[0_10px_24px_-10px_rgba(0,0,0,0.35)] transition-all hover:bg-espresso-deep active:scale-[0.99]"
+          className="mt-6 inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-full bg-green font-sans text-[15px] font-medium text-cream shadow-[0_10px_24px_-10px_rgba(0,0,0,0.35)] transition-all hover:bg-green active:scale-[0.99]"
         >
           <MessageCircle className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
           Share payment slip on WhatsApp

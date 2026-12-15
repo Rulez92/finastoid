@@ -869,7 +869,7 @@ import TextArea from "antd/es/input/TextArea";
 // ---- shared styling -------------------------------------------------------
 
 const CARD =
-  "rounded-3xl border border-border bg-cream-soft shadow-[0_1px_2px_rgba(60,40,25,0.04),0_18px_40px_-18px_rgba(60,40,25,0.18)]";
+  "rounded-3xl border border-border bg-cream shadow-[0_1px_2px_rgba(60,40,25,0.04),0_18px_40px_-18px_rgba(60,40,25,0.18)]";
 
 // Makes the antd Input look consistent: tall, rounded, same on every device.
 const INPUT_STYLE = { height: 48, borderRadius: 12 } as const;
@@ -940,14 +940,14 @@ function Field({
       >
         <span>{label}</span>
         {optional && (
-          <span className="font-normal text-[12px] text-warm-gray">
+          <span className="font-normal text-[12px] text-copper">
             Optional
           </span>
         )}
       </label>
       {children}
       {hint && !error && (
-        <p className="mt-1.5 font-sans text-[12px] text-warm-gray">{hint}</p>
+        <p className="mt-1.5 font-sans text-[12px] text-copper">{hint}</p>
       )}
       {error && (
         <p className="mt-1.5 font-sans text-[12px] text-copper">{error}</p>
@@ -970,18 +970,18 @@ function FormSection({
   children: ReactNode;
 }) {
   return (
-    <section className="rounded-2xl border border-border bg-white p-5 sm:p-6">
+    <section className="rounded-2xl border border-border bg-green p-5 sm:p-6">
       <div className="flex items-center gap-3">
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-espresso font-sans text-[13px] font-semibold text-cream">
           {n}
         </span>
         <div className="min-w-0">
-          <h2 className="flex items-center gap-2 font-display text-[19px] leading-tight text-espresso">
+          <h2 className="flex items-center gap-2 font-display text-[19px] leading-tight text-white">
             {title}
-            <span className="text-copper">{icon}</span>
+            <span >{icon}</span>
           </h2>
           {subtitle && (
-            <p className="font-sans text-[12px] text-warm-gray">{subtitle}</p>
+            <p className="font-sans text-[12px] text-copper">{subtitle}</p>
           )}
         </div>
       </div>
@@ -1332,13 +1332,14 @@ export function CheckoutForm({
         {/* ⬇ PASTE the order-code block you cut in step 1 here, unchanged */}
 
         <FormSection
+        
           n={1}
           icon={<User className="h-4 w-4" strokeWidth={1.8} aria-hidden="true"  />}
           title="Contact details"
           subtitle="We'll send your order updates here."
           
         >
-                    <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3 ">
+          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3 ">
             
             <Field label="Full name" htmlFor="checkout-name" error={fieldErrors.customerName?.[0]}>
               <Input
@@ -1373,6 +1374,7 @@ export function CheckoutForm({
                 label="Phone number"
                 hint="For delivery updates from the courier."
                 error={fieldErrors.customerPhone?.[0]}
+                
               >
                 <PhoneInput value={phone} onChange={setPhone} disabled={isPending} />
               </Field>
@@ -1547,8 +1549,8 @@ export function CheckoutForm({
           </div>
         </FormSection> */}
 
-        <div className={`${CARD} p-5 sm:p-6`}>
-          <div className="flex flex-col-reverse gap-3 sm:flex-row">
+        <div className={`${CARD} p-5 bg-pattern `}>
+          <div className="flex flex-col-reverse gap-3 sm:flex-row ">
             <button
               type="button"
               onClick={() => goTo(1)}
