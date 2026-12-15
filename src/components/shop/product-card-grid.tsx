@@ -30,7 +30,7 @@ const stateClass: Record<Product["state"], string> = {
 /**
  * Vertical image-top card used by the shop grid. Unlike the homepage's
  * horizontal `ProductCard` (built for exactly two editorial items), this
- * scales cleanly across 2/3/4-column grids as the catalog grows.
+ * scales cleanly across 2/3/4-column grids as the catalogs grows.
  */
 export function ProductCardGrid({ product }: { product: Product }) {
   const isOutOfStock = product.state === "out-of-stock";
@@ -205,16 +205,16 @@ className="absolute right-3 top-14 z-20 flex h-9 w-9 cursor-pointer items-center
                     
         <button
   type="button"
-  {...cartBind}
-   onClick={() => {
-    addItem(product.id);
-    setImageOpen(true);
-  }}
+  // {...cartBind}
+  //  onClick={() => {
+  //   addItem(product.id);
+  //   setImageOpen(true);
+  // }}
   disabled={isOutOfStock}
   className="relative z-20 mt-3 h-10 w-full cursor-pointer rounded-full bg-gradient-to-b from-green to-green font-sans text-[13px] font-medium text-cream shadow-sm transition-all data-[active=true]:from-espresso-deep data-[active=true]:to-espresso-deep data-[active=true]:shadow-md dark:bg-none dark:bg-copper dark:text-espresso-deep dark:shadow-none dark:data-[active=true]:bg-copper-light disabled:cursor-not-allowed disabled:bg-none disabled:bg-disabled disabled:shadow-none dark:disabled:bg-disabled dark:disabled:text-espresso [-webkit-tap-highlight-color:transparent]"
 >
-          {isOutOfStock ? "Out of Stock" : "Add to Cart"}
-          {/* {isOutOfStock ? "Out of Stock" : "Coming Soon"} */}
+          {/* {isOutOfStock ? "Out of Stock" : "Add to Cart"} */}
+          {isOutOfStock ? "Out of Stock" : "Coming Soon"}
         </button>
       </div>
     </article>
