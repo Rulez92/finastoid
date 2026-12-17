@@ -35,7 +35,7 @@ export function TopProducts({
       title="Top products"
       href="/admin/products"
       className={className}
-      footnote={anyRateFallback ? "Rate unavailable, showing USD" : undefined}
+      footnote={anyRateFallback ? "" : undefined}
     >
       {rows.length === 0 ? (
         <AffEmpty

@@ -94,6 +94,33 @@ export async function listInventory(params: {
     throw new Error(`Failed to load inventory: ${error.message}`);
   }
 
+    // Sold = units in paid, not cancelled orders
+  const soldByVariant = new Map<string, number>();
+  const ids = (data ?? []).map((row) => row.id);
+  const BATCH = 1000;
+
+  for (let start = 0; ids.length > 0; start += BATCH) {
+    const { data: lines, error: soldError } = await supabase
+      .from("order_items")
+      .select("variant_id, quantity, orders!inner ( payment_status, status )")
+      .in("variant_id", ids)
+      .eq("orders.payment_status", "paid")
+      .neq("orders.status", "cancelled")
+      .order("id")
+      .range(start, start + BATCH - 1);
+
+    if (soldError) {
+      throw new Error(`Failed to load sold counts: ${soldError.message}`);
+    }
+    for (const line of lines ?? []) {
+      soldByVariant.set(
+        line.variant_id,
+        (soldByVariant.get(line.variant_id) ?? 0) + num(line.quantity),
+      );
+    }
+    if ((lines?.length ?? 0) < BATCH) break;
+  }
+
   const items: InventoryRow[] = (data ?? []).map((row) => {
     const stock = num(row.stock);
     const productName =
@@ -106,7 +133,7 @@ export async function listInventory(params: {
       variantName: row.name,
       sku: row.sku,
       totalStock: stock,
-      sold: 0,
+           sold: soldByVariant.get(row.id) ?? 0,
       remaining: stock,
       isLowStock: stock <= LOW_STOCK_THRESHOLD,
       updatedAt: row.created_at, // product_variants has no updated_at column yet

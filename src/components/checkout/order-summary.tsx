@@ -120,6 +120,8 @@ import Link from "next/link";
 import { Mail, ShoppingBag, Truck } from "lucide-react";
 import { useCart } from "@/components/providers/cart-provider";
 import { useMarket } from "@/components/providers/market-provider";
+import { useReferralDiscount } from "@/components/providers/referral-discount-provider";
+import { applyDiscount } from "@/lib/checkout/discount";
 import { getPriceInfo } from "@/data/products";
 import { useProducts } from "@/components/providers/products-provider";
 import { formatPrice } from "@/lib/utils";
@@ -144,7 +146,8 @@ export function OrderSummary({
 }) {
   const products = useProducts();
   const { lines } = useCart();
-  const { market } = useMarket();
+    const { market } = useMarket();
+  const discountPercent = useReferralDiscount();
     const items = lines.flatMap((line) => {
     const product = products.find((p) => p.id === line.productId);
     return product ? [{ product, quantity: line.quantity }] : [];
@@ -164,7 +167,52 @@ export function OrderSummary({
     0,
   );
 
-  const itemCount = items.reduce((n, { quantity }) => n + quantity, 0);
+   const itemCount = items.reduce((n, { quantity }) => n + quantity, 0);
+  const discount = applyDiscount(subtotal, discountPercent, currency);
+
+    // Order code applied: show the code's pack and price, not the cart
+  if (codePreview) {
+    const { regularTotal, total } = codePreview;
+    const money = (n: number) => formatPrice(n, codePreview.currency);
+    const isCheaper = regularTotal !== null && regularTotal > total;
+
+    return (
+      <div className={`${CARD} p-5 sm:p-8`}>
+        <h2 className="font-display text-[22px] leading-tight text-espresso">
+          Order Summary
+        </h2>
+
+        <div className="mt-5 border-t border-border pt-5 font-sans">
+          <p className="text-[14px] font-medium text-espresso">
+            {codePreview.productName}
+          </p>
+          <p className="mt-0.5 text-[12px] text-warm-gray">
+            {codePreview.variantName} · Qty {codePreview.quantity}
+          </p>
+        </div>
+
+        <div className="mt-5 space-y-3 border-t border-border pt-5">
+          {isCheaper && (
+            <div className="flex items-center justify-between font-sans text-[14px] text-espresso/80">
+              <span>Regular price</span>
+              <span className="line-through">{money(regularTotal)}</span>
+            </div>
+          )}
+          <div className="flex items-end justify-between">
+            <span className="font-display text-[18px] text-espresso">
+              Your code price
+            </span>
+            <span className="font-display text-[26px] leading-none text-espresso">
+              {money(total)}
+            </span>
+          </div>
+          <p className="font-sans text-[12px] text-warm-gray">
+            Shipping and taxes are arranged after payment.
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   if (items.length === 0) {
     return (
@@ -266,6 +314,14 @@ export function OrderSummary({
               {formatPrice(subtotal, currency)}
             </span>
           </div>
+                           {discount.discountAmount > 0 && (
+            <div className="flex items-center justify-between font-sans text-[14px] text-green">
+              <span>Discount ({discount.discountPercent}%)</span>
+              <span className="font-medium">
+                − {formatPrice(discount.discountAmount, currency)}
+              </span>
+            </div>
+          )}
           <div className="flex items-center justify-between">
             <span className="font-sans text-[14px] text-espresso/80">
               Shipping
@@ -278,13 +334,12 @@ export function OrderSummary({
             <span className="font-display text-[18px] text-espresso">
               Total
             </span>
-            <span className="font-display text-[26px] leading-none text-espresso">
-              {formatPrice(subtotal, currency)}
+                       <span className="font-display text-[26px] leading-none text-espresso">
+              {formatPrice(discount.total, currency)}
             </span>
           </div>
           <p className="font-sans text-[12px] leading-relaxed text-warm-gray">
-            Shipping and taxes are arranged after payment. Any referral
-            discount is applied to the total you pay.
+                       Shipping and taxes are arranged after payment.
           </p>
         </div>
 

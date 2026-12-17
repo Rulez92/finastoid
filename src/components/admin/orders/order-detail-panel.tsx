@@ -5,9 +5,10 @@ import { useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Breadcrumb, Button, Modal, Select, Divider, message } from "antd";
-import { Loader2, Mail, Store, User, Users } from "lucide-react";
+import { Loader2, Mail, MapPin, Phone, Printer, Store, User, Users } from "lucide-react";
 import type { OrderDetail, OrderStatus } from "@/lib/admin/order-queries";
 import { updateOrderStatus, confirmPayment } from "@/lib/admin/order-actions";
+import { countryName } from "@/lib/admin/country-name";
 import {
   OrderStatusBadge,
   PaymentStatusBadge,
@@ -39,7 +40,24 @@ const STATUS_LABELS: Record<OrderStatus, string> = {
   delivered: "Delivered",
   cancelled: "Cancelled",
 };
-
+function AddressField({
+  label,
+  children,
+}: {
+  label: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="min-w-0">
+      <dt className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-aff-gold-600">
+        {label}
+      </dt>
+      <dd className="mt-1 break-words font-sans text-[15px] text-aff-green-900">
+        {children}
+      </dd>
+    </div>
+  );
+}
 export function OrderDetailPanel({ order }: { order: OrderDetail }) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
@@ -164,6 +182,12 @@ export function OrderDetailPanel({ order }: { order: OrderDetail }) {
               />
               {order.customerEmail}
             </p>
+            {order.customerPhone && (
+              <p className="mt-0.5 flex items-center gap-1.5 font-sans text-[13px] text-aff-muted">
+                <Phone className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
+                {order.customerPhone}
+              </p>
+            )}
           </div>
 
           <div>
@@ -175,7 +199,16 @@ export function OrderDetailPanel({ order }: { order: OrderDetail }) {
               />
               Referral Attribution
             </h3>
-            {order.affiliateName ? (
+            {order.orderCode ? (
+              <>
+                <p className="mt-2 font-sans text-[14px] font-semibold text-aff-gold-600">
+                  {order.orderCode}
+                </p>
+                <p className="mt-0.5 font-sans text-[13px] text-aff-muted">
+                  Placed with an order code
+                </p>
+              </>
+            ) : order.affiliateName ? (
               <>
                 <p className="mt-2 font-sans text-[14px] font-medium text-aff-green-900">
                   {order.affiliateName}
@@ -213,10 +246,11 @@ export function OrderDetailPanel({ order }: { order: OrderDetail }) {
           </div>
         </div>
       </div>
+      
 
       {/* Items */}
-      <div className="aff-card rounded-2xl border border-aff-border bg-white p-6 shadow-[0_8px_24px_-12px_rgba(10,33,12,0.18)] sm:p-8">
-        <h2 className="font-display text-[20px] font-semibold leading-tight text-aff-green-900">
+      <div className=" rounded-2xl border border-aff-border bg-aff-green-900 text-white p-6 shadow-[0_8px_24px_-12px_rgba(10,33,12,0.18)] sm:p-8">
+        <h2 className="font-display text-[20px] font-semibold leading-tight text-white">
           Items
         </h2>
 
@@ -227,14 +261,14 @@ export function OrderDetailPanel({ order }: { order: OrderDetail }) {
               className="flex items-center justify-between gap-3 py-3"
             >
               <div className="min-w-0">
-                <p className="truncate font-sans text-[14px] text-aff-green-900">
+                <p className="truncate font-sans text-[14px] text-aff-gold-300">
                   {item.productName}
                 </p>
                 <p className="font-sans text-[12px] text-aff-muted">
                   {item.variantName} · Qty {item.quantity}
                 </p>
               </div>
-              <span className="shrink-0 font-sans text-[13px] tabular-nums text-aff-green-900">
+              <span className="shrink-0 font-sans text-[13px] tabular-nums text-aff-gold-300">
                 {moneyFmt(item.totalUsd, "USD")}
               </span>
             </li>
@@ -244,11 +278,79 @@ export function OrderDetailPanel({ order }: { order: OrderDetail }) {
         <Divider className="!my-4 !border-aff-border" />
 
         <div className="flex items-center justify-between">
-          <span className="font-sans text-[14px] text-aff-muted">Total</span>
-          <span className="font-display text-[20px] font-semibold tabular-nums text-aff-green-900">
+          <span className="font-sans text-[14px] text-white">Total</span>
+          <span className="font-display text-[20px] font-semibold tabular-nums text-aff-gold-300">
             {moneyFmt(order.totalOriginal, order.currency)}
           </span>
         </div>
+      </div>
+            {/* Shipping address */}
+      <div className="aff-card overflow-hidden rounded-2xl border border-aff-border bg-white shadow-[0_8px_24px_-12px_rgba(10,33,12,0.18)]">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-aff-border bg-aff-ivory px-6 py-4 sm:px-8">
+          <h2 className="flex items-center gap-2 font-display text-[20px] font-semibold leading-tight text-aff-green-900">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-aff-green-900 text-aff-gold-300">
+              <MapPin className="h-[18px] w-[18px]" strokeWidth={1.7} aria-hidden="true" />
+            </span>
+            Shipping address
+          </h2>
+          {order.shippingLine1 && (
+            <div className="flex flex-wrap gap-2">
+              <Button
+                href={`/admin/orders/${order.id}/label`}
+                target="_blank"
+                icon={<Printer className="h-4 w-4" />}
+              >
+                Shipping label
+              </Button>
+              <Button
+                href={`/admin/orders/${order.id}/packing-slip`}
+                target="_blank"
+                icon={<Printer className="h-4 w-4" />}
+              >
+                Packing slip
+              </Button>
+            </div>
+          )}
+        </div>
+
+        {order.shippingLine1 ? (
+          <dl className="grid grid-cols-1 gap-x-8 gap-y-6 p-6 sm:grid-cols-2 sm:p-8 lg:grid-cols-3">
+            {/* Row 1: contact */}
+            <AddressField label="Customer name">
+              <span className="font-semibold">{order.customerName}</span>
+            </AddressField>
+            <AddressField label="Email">{order.customerEmail}</AddressField>
+            <AddressField label="Phone number">
+              <span className="tabular-nums">{order.customerPhone || "—"}</span>
+            </AddressField>
+
+            {/* Row 2: street, apartment, city */}
+            <AddressField label="Street address">{order.shippingLine1}</AddressField>
+            <AddressField label="Apartment / suite">
+              {order.shippingLine2 || "—"}
+            </AddressField>
+            <AddressField label="Country">
+              <span className="inline-block rounded-md bg-aff-green-900 px-2.5 py-0.5 text-[13px] font-semibold text-aff-gold-300">
+                {countryName(order.shippingCountry) || "—"}
+              </span>
+            </AddressField>
+            
+
+            {/* Row 3: country, province, postal code */}
+           
+            <AddressField label="State / province">
+              {order.shippingState || "—"}
+            </AddressField>
+            <AddressField label="City">{order.shippingCity || "—"}</AddressField>
+            <AddressField label="Postal code">
+              <span className="tabular-nums">{order.shippingPostalCode || "—"}</span>
+            </AddressField>
+          </dl>
+        ) : (
+          <p className="p-6 font-sans text-[14px] text-aff-muted sm:p-8">
+            No shipping address was saved for this order.
+          </p>
+        )}
       </div>
     </div>
   );

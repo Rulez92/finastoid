@@ -13,6 +13,7 @@
 // Import only from server code (server actions, server components).
 
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "../supabase/admin";
 
 export type ReferralAttribution = {
   affiliateId: string; // affiliates.id
@@ -51,7 +52,7 @@ export async function resolveReferral(
   const trimmed = code.trim();
   if (!trimmed || trimmed.length > 64) return null;
 
-  const supabase = await createClient();
+    const supabase = createAdminClient();
   const { data, error } = await supabase.rpc("resolve_referral_attribution", {
     p_code: trimmed,
   });

@@ -293,15 +293,7 @@ export function SalesChart({
         </div>
       )}
 
-      <p className="mt-3 font-sans text-[12px] text-aff-muted">
-        Amounts in {effective.currency}
-        {effective.fallback && (
-          <span className="text-[#7A5526]">
-            {" "}
-            · Rate unavailable, showing USD
-          </span>
-        )}
-      </p>
+     
     </AffCard>
   );
 }

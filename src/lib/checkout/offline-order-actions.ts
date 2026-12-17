@@ -18,6 +18,7 @@ import { isValidPhoneNumber } from "libphonenumber-js";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getStorefrontCurrencyContext } from "@/lib/rates";
+import { priceForCurrency, type RawVariant } from "@/lib/variant-pricing";
 
 const NOT_VALID = "This code is not valid or was already used.";
 const CODE_RE = /^[A-Z0-9-]{6,40}$/;
@@ -31,28 +32,34 @@ const POSTAL_REQUIRED = new Set([
 /* ------------------------------------------------------------------ */
 /* Who may use codes                                                   */
 /* ------------------------------------------------------------------ */
-
 export async function getCodeAccess(): Promise<{ canUseCodes: boolean }> {
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return { canUseCodes: false };
+  const { data, error } = await supabase.rpc("can_use_order_codes");
 
-  const check = (table: "affiliates" | "stockists") =>
-    supabase
-      .from(table)
-      .select("profile_id", { count: "exact", head: true })
-      .eq("profile_id", user.id)
-      .eq("status", "active");
-
-  const [affiliate, stockist] = await Promise.all([
-    check("affiliates"),
-    check("stockists"),
-  ]);
-
-  return { canUseCodes: (affiliate.count ?? 0) + (stockist.count ?? 0) > 0 };
+  if (error) console.error("can_use_order_codes failed:", error.message);
+  return { canUseCodes: data === true };
 }
+// export async function getCodeAccess(): Promise<{ canUseCodes: boolean }> {
+//   const supabase = await createClient();
+//   const {
+//     data: { user },
+//   } = await supabase.auth.getUser();
+//   if (!user) return { canUseCodes: false };
+
+//   const check = (table: "affiliates" | "stockists") =>
+//     supabase
+//       .from(table)
+//       .select("profile_id", { count: "exact", head: true })
+//       .eq("profile_id", user.id)
+//       .eq("status", "active");
+
+//   const [affiliate, stockist] = await Promise.all([
+//     check("affiliates"),
+//     check("stockists"),
+//   ]);
+
+//   return { canUseCodes: (affiliate.count ?? 0) + (stockist.count ?? 0) > 0 };
+// }
 
 /* ------------------------------------------------------------------ */
 /* Preview a code                                                      */
@@ -63,8 +70,9 @@ export type CodePreview = {
   productName: string;
   variantName: string;
   quantity: number;
-  currency: "USD" | "IDR";
+   currency: "USD" | "IDR";
   total: number;
+  regularTotal: number | null; // normal shop price for the same quantity
 };
 
 export type LookupCodeResult =
@@ -93,7 +101,7 @@ export async function lookupOrderCode(
   const { data, error } = await supabase
     .from("order_codes")
     .select(
-      "code, product_name, variant_name, quantity, price_usd, price_idr, status, expires_at",
+      "code, variant_id, product_name, variant_name, quantity, price_usd, price_idr, status, expires_at",
     )
     .eq("code", code)
     .eq("assigned_to", user.id)
@@ -116,6 +124,18 @@ export async function lookupOrderCode(
   const { currency } = await getStorefrontCurrencyContext();
   const orderCurrency: "USD" | "IDR" = currency === "IDR" ? "IDR" : "USD";
 
+  const { data: variant } = await supabase
+    .from("product_variants")
+    .select(
+      "id, name, sku, price, price_idr, sale_price, sale_price_idr, sale_starts_at, sale_ends_at, stock, status",
+    )
+    .eq("id", data.variant_id)
+    .maybeSingle();
+
+  const unitPrice = variant
+    ? priceForCurrency(variant as RawVariant, orderCurrency)
+    : null;
+
   return {
     success: true,
     preview: {
@@ -125,6 +145,7 @@ export async function lookupOrderCode(
       quantity: data.quantity,
       currency: orderCurrency,
       total: Number(orderCurrency === "IDR" ? data.price_idr : data.price_usd),
+      regularTotal: unitPrice === null ? null : unitPrice * data.quantity,
     },
   };
 }

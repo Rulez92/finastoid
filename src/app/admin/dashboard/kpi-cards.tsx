@@ -34,7 +34,7 @@ export function KpiCards({
 }) {
   const m = (usd: number) => money(usd, currency, rates);
   const fallbackNote = (fallback: boolean) =>
-    fallback ? "Rate unavailable, showing USD" : undefined;
+    fallback ? "" : undefined;
 
   const revenue = m(kpis.revenue);
   const aov = m(kpis.aov);

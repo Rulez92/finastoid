@@ -105,6 +105,8 @@ function BadgeTag({
         fontWeight: 500,
         fontFamily: "inherit",
         margin: 0,
+        width: "fit-content",
+        whiteSpace: "nowrap",
       }}
     >
       <Icon className="h-3 w-3" strokeWidth={2} aria-hidden="true" />

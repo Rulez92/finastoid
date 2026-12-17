@@ -53,7 +53,7 @@ function RankedCard({
       title={title}
       href={href}
       className={className}
-      footnote={anyRateFallback ? "Rate unavailable, showing USD" : undefined}
+      footnote={anyRateFallback ? "" : undefined}
     >
       {withMoney.length === 0 ? (
         <AffEmpty title={emptyTitle} text={emptyText} />

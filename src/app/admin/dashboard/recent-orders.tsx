@@ -5,6 +5,7 @@ import { money, type RateMap } from "@/lib/currency";
 import type { DashboardData } from "@/lib/admin/dashboard-queries";
 import { AffCard, AffCardSkeleton, AffEmpty } from "./aff-card";
 import { StatusBadge } from "./status-badge";
+import { createClient } from "@/lib/supabase/server";
 
 // The latest orders, full width. Server component. Table-like on desktop
 // (a CSS grid, so every column stays aligned), stacked cards on mobile.
@@ -33,7 +34,7 @@ function formatDate(value: string): string {
 const GRID =
   "md:grid md:grid-cols-[0.4fr_1.3fr_1.2fr_1.2fr_0.9fr_1.4fr] md:items-center md:gap-4";
 
-export function RecentOrders({
+export async function RecentOrders({
   orders,
   rates,
   currency,
@@ -48,7 +49,18 @@ export function RecentOrders({
     ...o,
     total: money(o.totalUsd, currency, rates),
   }));
-  const anyRateFallback = rows.some((r) => r.total.fallback);
+    const anyRateFallback = rows.some((r) => r.total.fallback);
+
+  const supabase = await createClient();
+  const { data: extras, error } = await supabase
+    .from("orders")
+    .select(
+      "id, order_items ( product_name, variant_name, quantity ), order_codes!order_code_id ( code )",
+    )
+    .in("id", rows.map((r) => r.id));
+
+  if (error) console.error("Recent order details failed:", error.message);
+  const extraById = new Map((extras ?? []).map((e) => [e.id, e]));
 
   return (
     <AffCard
@@ -56,7 +68,7 @@ export function RecentOrders({
       title="Recent orders"
       href="/admin/orders"
       className={className}
-      footnote={anyRateFallback ? "Rate unavailable, showing USD" : undefined}
+      footnote={anyRateFallback ? "" : undefined}
     >
       {rows.length === 0 ? (
         <AffEmpty
@@ -104,6 +116,15 @@ export function RecentOrders({
                     <p className="font-sans text-[12px] text-aff-muted">
                       {formatDate(row.createdAt)}
                     </p>
+                    {extraById.get(row.id)?.order_items.map((item, i) => (
+                      <p
+                        key={i}
+                        className="truncate font-sans text-[12px] text-aff-green-900/80"
+                      >
+                        {item.quantity} × {item.product_name}
+                        {item.variant_name ? ` (${item.variant_name})` : ""}
+                      </p>
+                    ))}
                   </div>
 
                   {/* Customer */}
@@ -114,7 +135,14 @@ export function RecentOrders({
                   {/* Source */}
                   <div className="min-w-0 font-sans text-[12px] text-aff-muted">
                     <p className="truncate text-[13px] text-aff-green-900/80">
-                      {row.affiliate ? `via ${row.affiliate}` : "Direct"}
+                      {(() => {
+                        const linked = extraById.get(row.id)?.order_codes;
+                        const code = (
+                          Array.isArray(linked) ? linked[0] : linked
+                        )?.code;
+                        if (code) return `Code: ${code}`;
+                        return row.affiliate ? `via ${row.affiliate}` : "Direct";
+                      })()}
                     </p>
                     {row.stockist && (
                       <p className="truncate">Associate: {row.stockist}</p>

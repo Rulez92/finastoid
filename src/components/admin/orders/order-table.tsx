@@ -52,11 +52,12 @@ export function OrderTable({
     {
       title: "Order",
       dataIndex: "trackingCode",
+      width: 230,
       render: (_, item) => (
         <div className="min-w-0">
           <Link
             href={`/admin/orders/${item.id}`}
-            className="block truncate font-sans text-[13px] font-medium tabular-nums text-aff-green-900 transition-colors hover:text-aff-gold-600"
+            className="block whitespace-nowrap font-sans text-[13px] font-medium tabular-nums text-aff-green-900 transition-colors hover:text-aff-gold-600"
           >
             {item.trackingCode}
           </Link>
@@ -67,42 +68,64 @@ export function OrderTable({
       ),
     },
     {
+      title: "Items",
+      key: "items",
+      width: 240,
+      render: (_, item) => (
+        <div className="flex min-w-0 flex-col gap-1.5">
+          {item.items.map((line, i) => (
+            <div key={i}>
+              <p className="font-sans text-[13px] text-aff-green-900">
+                {line.productName}
+              </p>
+              <p className="font-sans text-[12px] text-aff-muted">
+                {line.variantName} · Qty {line.quantity}
+              </p>
+            </div>
+          ))}
+        </div>
+      ),
+    },
+    {
       title: "Customer",
       dataIndex: "customerName",
+      width: 240,
       render: (_, item) => (
         <div className="min-w-0">
           <p className="truncate font-sans text-[13px] text-aff-green-900">
             {item.customerName}
           </p>
-          <p className="truncate font-sans text-[12px] text-aff-muted">
+          <p className="break-all font-sans text-[12px] text-aff-muted">
             {item.customerEmail}
           </p>
         </div>
       ),
     },
-    {
-      title: "Referral",
-      dataIndex: "affiliateName",
-      render: (_, item) =>
-        item.affiliateName ? (
-          <div className="min-w-0">
-            <p className="truncate font-sans text-[13px] text-aff-green-900">
-              {item.affiliateName}
+        {
+      title: "Source",
+      key: "source",
+      width: 210,
+      render: (_, item) => (
+        <div className="min-w-0 font-sans">
+          <p className="break-words text-[13px] text-aff-green-900">
+            {item.orderCode
+              ? `Code: ${item.orderCode}`
+              : item.affiliateName
+                ? `via ${item.affiliateName}`
+                : "Direct"}
+          </p>
+          {item.stockistName && (
+            <p className="break-words text-[12px] text-aff-muted">
+              Associate: {item.stockistName}
             </p>
-            {item.stockistName && (
-              <p className="truncate font-sans text-[12px] text-aff-muted">
-                via {item.stockistName}
-              </p>
-            )}
-          </div>
-        ) : (
-          <span className="font-sans text-[12px] text-aff-muted">Direct</span>
-        ),
+          )}
+        </div>
+      ),
     },
     {
       title: "Total",
       dataIndex: "totalOriginal",
-      width: 110,
+      width: 130,
       render: (_, item) => (
         <span className="font-sans text-[13px] font-semibold tabular-nums text-aff-green-900">
           {moneyFmt(item.totalOriginal, item.currency)}
@@ -112,6 +135,7 @@ export function OrderTable({
     {
       title: "Status",
       key: "status",
+      width: 190,
       render: (_, item) => (
         <div className="flex flex-col gap-1.5">
           <OrderStatusBadge status={item.orderStatus} />
@@ -122,6 +146,7 @@ export function OrderTable({
     {
       title: "Date",
       dataIndex: "createdAt",
+      width: 140,
       render: (_, item) => (
         <span className="whitespace-nowrap font-sans text-[13px] text-aff-muted">
           {dateFmt.format(new Date(item.createdAt))}
@@ -138,7 +163,9 @@ export function OrderTable({
         rowKey="id"
         pagination={false}
         className="aff-orders-table"
-        scroll={{ x: 900 }}
+        bordered
+        tableLayout="fixed"
+        scroll={{ x: 1480 }}
         locale={{
           emptyText: (
             <Empty

@@ -71,7 +71,7 @@ export function SalesBreakdown({
       headingId="sales-breakdown-heading"
       title="Sales breakdown"
       className={className}
-      footnote={anyRateFallback ? "Rate unavailable, showing USD" : undefined}
+      footnote={anyRateFallback ? "" : undefined}
     >
       {isEmpty ? (
         <AffEmpty

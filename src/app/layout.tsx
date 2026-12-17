@@ -17,6 +17,9 @@ import { ReferralDiscountBar } from "@/components/referral/referral-discount-bar
 import { AuthLoadingProvider } from "@/components/AuthLoadingProvider";
 import { ProductsProvider } from "@/components/providers/products-provider";
 import NextTopLoader from "nextjs-toploader";
+import { ReferralDiscountProvider } from "@/components/providers/referral-discount-provider";
+import { readReferralCode } from "@/lib/referral/referral-cookie";
+import { resolveReferral } from "@/lib/referral/referral-queries";
 const cormorant = localFont({
   variable: "--font-cormorant",
   display: "swap",
@@ -53,10 +56,13 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   // const products = await getStorefrontProducts();
-    const [products, canChoose] = await Promise.all([
+     const [products, canChoose, referralCode] = await Promise.all([
     getStorefrontProducts(),
     canChooseCurrency(),
+    readReferralCode(),
   ]);
+  const referral = referralCode ? await resolveReferral(referralCode) : null;
+  const discountPercent = referral?.discountPercent ?? 0;
   return ( 
     <html
       lang="en"
@@ -78,13 +84,15 @@ export default async function RootLayout({
               <AuthLoadingProvider>
                 {/* <MarketProvider> */}
                                 <MarketProvider canChooseCurrency={canChoose}>
-                  <ProductsProvider products={products}>
-                    <CartProvider>
-                      {children}
-                      <CartDrawer products={products} />
+                                    <ReferralDiscountProvider percent={discountPercent}>
+                    <ProductsProvider products={products}>
+                      <CartProvider>
+                        {children}
+                        <CartDrawer products={products} />
                         <ReferralDiscountBar />
-                    </CartProvider>
-                  </ProductsProvider>
+                      </CartProvider>
+                    </ProductsProvider>
+                  </ReferralDiscountProvider>
                 </MarketProvider>
               </AuthLoadingProvider>
               <ScrollToTop />

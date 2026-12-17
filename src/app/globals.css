@@ -721,7 +721,9 @@ html {
 }
 
 /* Safety net: no amount can overflow its box (all currencies) */
-.tabular-nums {
+/* Safety net: no amount can overflow its box (all currencies).
+   Table cells are excluded, or they stop behaving as table cells. */
+.tabular-nums:not(td):not(th) {
   display: inline-block;
   min-width: 0;
   max-width: 100%;

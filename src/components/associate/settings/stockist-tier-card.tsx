@@ -122,7 +122,7 @@ export function StockistTierCard({
       }
      
     >
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {/* Tier: dark hero tile, same look as the dashboard banner */}
         <div className={`relative isolate overflow-hidden rounded-xl bg-gradient-to-br from-aff-green-950 via-aff-green-900 to-aff-green-800 p-4 ${tileFx}`}>
           <span
@@ -142,7 +142,7 @@ export function StockistTierCard({
         </div>
 
        {/* Package: mid green, premium but quieter than the hero */}
-<div className={`relative isolate overflow-hidden rounded-xl border border-aff-gold-400/50 bg-gradient-to-br from-aff-gold-300 via-aff-gold-400 to-aff-gold-600 p-4 ${tileFx}`}>
+{/* <div className={`relative isolate overflow-hidden rounded-xl border border-aff-gold-400/50 bg-gradient-to-br from-aff-gold-300 via-aff-gold-400 to-aff-gold-600 p-4 ${tileFx}`}>
   <span
     aria-hidden="true"
     className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-aff-gold-400/70 to-transparent"
@@ -154,7 +154,7 @@ export function StockistTierCard({
   <p className="mt-2 font-display text-[24px] font-semibold leading-tight tabular-nums text-aff-green-950">
     ${purchaseAmount.toLocaleString("en-US")}
   </p>
-</div>
+</div> */}
 
 {/* Commission: gold reward tile */}
 <div className={`relative isolate overflow-hidden rounded-xl bg-gradient-to-br from-aff-green-950 via-aff-green-900 to-aff-green-800 p-4 ${tileFx}`}>

@@ -44,6 +44,8 @@ export type OrderListItem = {
   affiliateName: string | null;
   stockistName: string | null;
   itemCount: number;
+  items: { productName: string; variantName: string; quantity: number }[];
+  orderCode: string | null;
   createdAt: string;
 };
 
@@ -69,8 +71,15 @@ export type OrderDetail = {
   customerName: string;
   customerEmail: string;
   currency: string;
-  totalUsd: number;
+   totalUsd: number;
   totalOriginal: number;
+  customerPhone: string | null;
+  shippingCountry: string | null;
+  shippingLine1: string | null;
+  shippingLine2: string | null;
+  shippingCity: string | null;
+  shippingState: string | null;
+  shippingPostalCode: string | null;
   orderStatus: OrderStatus;
   paymentStatus: PaymentStatus;
   items: OrderItemDetail[];
@@ -81,6 +90,7 @@ export type OrderDetail = {
   stockistId: string | null;
   stockistName: string | null;
   stockistProfitPercent: number | null;
+  orderCode: string | null;
   createdAt: string;
   updatedAt: string;
 };
@@ -90,7 +100,22 @@ export type OrderDetail = {
 /* ------------------------------------------------------------------ */
 
 const DEFAULT_PAGE_SIZE = 20;
+async function loadPartnerNames(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  profileIds: string[],
+) {
+  const affiliates = new Map<string, string>();
+  const stockists = new Map<string, string>();
+  if (profileIds.length === 0) return { affiliates, stockists };
 
+  const [aff, stk] = await Promise.all([
+    supabase.from("affiliates").select("profile_id, name").in("profile_id", profileIds),
+    supabase.from("stockists").select("profile_id, name").in("profile_id", profileIds),
+  ]);
+  for (const r of aff.data ?? []) if (r.profile_id) affiliates.set(r.profile_id, r.name);
+  for (const r of stk.data ?? []) if (r.profile_id) stockists.set(r.profile_id, r.name);
+  return { affiliates, stockists };
+}
 export async function listOrders(params: {
   search?: string;
   orderStatus?: OrderStatus | "all";
@@ -113,9 +138,9 @@ export async function listOrders(params: {
       `
       id, order_number, customer_name, customer_email, order_currency, total_amount,
       status, payment_status, created_at,
-      order_items ( id ),
-      affiliate:profiles!orders_affiliate_id_fkey ( name ),
-      stockist:profiles!orders_stockist_id_fkey ( name )
+              affiliate_id, stockist_id,
+       order_items ( product_name, variant_name, quantity ),
+       order_codes!order_code_id ( code )
     `,
       { count: "exact" },
     )
@@ -144,6 +169,13 @@ export async function listOrders(params: {
     throw new Error(`Failed to load orders: ${error.message}`);
   }
 
+    const names = await loadPartnerNames(
+    supabase,
+    (data ?? [])
+      .flatMap((r) => [r.affiliate_id, r.stockist_id])
+      .filter((id): id is string => !!id),
+  );
+
   const items: OrderListItem[] = (data ?? []).map((row) => ({
     id: row.id,
     trackingCode: row.order_number,
@@ -153,9 +185,21 @@ export async function listOrders(params: {
     totalOriginal: num(row.total_amount),
     orderStatus: row.status,
     paymentStatus: row.payment_status,
-    affiliateName: (row.affiliate as { name?: string } | null)?.name ?? null,
-    stockistName: (row.stockist as { name?: string } | null)?.name ?? null,
+    affiliateName: row.affiliate_id
+      ? names.affiliates.get(row.affiliate_id) ?? "Affiliate"
+      : null,
+    stockistName: row.stockist_id
+      ? names.stockists.get(row.stockist_id) ?? null
+      : null,
     itemCount: Array.isArray(row.order_items) ? row.order_items.length : 0,
+    items: (row.order_items ?? []).map((i) => ({
+      productName: i.product_name,
+      variantName: i.variant_name ?? "",
+      quantity: i.quantity,
+    })),
+    orderCode:
+      (Array.isArray(row.order_codes) ? row.order_codes[0] : row.order_codes)
+        ?.code ?? null,
     createdAt: row.created_at,
   }));
 
@@ -175,13 +219,14 @@ export async function getOrderById(id: string): Promise<OrderDetail | null> {
     .select(
       `
       id, order_number, customer_name, customer_email, order_currency,
+      customer_phone, country, shipping_line1, shipping_line2,
+      shipping_city, shipping_state, shipping_postal_code,
       total_base, total_amount, status, payment_status,
       affiliate_id, affiliate_commission_percent,
       stockist_id, stockist_profit_percent,
       created_at, updated_at,
-      order_items ( id, product_name, variant_name, quantity, unit_price, line_total ),
-      affiliate:profiles!orders_affiliate_id_fkey ( name ),
-      stockist:profiles!orders_stockist_id_fkey ( name )
+      order_codes!order_code_id ( code ),
+      order_items ( id, product_name, variant_name, quantity, unit_price, line_total )
     `,
     )
     .eq("id", id)
@@ -193,6 +238,11 @@ export async function getOrderById(id: string): Promise<OrderDetail | null> {
   }
   if (!data) return null;
 
+  const names = await loadPartnerNames(
+    supabase,
+    [data.affiliate_id, data.stockist_id].filter((v): v is string => !!v),
+  );
+
   return {
     id: data.id,
     trackingCode: data.order_number,
@@ -201,6 +251,13 @@ export async function getOrderById(id: string): Promise<OrderDetail | null> {
     currency: data.order_currency,
     totalUsd: num(data.total_base),
     totalOriginal: num(data.total_amount),
+    customerPhone: data.customer_phone ?? null,
+    shippingCountry: data.country ?? null,
+    shippingLine1: data.shipping_line1 ?? null,
+    shippingLine2: data.shipping_line2 ?? null,
+    shippingCity: data.shipping_city ?? null,
+    shippingState: data.shipping_state ?? null,
+    shippingPostalCode: data.shipping_postal_code ?? null,
     orderStatus: data.status,
     paymentStatus: data.payment_status,
     items: (data.order_items ?? []).map((i) => ({
@@ -212,17 +269,24 @@ export async function getOrderById(id: string): Promise<OrderDetail | null> {
       totalUsd: num(i.line_total),
     })),
     affiliateId: data.affiliate_id,
-    affiliateName: (data.affiliate as { name?: string } | null)?.name ?? null,
+    affiliateName: data.affiliate_id
+      ? names.affiliates.get(data.affiliate_id) ?? "Affiliate"
+      : null,
     affiliateCommissionPercent:
       data.affiliate_commission_percent != null
         ? num(data.affiliate_commission_percent)
         : null,
     stockistId: data.stockist_id,
-    stockistName: (data.stockist as { name?: string } | null)?.name ?? null,
+    stockistName: data.stockist_id
+      ? names.stockists.get(data.stockist_id) ?? null
+      : null,
     stockistProfitPercent:
       data.stockist_profit_percent != null
         ? num(data.stockist_profit_percent)
         : null,
+    orderCode:
+      (Array.isArray(data.order_codes) ? data.order_codes[0] : data.order_codes)
+        ?.code ?? null,
     createdAt: data.created_at,
     updatedAt: data.updated_at,
   };

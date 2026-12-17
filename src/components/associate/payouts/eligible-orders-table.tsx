@@ -355,6 +355,7 @@ export default function EligibleOrdersTable({
               type="primary"
               disabled={!canRequest}
               onClick={() => setDialogOpen(true)}
+              className="disabled:!border-aff-cream-50/30 disabled:!bg-white/10 disabled:!text-aff-cream-50/60"
             >
               Request payout
             </Button>

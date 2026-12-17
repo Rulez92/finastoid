@@ -7,13 +7,16 @@ import { AnimatePresence, motion } from "motion/react";
 import { Coffee, Minus, Plus, X } from "lucide-react";
 import { MAX_QUANTITY, useCart } from "@/components/providers/cart-provider";
 import { useMarket } from "@/components/providers/market-provider";
+import { useReferralDiscount } from "@/components/providers/referral-discount-provider";
+import { applyDiscount } from "@/lib/checkout/discount";
 import { getPriceInfo, type Product } from "@/data/products";
 import { cn, formatPrice } from "@/lib/utils";
 
 export function CartDrawer({ products = [] }: { products?: Product[] }) {
   const { lines, count, isOpen, closeCart, setQuantity, removeItem } =
     useCart();
-  const { market } = useMarket();
+    const { market } = useMarket();
+  const discountPercent = useReferralDiscount();
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   // Focus the close button and lock page scroll while the drawer is open.
@@ -54,9 +57,10 @@ export function CartDrawer({ products = [] }: { products?: Product[] }) {
 
   const subtotal = items.reduce(
     (sum, { product, quantity }) =>
-      sum + getPriceInfo(product, currency).amount * quantity,
+          sum + getPriceInfo(product, currency).amount * quantity,
     0,
   );
+  const discount = applyDiscount(subtotal, discountPercent, currency);
 
   return (
     <AnimatePresence>
@@ -262,6 +266,20 @@ export function CartDrawer({ products = [] }: { products?: Product[] }) {
                       {formatPrice(subtotal, currency)}
                     </span>
                   </div>
+                                   {discount.discountAmount > 0 && (
+                    <>
+                      <div className="mt-2 flex items-center justify-between font-sans text-[14px] text-green">
+                        <span>Discount ({discount.discountPercent}%)</span>
+                        <span>
+                          − {formatPrice(discount.discountAmount, currency)}
+                        </span>
+                      </div>
+                      <div className="mt-2 flex items-center justify-between border-t border-border pt-2 font-sans text-[17px] font-semibold text-espresso">
+                        <span>Total</span>
+                        <span>{formatPrice(discount.total, currency)}</span>
+                      </div>
+                    </>
+                  )}
                   <p className="mt-1 font-sans text-[12px] text-warm-gray">
                     Shipping and taxes are calculated at checkout.
                   </p>

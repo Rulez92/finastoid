@@ -197,7 +197,12 @@ if (!data || !settings) {
           delay={0.1}
           className="flex min-w-0 flex-col gap-3 sm:gap-4 lg:col-span-2"
         >
-          {link && <ReferralStrip link={link} />}
+                    {link && (
+            <ReferralStrip
+              link={link}
+              discountPercent={settings.discountPercent}
+            />
+          )}
 
           <StatCards
             counts={data.counts}

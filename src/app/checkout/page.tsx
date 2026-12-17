@@ -142,7 +142,7 @@ export default async function CheckoutPage({
             <div className="relative mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-12">
         <CheckoutHeader />
 
-        <CheckoutClient
+        <CheckoutClient 
           canUseCodes={canUseCodes}
           initialCode={rawCode?.slice(0, 40)}
         />

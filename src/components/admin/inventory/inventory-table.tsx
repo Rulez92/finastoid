@@ -50,16 +50,7 @@ export function InventoryTable({
         </div>
       ),
     },
-    {
-      title: "Total Stock",
-      dataIndex: "totalStock",
-      width: 120,
-      render: (_, item) => (
-        <span className="font-sans text-[13px] tabular-nums text-aff-green-900">
-          {item.totalStock}
-        </span>
-      ),
-    },
+    
     {
       title: "Sold",
       dataIndex: "sold",

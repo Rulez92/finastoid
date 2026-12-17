@@ -31,6 +31,7 @@ import {
   priceForCurrency,
   type RawVariant,
 } from "@/lib/variant-pricing";
+import { createAdminClient } from "../supabase/admin";
 /* ------------------------------------------------------------------ */
 /* Validation                                                          */
 /* ------------------------------------------------------------------ */
@@ -464,11 +465,13 @@ export async function createOrder(
   //    a guest has no permission to read orders.
   const orderId = randomUUID();
 
-  const { error: orderError } = await supabase.from("orders").insert({
+    const admin = createAdminClient();
+
+  const { error: orderError } = await admin.from("orders").insert({
     id: orderId,
     order_number: trackingCode,
     customer_name: data.customerName,
-    customer_email: data.customerEmail,
+        customer_email: data.customerEmail.trim().toLowerCase(),
     customer_phone: data.customerPhone,
     country: data.shippingCountry,
     shipping_line1: data.shippingLine1,
@@ -496,14 +499,25 @@ export async function createOrder(
     exchange_rate_at_order: exchangeRate,
   });
 
-  if (orderError) {
+   if (orderError) {
+    if (
+      orderError.code === "23505" &&
+      orderError.message.includes("orders_one_open_order_per_email")
+    ) {
+      return {
+        success: false,
+        error:
+          "You already have an open order. You can place a new one after it is delivered or cancelled. Please use your tracking code to check its status.",
+        fieldErrors: { customerEmail: ["This email already has an open order."] },
+      };
+    }
     return {
       success: false,
       error: `Could not create your order: ${orderError.message}`,
     };
   }
 
-  const { error: itemsError } = await supabase.from("order_items").insert(
+    const { error: itemsError } = await admin.from("order_items").insert(
     resolvedLines.map((l) => ({
       order_id: orderId,
       product_id: l.productId,
@@ -519,7 +533,9 @@ export async function createOrder(
     })),
   );
 
-  if (itemsError) {
+    if (itemsError) {
+    // Don't leave an empty pending order behind.
+    await admin.from("orders").delete().eq("id", orderId);
     return {
       success: false,
       error: `Order could not be completed: ${itemsError.message}`,
