@@ -189,37 +189,62 @@ export function CommissionCard({
 
             {/* Steps + timer + summary */}
             <div className="flex w-full min-w-0 flex-1 flex-col gap-5">
-              {/* Tier steps */}
+              {/* Tier timeline */}
               {!isCustom && (
-                <ol className="grid grid-cols-4 gap-1.5 sm:gap-3">
+                <ol className="grid grid-cols-4">
                   {TIERS.map((t, i) => {
                     const reached = i <= idx;
                     const isCurrent = i === idx;
+                    const isLast = i === TIERS.length - 1;
+                    const fill =
+                      i < idx ? 100 : i === idx ? rawProgress * 100 : 0;
+
                     return (
                       <li
                         key={t.name}
-                        className="flex min-w-0 flex-col items-center text-center"
+                        className="relative flex min-w-0 flex-col items-center text-center"
                       >
+                        {!isLast && (
+                          <span
+                            aria-hidden="true"
+                            className="absolute left-1/2 top-[7px] z-0 h-[2px] w-full rounded-full bg-aff-cream-50/15"
+                          >
+                            <span
+                              className="block h-full rounded-full bg-gradient-to-r from-aff-gold-600 via-aff-gold-300 to-aff-gold-500 shadow-[0_0_8px_rgba(241,204,156,0.5)] transition-[width] duration-700"
+                              style={{ width: `${fill}%` }}
+                            />
+                          </span>
+                        )}
+
                         <span
                           className={
-                            isCurrent
-                              ? "h-3.5 w-3.5 rounded-full bg-aff-gold-300 shadow-[0_0_12px_3px_rgba(241,204,156,0.7)]"
+                            "relative z-10 h-4 w-4 rounded-full " +
+                            (isCurrent
+                              ? "bg-aff-gold-300 shadow-[0_0_12px_3px_rgba(241,204,156,0.7)] ring-2 ring-aff-gold-600"
                               : reached
-                                ? "h-3 w-3 rounded-full bg-aff-gold-500"
-                                : "h-3 w-3 rounded-full border border-aff-cream-50/30"
+                                ? "bg-aff-gold-500"
+                                : "border border-aff-cream-50/30 bg-aff-green-900")
                           }
                         />
+
                         <span
                           className={
                             "mt-1.5 max-w-full font-sans text-[9px] uppercase tracking-tight sm:text-[12px] " +
-                            (isCurrent
+                            (reached
                               ? "font-semibold text-aff-gold-300"
                               : "text-aff-cream-50/65")
                           }
                         >
                           {t.name}
                         </span>
-                        <span className="font-sans text-[10px] tabular-nums text-aff-cream-50/50 sm:text-[11px]">
+                        <span
+                          className={
+                            "font-sans text-[10px] tabular-nums sm:text-[11px] " +
+                            (reached
+                              ? "text-aff-gold-300/80"
+                              : "text-aff-cream-50/50")
+                          }
+                        >
                           {t.percent}%
                         </span>
                       </li>
