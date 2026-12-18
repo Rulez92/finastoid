@@ -243,9 +243,10 @@ export function RecentCommissionsCard({
                     />
                     {formatPrice(r.commissionUsd, "USD")}
                   </p>
+               
                   <p className="font-sans text-[11px] tabular-nums text-white/60">
-                    {r.commissionPercent}% of{" "}
-                    {formatPrice(r.orderTotalUsd, "USD")}
+                    {r.commissionPercent} % of{"   "}
+{formatPrice(r.orderTotalUsd, "USD")}
                   </p>
                 </div>
                 <StatusBadge status={r.status} />

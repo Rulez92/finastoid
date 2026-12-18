@@ -18,10 +18,9 @@ const money = z
 
 const createSchema = z.object({
   variantId: z.string().uuid("Select a pack"),
-  assignedTo: z.string().uuid("Select a partner"),
+    assignedTo: z.string().uuid("Select an affiliate"),
   quantity: z.number().int().min(1).max(10000),
-  priceUsd: money,
-  priceIdr: money,
+    priceUsd: money,
   // Each code is single-use, so "count" means how many codes to generate.
   count: z.number().int().min(1).max(50),
   expiresAt: z
@@ -40,7 +39,7 @@ export type OrderCodeActionResult =
 function refresh() {
   revalidatePath("/admin/order-codes");
   revalidatePath("/affiliate/order-codes");
-  revalidatePath("/stockist/order-codes");
+    revalidatePath("/associate/order-codes");
 }
 
 export async function createOrderCodes(
@@ -69,7 +68,7 @@ export async function createOrderCodes(
     assigned_to: d.assignedTo,
     quantity: d.quantity,
     price_usd: d.priceUsd,
-    price_idr: d.priceIdr,
+    
     expires_at: d.expiresAt,
   }));
 

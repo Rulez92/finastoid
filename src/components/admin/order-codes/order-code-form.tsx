@@ -31,7 +31,7 @@ type FormValues = {
   variantId?: string;
   quantity: number | null;
   priceUsd: number | null;
-  priceIdr: number | null;
+  
   count: number | null;
   expiresAt?: Dayjs | null;
 };
@@ -48,7 +48,7 @@ const DATE_FORMAT = "DD MMM YYYY, HH:mm";
 const initialValues: FormValues = {
   quantity: null,
   priceUsd: null,
-  priceIdr: null,
+ 
   count: 1,
   expiresAt: null,
 };
@@ -69,14 +69,7 @@ export function OrderCodeForm({ open, partners, variants, onClose }: Props) {
   // Shown only as a guide, so admin can compare with the code price.
   const regularPrice =
     variant && quantity
-      ? [
-          formatUsd(variant.priceUsd * quantity),
-          variant.priceIdr != null
-            ? formatIdr(variant.priceIdr * quantity)
-            : null,
-        ]
-          .filter(Boolean)
-          .join(" · ")
+      ? formatUsd(variant.priceUsd * quantity)
       : null;
 
   const lowStock = !!variant && !!quantity && quantity > variant.stock;
@@ -87,7 +80,7 @@ export function OrderCodeForm({ open, partners, variants, onClose }: Props) {
       variantId: values.variantId!,
       quantity: values.quantity!,
       priceUsd: values.priceUsd!,
-      priceIdr: values.priceIdr!,
+      
       count: values.count!,
       expiresAt: values.expiresAt ? values.expiresAt.toISOString() : null,
     };
@@ -138,16 +131,16 @@ export function OrderCodeForm({ open, partners, variants, onClose }: Props) {
         >
           <Form.Item
             name="assignedTo"
-            label="Partner"
+              label="Affiliate"
             rules={[{ required: true, message: "Select a partner" }]}
           >
             <Select
               showSearch
               optionFilterProp="label"
-              placeholder="Search affiliate or associate"
+                            placeholder="Search affiliate"
               options={partners.map((p) => ({
                 value: p.profileId,
-                label: `${p.name} · ${p.type === "associate" ? "Associate" : "Affiliate"} · ${p.email}`,
+                label: `${p.name} · ${p.email}`,
               }))}
             />
           </Form.Item>
@@ -220,24 +213,7 @@ export function OrderCodeForm({ open, partners, variants, onClose }: Props) {
               />
             </Form.Item>
 
-            <Form.Item
-              name="priceIdr"
-              label="Total price (IDR)"
-              rules={[{ required: true, message: "Enter the IDR price" }]}
-            >
-              <InputNumber<number>
-                min={1}
-                precision={0}
-                prefix="Rp"
-                inputMode="numeric"
-                style={{ width: "100%" }}
-                formatter={(v) =>
-                  `${v ?? ""}`.replace(/\B(?=(\d{3})+(?!\d))/g, ".")
-                }
-                parser={(v) => Number((v ?? "").replace(/\D/g, ""))}
-                placeholder="e.g. 6.500.000"
-              />
-            </Form.Item>
+            
           </div>
 
           {regularPrice && (

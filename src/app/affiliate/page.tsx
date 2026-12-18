@@ -187,6 +187,7 @@ if (!data || !settings) {
   <CommissionCard
     commissionPercent={settings.commissionPercent}
     commissionTier={settings.commissionTier}
+    monthlySales={settings.monthlySales}
   />
 </Reveal>
       {/* grid-cols-1 = minmax(0,1fr): children can shrink, so charts/tables

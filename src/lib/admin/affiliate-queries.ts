@@ -141,6 +141,25 @@ function embeddedOne<T>(value: unknown): T | null {
   return (first as T | null | undefined) ?? null;
 }
 
+// This month's paid sales (USD) per affiliate profile id, for the tier.
+async function loadMonthSales(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  profileIds: string[],
+) {
+  const map = new Map<string, number>();
+  if (profileIds.length === 0) return map;
+  const { data } = await supabase.rpc("admin_affiliate_month_sales", {
+    p_profile_ids: profileIds,
+  });
+  for (const r of (data ?? []) as {
+    profile_id: string;
+    sales_usd: number | string;
+  }[]) {
+    map.set(r.profile_id, num(r.sales_usd));
+  }
+  return map;
+}
+
 /* ------------------------------------------------------------------ */
 /* List                                                                 */
 /* ------------------------------------------------------------------ */
@@ -198,6 +217,13 @@ export async function listAffiliates(params: {
     throw new Error(`Failed to load affiliates: ${error.message}`);
   }
 
+    const salesByProfile = await loadMonthSales(
+    supabase,
+    (data ?? [])
+      .map((r) => r.profile_id)
+      .filter((v): v is string => !!v),
+  );
+
   const items: AffiliateListItem[] = (data ?? []).map((row) => ({
     id: row.id,
     name: row.name,
@@ -207,10 +233,14 @@ export async function listAffiliates(params: {
     stockistName: embeddedStockistName(row.stockists),
     hasAccount: row.profile_id != null,
     profileComplete: isProfileComplete(row),
-    commissionPercent: resolveCommission(0, row.commission_override_percent)
-      .percent,
-    // commissionTier: resolveCommission(0, row.commission_override_percent).tier,
-        commissionTier: resolveCommission(0, row.commission_override_percent).tier,
+    commissionPercent: resolveCommission(
+      salesByProfile.get(row.profile_id ?? "") ?? 0,
+      row.commission_override_percent,
+    ).percent,
+    commissionTier: resolveCommission(
+      salesByProfile.get(row.profile_id ?? "") ?? 0,
+      row.commission_override_percent,
+    ).tier,
     discountPercent: num(row.referral_discount_percent),
     bankComplete: embeddedOne(row.affiliate_bank_details) !== null,
     updatedAt: row.updated_at,
@@ -255,7 +285,13 @@ export async function getAffiliateById(
     payout_currency: string;
   }>(data.affiliate_bank_details);
 
-  const commission = resolveCommission(0, data.commission_override_percent);
+  const monthSales = data.profile_id
+    ? (await loadMonthSales(supabase, [data.profile_id])).get(data.profile_id) ?? 0
+    : 0;
+  const commission = resolveCommission(
+    monthSales,
+    data.commission_override_percent,
+  );
 
   return {
     id: data.id,

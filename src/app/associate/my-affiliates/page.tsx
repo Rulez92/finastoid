@@ -48,6 +48,8 @@
 import type { Metadata } from "next";
 import { requireRole } from "@/lib/auth/server";
 import { getMyRequests } from "@/lib/stockist/stockist-requests-queries";
+import { getMyAssignedAffiliates } from "@/lib/stockist/assigned-affiliates-queries";
+import { AssignedAffiliatesList } from "@/components/associate/requests/assigned-affiliates-list";
 import { RequestForm } from "@/components/associate/requests/request-form";
 import { RequestsList } from "@/components/associate/requests/requests-list";
 import { Reveal } from "@/components/affiliate/dashboard/reveal";
@@ -64,7 +66,10 @@ export const metadata: Metadata = {
 export default async function StockistRequestsPage() {
   await requireRole("stockist");
 
-  const requests = await getMyRequests();
+    const [requests, affiliates] = await Promise.all([
+    getMyRequests(),
+    getMyAssignedAffiliates(),
+  ]);
   const pendingCount = requests.filter((r) => r.status === "pending").length;
 
   return (
@@ -114,9 +119,16 @@ export default async function StockistRequestsPage() {
         <RequestForm />
       </section>
 
+            <section>
+        <h2 className="mb-3 font-display text-[20px] font-semibold leading-tight text-aff-green-900">
+          My affiliates ({affiliates.length})
+        </h2>
+        <AssignedAffiliatesList affiliates={affiliates} />
+      </section>
+
       <section>
         <h2 className="mb-3 font-display text-[20px] font-semibold leading-tight text-aff-green-900">
-          My affiliates
+          My requests
         </h2>
         <RequestsList requests={requests} />
       </section>

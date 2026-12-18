@@ -51,7 +51,7 @@ const PAGE_SIZE = 10;
 
 const formatUsd = (n: number) =>
   `$${n.toLocaleString("en-US", { maximumFractionDigits: 2 })}`;
-const formatIdr = (n: number) => `Rp ${n.toLocaleString("id-ID")}`;
+
 
 const subscribe = () => () => {};
 
@@ -206,7 +206,6 @@ export function OrderCodeTable({ items, partners, variants }: Props) {
       render: (_, item) => (
         <div className="whitespace-nowrap">
           <div>{formatUsd(item.priceUsd)}</div>
-          <div className="text-xs opacity-70">{formatIdr(item.priceIdr)}</div>
         </div>
       ),
     },
@@ -318,7 +317,7 @@ export function OrderCodeTable({ items, partners, variants }: Props) {
                     </div>
                   </div>
                   <div className="font-semibold">
-                    {formatUsd(item.priceUsd)} · {formatIdr(item.priceIdr)}
+                    {formatUsd(item.priceUsd)}
                   </div>
                   <div className="text-xs opacity-70">
                     {item.partnerName}

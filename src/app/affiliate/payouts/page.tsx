@@ -17,7 +17,14 @@ export default async function AffiliatePayoutsPage() {
   // No affiliate row for this user: nothing to show here.
   if (!data) redirect("/login");
 
-  const { summary, eligibleOrders, bank, minPayoutUsd, requests } = data;
+    const {
+    summary,
+    eligibleOrders,
+    bank,
+    minPayoutUsd,
+    requests,
+    window: payoutWindow,
+  } = data;
   // The affiliate's locked display currency and the rates (display only).
   const { currency, rates } = await getAffiliateDisplay();
 
@@ -66,6 +73,7 @@ export default async function AffiliatePayoutsPage() {
         orders={eligibleOrders}
         bank={bank}
         minPayoutUsd={minPayoutUsd}
+        payoutWindow={payoutWindow}
         rates={rates}
         currency={currency}
       />

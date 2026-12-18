@@ -101,7 +101,7 @@ export async function lookupOrderCode(
   const { data, error } = await supabase
     .from("order_codes")
     .select(
-      "code, variant_id, product_name, variant_name, quantity, price_usd, price_idr, status, expires_at",
+      "code, variant_id, product_name, variant_name, quantity, price_usd, status, expires_at",
     )
     .eq("code", code)
     .eq("assigned_to", user.id)
@@ -121,8 +121,7 @@ export async function lookupOrderCode(
     return { success: false, error: NOT_VALID };
   }
 
-  const { currency } = await getStorefrontCurrencyContext();
-  const orderCurrency: "USD" | "IDR" = currency === "IDR" ? "IDR" : "USD";
+  const orderCurrency: "USD" | "IDR" = "USD";
 
   const { data: variant } = await supabase
     .from("product_variants")
@@ -144,7 +143,7 @@ export async function lookupOrderCode(
       variantName: data.variant_name,
       quantity: data.quantity,
       currency: orderCurrency,
-      total: Number(orderCurrency === "IDR" ? data.price_idr : data.price_usd),
+      total: Number(data.price_usd),
       regularTotal: unitPrice === null ? null : unitPrice * data.quantity,
     },
   };
@@ -223,8 +222,7 @@ export async function redeemCodeOrder(
   }
   const d = parsed.data;
 
-  const { currency } = await getStorefrontCurrencyContext();
-  const orderCurrency: "USD" | "IDR" = currency === "IDR" ? "IDR" : "USD";
+   const orderCurrency: "USD" | "IDR" = "USD";
 
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("redeem_order_code", {

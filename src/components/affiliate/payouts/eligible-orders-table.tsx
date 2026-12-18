@@ -25,6 +25,7 @@ import type {
   EligibleOrder,
 } from "@/lib/affiliate/payout-queries";
 import RequestPayoutDialog from "./request-payout-dialog";
+import { windowLabel, type PayoutWindow } from "@/lib/payout-window";
 
 import { withApprox, type RateMap } from "@/lib/currency";
 
@@ -165,6 +166,7 @@ type Props = {
   orders: EligibleOrder[];
   bank: BankSummary | null;
   minPayoutUsd: number;
+    payoutWindow: PayoutWindow | null;
   rates: RateMap;
   currency: string;
 };
@@ -174,6 +176,7 @@ export default function EligibleOrdersTable({
   orders,
   bank,
   minPayoutUsd,
+  payoutWindow,
   rates,
   currency,
 }: Props) {
@@ -200,8 +203,39 @@ export default function EligibleOrdersTable({
   const tooMany = selectedKeys.length > MAX_ORDERS;
   const belowMin = !noneSelected && minPayoutUsd > 0 && total < minPayoutUsd;
   const notPositive = !noneSelected && total <= 0;
+  // Unknown window (null) is not blocked here; the database still enforces it.
+  const windowClosed = payoutWindow ? !payoutWindow.isOpen : false;
+  const windowText = payoutWindow ? windowLabel(payoutWindow) : null;
   const canRequest =
-    !!bank && !noneSelected && !tooMany && !belowMin && !notPositive;
+    !!bank &&
+    !windowClosed &&
+    !noneSelected &&
+    !tooMany &&
+    !belowMin &&
+    !notPositive;
+
+  // First reason the button is disabled (null = button is active).
+  const disabledReason: string | null = canRequest
+    ? null
+    : !bank
+      ? "Add your bank details in Settings first."
+      : windowClosed && payoutWindow
+        ? `Payout requests open on the ${payoutWindow.day}${
+            [11, 12, 13].includes(payoutWindow.day % 100)
+              ? "th"
+              : ["th", "st", "nd", "rd"][payoutWindow.day % 10] ?? "th"
+          } of each month. Next window: ${windowText?.text.split("Next window: ")[1] ?? ""}`
+        : orders.length === 0
+          ? "No orders are ready for payout yet."
+          : noneSelected
+            ? "Select at least one order to request a payout."
+            : tooMany
+              ? `Select at most ${MAX_ORDERS} orders.`
+              : belowMin
+                ? `Minimum payout is ${usd(minPayoutUsd)}.`
+                : notPositive
+                  ? "Your total after refund adjustments is not positive yet."
+                  : null;
 
   const columns: TableColumnsType<EligibleOrder> = [
     {
@@ -299,6 +333,16 @@ export default function EligibleOrdersTable({
           ) : null
         }
       >
+        {windowText && (
+          <Alert
+            type={windowClosed ? "info" : "success"}
+            showIcon
+            style={{ marginBottom: 16 }}
+            message={windowText.title}
+            description={windowText.text}
+          />
+        )}
+
         {!bank && (
           <Alert
             type="warning"
@@ -386,7 +430,21 @@ export default function EligibleOrdersTable({
               Request payout
             </Button>
           </Space>
+           {disabledReason && (
+            <p className="w-full font-sans text-[12.5px] leading-relaxed text-aff-gold-300">
+              {disabledReason}
+            </p>
+          )}
         </div>
+
+        {disabledReason && (
+          <p className="mt-3 font-sans text-[13px] leading-relaxed text-aff-muted">
+            <span className="font-semibold text-aff-green-900">
+              Why is the button disabled?
+            </span>{" "}
+            {disabledReason}
+          </p>
+        )}
 
         {tooMany && (
           <Alert

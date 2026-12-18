@@ -35,8 +35,8 @@ export default async function AdminOrderCodesPage() {
             Order Codes
           </h2>
           <p className="mt-1 font-sans text-[14px] text-cream">
-            Single-use codes with a fixed pack and price for affiliates and
-            associates. Create, share and track them here.
+                      Single-use codes with a fixed pack and price for affiliates.
+            Create, share and track them here.
           </p>
         </div>
 

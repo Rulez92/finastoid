@@ -95,10 +95,10 @@ export function AssignedAffiliatesPanel({
         </span>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2">
+      {/* <div className="grid gap-3 sm:grid-cols-2">
         <StatCard label="Total sales" value={totalSales.text} />
         <StatCard label="Total profit" value={totalProfit.text} />
-      </div>
+      </div> */}
 
       <div className="aff-card">
         <Table<AssignedAffiliate>

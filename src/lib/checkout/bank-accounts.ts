@@ -21,15 +21,15 @@ export type BankAccount = {
 export const BANK_ACCOUNTS: BankAccount[] = [
   {
     id: "pk",
-    country: "Pakistan",
+    country: "USA",
     currency: "USD",
-    bankName: "Bank Demo Pakistan",
+    bankName: "USD",
     accountName: "Finasto Pvt Ltd (demo)",
     accountNumber: "0000 0000 0000 00",
     extras: [
-      { label: "IBAN", value: "PK00DEMO0000000000000000" },
+      { label: "IBAN", value: "USD0DEMO0000000000000000" },
       { label: "SWIFT", value: "DEMOPKKA" },
-      { label: "Branch", value: "Main Branch, Karachi" },
+      { label: "Branch", value: "UK" },
     ],
   },
   {

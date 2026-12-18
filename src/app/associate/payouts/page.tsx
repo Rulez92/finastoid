@@ -16,7 +16,14 @@ export default async function StockistPayoutsPage() {
   // No stockist row for this user: nothing to show here.
   if (!data) redirect("/login");
 
-  const { summary, eligibleOrders, bank, minPayoutUsd, requests } = data;
+  const {
+    summary,
+    eligibleOrders,
+    bank,
+    minPayoutUsd,
+    requests,
+    window: payoutWindow,
+  } = data;
 
   return (
     <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-4 sm:gap-6">
@@ -63,9 +70,9 @@ export default async function StockistPayoutsPage() {
         summary={summary}
         orders={eligibleOrders}
         bank={bank}
-        minPayoutUsd={minPayoutUsd}
+                minPayoutUsd={minPayoutUsd}
+        payoutWindow={payoutWindow}
       />
-
       <PayoutRequestsList requests={requests} />
     </div>
   );

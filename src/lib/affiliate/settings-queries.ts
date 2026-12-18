@@ -37,7 +37,8 @@ export type MySettings = {
   region: string | null;
   avatarUrl: string | null; // short-lived signed link, null = no photo
   commissionPercent: number; // effective rate (tier or override), read-only
-  commissionTier: string;
+   commissionTier: string;
+  monthlySales: number; // USD, this WIB month, paid orders
     discountPercent: number; 
   bank: MyBankDetails | null; // null until the affiliate saves them
   countries: string[]; // suggestions for the Country field
@@ -92,7 +93,7 @@ export async function getMySettings(): Promise<MySettings | null> {
   const { user } = await requireRole("affiliate");
   const supabase = await createClient();
 
-  const [affiliateResult, countriesResult] = await Promise.all([
+    const [affiliateResult, countriesResult, salesResult] = await Promise.all([
     supabase
       .from("affiliates")
       .select(
@@ -102,6 +103,7 @@ export async function getMySettings(): Promise<MySettings | null> {
       .neq("status", "deleted")
       .maybeSingle(),
     supabase.from("countries").select("name").eq("active", true).order("name"),
+    supabase.rpc("my_month_sales_usd"),
   ]);
 
   const { data, error } = affiliateResult;
@@ -116,7 +118,8 @@ export async function getMySettings(): Promise<MySettings | null> {
     .map((c) => c.name as string)
     .filter(Boolean);
 
-  const commission = resolveCommission(0, data.commission_override_percent);
+  const monthlySales = salesResult.error ? 0 : num(salesResult.data);
+  const commission = resolveCommission(monthlySales, data.commission_override_percent);
 
   // The bucket is private: make a 1-hour signed link. A failure just
   // means "no photo", it never breaks the page.
@@ -141,7 +144,8 @@ export async function getMySettings(): Promise<MySettings | null> {
     avatarUrl,
     commissionPercent: commission.percent,
     // commissionTier: commission.tier,
-        commissionTier: commission.tier,
+    commissionTier: commission.tier,
+    monthlySales,
     discountPercent: num(data.referral_discount_percent),
     bank: bank
       ? {

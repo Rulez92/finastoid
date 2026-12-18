@@ -25,7 +25,7 @@ export type MyOrderCode = {
   variantName: string;
   quantity: number;
   priceUsd: number;
-  priceIdr: number;
+ 
   status: MyOrderCodeStatus;
   orderNumber: string | null;
   expiresAt: string | null;
@@ -44,7 +44,7 @@ export async function listMyOrderCodes(): Promise<MyOrderCode[]> {
   const { data, error } = await supabase
     .from("order_codes")
     .select(
-      "id, code, product_name, variant_name, quantity, price_usd, price_idr, status, expires_at, created_at, orders!order_codes_order_id_fkey ( order_number )",
+      "id, code, product_name, variant_name, quantity, price_usd, status, expires_at, created_at, orders!order_codes_order_id_fkey ( order_number )",
     )
     .eq("assigned_to", user.id)
     .order("created_at", { ascending: false })
@@ -71,7 +71,7 @@ export async function listMyOrderCodes(): Promise<MyOrderCode[]> {
       variantName: r.variant_name,
       quantity: r.quantity,
       priceUsd: Number(r.price_usd),
-      priceIdr: Number(r.price_idr),
+      
       status: expired ? "expired" : (r.status as MyOrderCodeStatus),
       // null if the partner is not allowed to read that order row.
       orderNumber: order?.order_number ?? null,

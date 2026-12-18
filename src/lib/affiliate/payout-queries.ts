@@ -13,6 +13,7 @@
 
 import { requireRole } from "@/lib/auth/server";
 import { createClient } from "@/lib/supabase/server";
+import { parsePayoutWindow, type PayoutWindow } from "@/lib/payout-window";
 
 /* ------------------------------------------------------------------ */
 /* Types                                                                */
@@ -71,8 +72,9 @@ export type PayoutPageData = {
   summary: EarningsSummary;
   eligibleOrders: EligibleOrder[];
   bank: BankSummary | null; // null = no bank details saved yet
-  minPayoutUsd: number; // 0 = no minimum
+   minPayoutUsd: number; // 0 = no minimum
   requests: MyPayoutRequest[];
+  window: PayoutWindow | null; // null = could not be read (database still enforces it)
 };
 
 /* ------------------------------------------------------------------ */
@@ -111,8 +113,14 @@ export async function getMyPayoutPageData(): Promise<PayoutPageData | null> {
 
   const supabase = await createClient();
 
-  const [summaryResult, eligibleResult, bankResult, requestsResult, minResult] =
-    await Promise.all([
+    const [
+    summaryResult,
+    eligibleResult,
+    bankResult,
+    requestsResult,
+    minResult,
+    windowResult,
+  ] = await Promise.all([
       supabase.rpc("affiliate_earnings_summary", {
         p_affiliate_id: affiliateId,
       }),
@@ -133,6 +141,7 @@ export async function getMyPayoutPageData(): Promise<PayoutPageData | null> {
         .order("requested_at", { ascending: false })
         .limit(50),
       supabase.rpc("get_min_payout_usd"),
+      supabase.rpc("payout_window_info"),
     ]);
 
   if (summaryResult.error) {
@@ -214,6 +223,7 @@ export async function getMyPayoutPageData(): Promise<PayoutPageData | null> {
     // the page. The database still enforces it when a request is sent.
     minPayoutUsd: minResult.error ? 0 : num(minResult.data),
     requests,
+      window: parsePayoutWindow(windowResult.data),
   };
 }
 /* ------------------------------------------------------------------ */

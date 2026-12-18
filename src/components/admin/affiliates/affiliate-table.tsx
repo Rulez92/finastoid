@@ -219,7 +219,7 @@ function StockistCell({ item }: { item: AffiliateListItem }) {
   }
   return (
     <Link
-      href={`/admin/stockists/${item.stockistId}`}
+      href={`/admin/associates/${item.stockistId}`}
       className="font-sans text-[13px] text-aff-green-900 transition-colors hover:text-aff-gold-600"
     >
       {item.stockistName}

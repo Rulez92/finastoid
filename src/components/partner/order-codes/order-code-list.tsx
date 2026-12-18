@@ -35,7 +35,7 @@ const STATUS: Record<MyOrderCodeStatus, { label: string; className: string }> =
 
 const formatUsd = (n: number) =>
   `$${n.toLocaleString("en-US", { maximumFractionDigits: 2 })}`;
-const formatIdr = (n: number) => `Rp ${n.toLocaleString("id-ID")}`;
+
 
 const subscribe = () => () => {};
 
@@ -143,8 +143,8 @@ export function OrderCodeList({ items }: { items: MyOrderCode[] }) {
               <p className="font-display text-[24px] font-semibold leading-tight tabular-nums text-aff-green-900">
                 {formatUsd(item.priceUsd)}
               </p>
-              <p className="font-sans text-[13px] tabular-nums text-aff-muted">
-                {formatIdr(item.priceIdr)} · total, fixed price
+                            <p className="font-sans text-[13px] text-aff-muted">
+                Total, fixed price
               </p>
             </div>
 

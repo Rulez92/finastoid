@@ -325,6 +325,7 @@
 
 import { requireRole } from "@/lib/auth/server";
 import { createClient } from "@/lib/supabase/server";
+import { parsePayoutWindow, type PayoutWindow } from "@/lib/payout-window";
 
 /* ------------------------------------------------------------------ */
 /* Types                                                                */
@@ -385,6 +386,7 @@ export type PayoutPageData = {
   bank: BankSummary | null; // null = no bank details saved yet
   minPayoutUsd: number; // 0 = no minimum
   requests: MyPayoutRequest[];
+   window: PayoutWindow | null;
 };
 
 /* ------------------------------------------------------------------ */
@@ -421,8 +423,14 @@ export async function getMyPayoutPageData(): Promise<PayoutPageData | null> {
 
   const supabase = await createClient();
 
-  const [summaryResult, eligibleResult, bankResult, requestsResult, minResult] =
-    await Promise.all([
+   const [
+    summaryResult,
+    eligibleResult,
+    bankResult,
+    requestsResult,
+    minResult,
+    windowResult,
+  ] = await Promise.all([
       supabase.rpc("stockist_earnings_summary", { p_stockist_id: stockistId }),
       supabase.rpc("stockist_payable_orders", { p_stockist_id: stockistId }),
       supabase
@@ -440,7 +448,8 @@ export async function getMyPayoutPageData(): Promise<PayoutPageData | null> {
         .eq("stockist_id", stockistId)
         .order("requested_at", { ascending: false })
         .limit(50),
-      supabase.rpc("get_stockist_min_payout_usd"),
+           supabase.rpc("get_stockist_min_payout_usd"),
+      supabase.rpc("payout_window_info"),
     ]);
 
   if (summaryResult.error) {
@@ -524,6 +533,7 @@ export async function getMyPayoutPageData(): Promise<PayoutPageData | null> {
     // the page. The database still enforces it when a request is sent.
     minPayoutUsd: minResult.error ? 0 : num(minResult.data),
     requests,
+    window: parsePayoutWindow(windowResult.data),
   };
 }
 

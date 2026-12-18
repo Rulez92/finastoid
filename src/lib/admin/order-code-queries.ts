@@ -30,7 +30,7 @@ export type OrderCodeItem = {
   variantName: string;
   quantity: number;
   priceUsd: number;
-  priceIdr: number;
+  
   assignedTo: string;
   partnerName: string;
   partnerType: PartnerType | null;
@@ -106,9 +106,27 @@ async function loadPartners(activeOnly: boolean): Promise<PartnerOption[]> {
   return Array.from(byId.values()).sort((a, b) => a.name.localeCompare(b.name));
 }
 
+// Order codes are assigned to affiliates only. Existing codes of an
+// associate still show their name in the list (see listOrderCodes).
 export async function listPartnerOptions(): Promise<PartnerOption[]> {
   await requireRole("admin");
-  return loadPartners(true);
+  const supabase = await createClient();
+
+  const { data, error } = await supabase
+    .from("affiliates")
+    .select("profile_id, name, email")
+    .eq("status", "active")
+    .not("profile_id", "is", null)
+    .order("name");
+
+  if (error) throw new Error(`Failed to load affiliates: ${error.message}`);
+
+  return (data ?? []).map((r) => ({
+    profileId: r.profile_id as string,
+    name: r.name as string,
+    email: r.email as string,
+    type: "affiliate" as const,
+  }));
 }
 
 /* ------------------------------------------------------------------ */
@@ -158,7 +176,7 @@ export async function listOrderCodes(): Promise<OrderCodeItem[]> {
   const { data, error } = await supabase
     .from("order_codes")
     .select(
-      "id, code, variant_id, product_name, variant_name, quantity, price_usd, price_idr, assigned_to, status, order_id, expires_at, reserved_at, used_at, created_at, orders!order_codes_order_id_fkey ( order_number )",
+      "id, code, variant_id, product_name, variant_name, quantity, price_usd, assigned_to, status, order_id, expires_at, reserved_at, used_at, created_at, orders!order_codes_order_id_fkey ( order_number )",
     )
     .order("created_at", { ascending: false })
     .limit(500);
@@ -185,7 +203,7 @@ export async function listOrderCodes(): Promise<OrderCodeItem[]> {
       variantName: r.variant_name,
       quantity: r.quantity,
       priceUsd: Number(r.price_usd),
-      priceIdr: Number(r.price_idr),
+     
       assignedTo: r.assigned_to,
       partnerName: partner?.name ?? "Unknown partner",
       partnerType: partner?.type ?? null,
