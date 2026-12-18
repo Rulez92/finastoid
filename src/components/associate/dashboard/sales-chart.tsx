@@ -254,11 +254,11 @@ export function SalesChart({
         </div>
       ) : (
         <div
-          className="mt-4 min-h-[220px] w-full flex-1"
+                    className="mt-4 h-[240px] w-full sm:h-[300px] lg:h-full lg:min-h-[280px] lg:flex-1"
           role="img"
           aria-label={`Chart, ${label.toLowerCase()}: ${totalOrders} orders and ${formatPrice(totalCommission, "USD")} in commission.`}
         >
-          <ResponsiveContainer width="100%" height="100%">
+                    <ResponsiveContainer width="100%" height="100%" minHeight={220}>
             {metric === "commission" ? (
               <AreaChart
                 data={daily}

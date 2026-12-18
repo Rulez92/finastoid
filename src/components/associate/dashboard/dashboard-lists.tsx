@@ -233,9 +233,9 @@ export function RecentCommissionsCard({
                 </div>
               </div>
 
-              <div className="flex items-center gap-3">
-                <div className="text-right">
-                  <p className="inline-flex items-center gap-1 font-sans text-[14px] font-semibold tabular-nums text-white">
+                           <div className="flex items-center gap-4">
+                <div className="flex flex-col items-end gap-0.5 text-right">
+                  <p className="flex items-center gap-1 font-sans text-[14px] font-semibold tabular-nums text-white">
                     <Wallet
                       className="h-3.5 w-3.5 text-aff-gold-600"
                       strokeWidth={1.8}
@@ -244,10 +244,9 @@ export function RecentCommissionsCard({
                     {formatPrice(r.commissionUsd, "USD")}
                   </p>
                
-                  <p className="font-sans text-[11px] tabular-nums text-white/60">
-                    {r.commissionPercent} % of{"   "}
-{formatPrice(r.orderTotalUsd, "USD")}
-                  </p>
+                      <p className="font-sans text-[11px] tabular-nums text-white/60">
+  {r.commissionPercent}% of {formatPrice(r.orderTotalUsd, "USD")}
+</p>
                 </div>
                 <StatusBadge status={r.status} />
               </div>

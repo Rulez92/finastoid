@@ -46,7 +46,7 @@ export const stockistNav: StockistNavItem[] = [
   },
    { label: "Payouts Requests", href: "/associate/payouts", icon: Wallet },
 { label: "Promotions", href: "/associate/promotions", icon: Gift },
-  { label: "Discount Codes", href: "/associate/order-codes", icon: Ticket },
+  // { label: "Discount Codes", href: "/associate/order-codes", icon: Ticket },
 //  { label: "Personal Orders", href: "/shop", icon: BadgePercent },
  
     { label: "Announcements", href: "/associate/announcements", icon: Megaphone },

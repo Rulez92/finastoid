@@ -422,7 +422,7 @@ const STATUS: Record<MyRequestStatus, { label: string; cls: string }> = {
     cls: "border-aff-gold-600/40 bg-aff-gold-400/25 text-[#7A5526]",
   },
   approved: {
-    label: "Approved",
+    label: "Active",
     cls: "border-[rgba(47,158,107,0.3)] bg-[rgba(47,158,107,0.1)] text-[#1F7A52]",
   },
   rejected: {

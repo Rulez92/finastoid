@@ -32,6 +32,8 @@ import {
   type RawVariant,
 } from "@/lib/variant-pricing";
 import { createAdminClient } from "../supabase/admin";
+import { after } from "next/server";
+import { notifyNewOrder } from "@/lib/email/notify-order";
 /* ------------------------------------------------------------------ */
 /* Validation                                                          */
 /* ------------------------------------------------------------------ */
@@ -542,5 +544,8 @@ export async function createOrder(
     };
   }
 
-  return { success: true, orderId, trackingCode, orderCurrency, total: discount.total, };
+    // Runs after the response is sent, so checkout is never slowed down.
+  after(() => notifyNewOrder(orderId));
+
+  return { success: true, orderId, trackingCode, orderCurrency, total: discount.total };
 }

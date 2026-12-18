@@ -56,12 +56,12 @@ export default async function EditAffiliatePage({
         affiliate={affiliate}
         stockistOptions={stockistOptions}
       />
-
+{/* 
       <AffiliateSalesPanel
         affiliate={affiliate}
         rates={rates}
         currency={currency}
-      />
+      /> */}
     </div>
   );
 }
