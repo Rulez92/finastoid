@@ -408,6 +408,7 @@ import type {
   MyRequest,
   MyRequestStatus,
 } from "@/lib/stockist/stockist-requests-queries";
+import type { AssignedAffiliate } from "@/lib/stockist/assigned-affiliates-queries";
 
 // The stockist's own requests: an antd Table on desktop (same look as the
 // other stockist and admin tables), cards on mobile. Read-only. It shows what
@@ -416,7 +417,14 @@ import type {
 // affiliate.
 
 // Full class names, so Tailwind can see them at build time.
-const STATUS: Record<MyRequestStatus, { label: string; cls: string }> = {
+// "approved" shows as Active. "inactive" is for assigned affiliates that are paused.
+type RowStatus = MyRequestStatus | "inactive";
+
+const STATUS: Record<RowStatus, { label: string; cls: string }> = {
+  inactive: {
+    label: "Inactive",
+    cls: "border-aff-border bg-aff-ivory text-aff-muted",
+  },
   pending: {
     label: "Pending",
     cls: "border-aff-gold-600/40 bg-aff-gold-400/25 text-[#7A5526]",
@@ -431,10 +439,78 @@ const STATUS: Record<MyRequestStatus, { label: string; cls: string }> = {
   },
 };
 
+type Row = {
+  id: string;
+  kind: "request" | "assigned";
+  affiliateName: string;
+  affiliateEmail: string;
+  affiliatePhone: string | null;
+  description: string | null;
+  status: RowStatus;
+  adminNote: string | null;
+  createdAt: string;
+  reviewedAt: string | null;
+};
+
+const STATUS_ORDER: Record<RowStatus, number> = {
+  pending: 0,
+  approved: 1,
+  inactive: 2,
+  rejected: 3,
+};
+
+// One list: assigned affiliates + requests that are still open or rejected.
+// Approved requests are skipped because they are the assigned affiliates.
+function buildRows(
+  requests: MyRequest[],
+  affiliates: AssignedAffiliate[],
+): Row[] {
+  const fromRequests: Row[] = requests
+    .filter((r) => r.status !== "approved")
+    .map((r) => ({
+      id: `req-${r.id}`,
+      kind: "request" as const,
+      affiliateName: r.affiliateName,
+      affiliateEmail: r.affiliateEmail,
+      affiliatePhone: r.affiliatePhone,
+      description: r.description,
+      status: r.status,
+      adminNote: r.adminNote,
+      createdAt: r.createdAt,
+      reviewedAt: r.reviewedAt,
+    }));
+
+    // Fall back to the phone typed in the approved request (matched by email).
+  const requestPhone = new Map(
+    requests
+      .filter((r) => r.affiliatePhone)
+      .map((r) => [r.affiliateEmail.toLowerCase(), r.affiliatePhone as string]),
+  );
+
+  const fromAssigned: Row[] = affiliates.map((a) => ({
+    id: `aff-${a.id}`,
+    kind: "assigned" as const,
+    affiliateName: a.name,
+    affiliateEmail: a.email,
+        affiliatePhone: a.phone ?? requestPhone.get(a.email.toLowerCase()) ?? null,
+    description: a.country ? `Assigned to you · ${a.country}` : "Assigned to you",
+    status: a.status === "active" ? ("approved" as const) : ("inactive" as const),
+    adminNote: null,
+    createdAt: a.assignedAt,
+    reviewedAt: null,
+  }));
+
+  return [...fromRequests, ...fromAssigned].sort(
+    (x, y) =>
+      STATUS_ORDER[x.status] - STATUS_ORDER[y.status] ||
+      Date.parse(y.createdAt) - Date.parse(x.createdAt),
+  );
+}
+
 const TOP_LINE =
   "pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-aff-gold-600 via-aff-gold-300 to-aff-gold-600 opacity-70";
 
-function StatusBadge({ status }: { status: MyRequestStatus }) {
+function StatusBadge({ status }: { status: RowStatus }) {
   const s = STATUS[status];
   return (
     <span
@@ -466,24 +542,32 @@ function formatPhone(phone: string | null): string {
   return parsePhoneNumberFromString(phone)?.formatInternational() ?? phone;
 }
 
-export function RequestsList({ requests }: { requests: MyRequest[] }) {
-  if (requests.length === 0) {
+export function RequestsList({
+  requests,
+  affiliates,
+}: {
+  requests: MyRequest[];
+  affiliates: AssignedAffiliate[];
+}) {
+  const rows = buildRows(requests, affiliates);
+
+  if (rows.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-aff-gold-500/50 bg-aff-ivory px-6 py-14 text-center sm:py-16">
         <span className="flex h-12 w-12 items-center justify-center rounded-full border border-aff-gold-400/50 bg-aff-green-900 text-aff-gold-300">
           <Inbox className="h-5 w-5" strokeWidth={1.7} aria-hidden="true" />
         </span>
         <p className="mt-4 font-display text-[20px] font-semibold text-aff-green-900">
-          No requests yet
+          No affiliates yet
         </p>
         <p className="mt-1 max-w-xs font-sans text-[13px] leading-relaxed text-aff-muted">
-          Requests you send for an affiliate will appear here with their status.
+          Assigned affiliates and your requests will appear here with their status.
         </p>
       </div>
     );
   }
 
-  const columns: TableColumnsType<MyRequest> = [
+    const columns: TableColumnsType<Row> = [
     {
       title: "#",
       key: "sr",
@@ -521,15 +605,15 @@ export function RequestsList({ requests }: { requests: MyRequest[] }) {
       title: "Description",
       dataIndex: "description",
       ellipsis: true,
-      render: (v: string) => (
-        <span className="font-sans text-[13px] text-aff-muted">{v}</span>
+           render: (v: string | null) => (
+        <span className="font-sans text-[13px] text-aff-muted">{v ?? "-"}</span>
       ),
     },
     {
       title: "Status",
       dataIndex: "status",
       width: 130,
-      render: (s: MyRequestStatus) => <StatusBadge status={s} />,
+            render: (s: RowStatus) => <StatusBadge status={s} />,
     },
     {
       title: "Sent",
@@ -557,12 +641,12 @@ export function RequestsList({ requests }: { requests: MyRequest[] }) {
       {/* Desktop table */}
       <div className="relative hidden overflow-hidden rounded-2xl border border-aff-border bg-white shadow-[0_10px_30px_-22px_rgba(172,131,78,0.45)] md:block">
         <span aria-hidden className={TOP_LINE} />
-        <Table<MyRequest>
+        <Table<Row>
           columns={columns}
-          dataSource={requests}
+          dataSource={rows}
           rowKey="id"
           pagination={
-            requests.length > 10
+            rows.length > 10
               ? { pageSize: 10, hideOnSinglePage: true }
               : false
           }
@@ -573,7 +657,7 @@ export function RequestsList({ requests }: { requests: MyRequest[] }) {
 
       {/* Mobile cards */}
       <ul className="flex flex-col gap-3 md:hidden">
-        {requests.map((r) => (
+        {rows.map((r) => (
           <li
             key={r.id}
             className="relative isolate touch-manipulation overflow-hidden rounded-2xl border border-aff-border bg-gradient-to-b from-aff-ivory to-white p-4 pt-5 shadow-[0_10px_30px_-22px_rgba(172,131,78,0.45)] transition-transform duration-200 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
@@ -612,7 +696,8 @@ export function RequestsList({ requests }: { requests: MyRequest[] }) {
             )}
 
             <p className="mt-3 font-sans text-[12px] text-aff-muted">
-              Sent {formatDate(r.createdAt)}
+                            {r.kind === "assigned" ? "Assigned" : "Sent"}{" "}
+              {formatDate(r.createdAt)}
               {r.reviewedAt ? ` · Decided ${formatDate(r.reviewedAt)}` : ""}
             </p>
           </li>

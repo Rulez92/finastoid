@@ -20,6 +20,7 @@ import NextTopLoader from "nextjs-toploader";
 import { ReferralDiscountProvider } from "@/components/providers/referral-discount-provider";
 import { readReferralCode } from "@/lib/referral/referral-cookie";
 import { resolveReferral } from "@/lib/referral/referral-queries";
+import { canChooseCurrency } from "@/lib/geo-server";
 const cormorant = localFont({
   variable: "--font-cormorant",
   display: "swap",
@@ -56,11 +57,11 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   // const products = await getStorefrontProducts();
-    //  const [products, canChoose, referralCode] = await Promise.all([
-     const [products, referralCode] = await Promise.all([
+     const [products, canChoose, referralCode] = await Promise.all([
+    //  const [products, referralCode] = await Promise.all([
 
     getStorefrontProducts(),
-    // canChooseCurrency(),
+    canChooseCurrency(),
     readReferralCode(),
   ]);
   const referral = referralCode ? await resolveReferral(referralCode) : null;
@@ -85,7 +86,7 @@ export default async function RootLayout({
               <IntroGate />
               <AuthLoadingProvider>
                 {/* <MarketProvider> */}
-                                <MarketProvider canChooseCurrency={false}>
+                                <MarketProvider canChooseCurrency={canChoose}>
                                 
                                  {/* <MarketProvider > */}
                                     <ReferralDiscountProvider percent={discountPercent}>

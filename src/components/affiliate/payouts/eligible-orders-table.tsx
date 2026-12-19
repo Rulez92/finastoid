@@ -288,7 +288,7 @@ export default function EligibleOrdersTable({
           // approx={amount(summary.availableUsd).approx}
           icon={Wallet}
          accent="hero"
-          badge="Ready for payout"
+          badge="Opens monthly, day 5"
           note={
             summary.refundAdjustmentsUsd < 0
               ? `Includes ${usd(summary.refundAdjustmentsUsd)} refund adjustment`
@@ -437,15 +437,7 @@ export default function EligibleOrdersTable({
           )}
         </div>
 
-        {disabledReason && (
-          <p className="mt-3 font-sans text-[13px] leading-relaxed text-aff-muted">
-            <span className="font-semibold text-aff-green-900">
-              Why is the button disabled?
-            </span>{" "}
-            {disabledReason}
-          </p>
-        )}
-
+       
         {tooMany && (
           <Alert
             type="error"

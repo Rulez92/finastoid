@@ -14,11 +14,18 @@ import {
   PaymentStatusBadge,
 } from "@/components/admin/orders/order-status-badge";
 
+// const moneyFmt = (amount: number, currency: string) =>
+//   new Intl.NumberFormat("en-US", {
+//     style: "currency",
+//     currency,
+//     maximumFractionDigits: 0,
+//   }).format(amount);
 const moneyFmt = (amount: number, currency: string) =>
   new Intl.NumberFormat("en-US", {
     style: "currency",
     currency,
-    maximumFractionDigits: 0,
+    minimumFractionDigits: currency === "USD" ? 2 : 0,
+    maximumFractionDigits: currency === "USD" ? 2 : 0,
   }).format(amount);
 
 // Mirrors the server-side ALLOWED_TRANSITIONS in order-actions.ts — this
@@ -269,7 +276,9 @@ export function OrderDetailPanel({ order }: { order: OrderDetail }) {
                 </p>
               </div>
               <span className="shrink-0 font-sans text-[13px] tabular-nums text-aff-gold-300">
-                {moneyFmt(item.totalUsd, "USD")}
+                               {order.currency === "USD"
+                  ? moneyFmt(item.totalUsd, "USD")
+                  : moneyFmt(item.totalOriginal, order.currency)}
               </span>
             </li>
           ))}
@@ -279,7 +288,11 @@ export function OrderDetailPanel({ order }: { order: OrderDetail }) {
 
         <div className="flex items-center justify-between">
           <span className="font-sans text-[14px] text-white">Total</span>
-          <span className="font-display text-[20px] font-semibold tabular-nums text-aff-gold-300">
+          {/* <span className="font-display text-[20px] font-semibold tabular-nums text-aff-gold-300">
+            {moneyFmt(order.totalOriginal, order.currency)}
+          </span>
+        </div> */}
+                  <span className="font-display text-[20px] font-semibold tabular-nums text-aff-gold-300">
             {moneyFmt(order.totalOriginal, order.currency)}
           </span>
         </div>

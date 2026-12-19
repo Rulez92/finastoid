@@ -474,6 +474,7 @@ export function StockistProfileForm({ profile }: { profile: StockistProfile }) {
         form={form}
         layout="vertical"
         // requiredMark="optional"
+        requiredMark
         initialValues={initialValues}
         onFinish={handleFinish}
         scrollToFirstError={{ behavior: "smooth", block: "center" }}
@@ -547,7 +548,10 @@ export function StockistProfileForm({ profile }: { profile: StockistProfile }) {
             <Form.Item
               label="Region / City"
               name="region"
-              rules={[{ max: 60, message: "Max 60 characters" }]}
+                            rules={[
+                { required: true, whitespace: true, message: "Enter your region or city" },
+                { max: 60, message: "Max 60 characters" },
+              ]}
             >
               <Input placeholder="e.g. Punjab, Lahore" size="middle" />
             </Form.Item>

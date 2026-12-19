@@ -63,6 +63,8 @@ export type OrderItemDetail = {
   quantity: number;
   unitPriceUsd: number;
   totalUsd: number;
+  unitPriceOriginal: number; // price in the order's own currency (Rp for IDR)
+  totalOriginal: number;
 };
 
 export type OrderDetail = {
@@ -226,7 +228,7 @@ export async function getOrderById(id: string): Promise<OrderDetail | null> {
       stockist_id, stockist_profit_percent,
       created_at, updated_at,
       order_codes!order_code_id ( code ),
-      order_items ( id, product_name, variant_name, quantity, unit_price, line_total )
+      order_items ( id, product_name, variant_name, quantity, unit_price, line_total, original_unit_price )
     `,
     )
     .eq("id", id)
@@ -267,6 +269,8 @@ export async function getOrderById(id: string): Promise<OrderDetail | null> {
       quantity: i.quantity,
       unitPriceUsd: num(i.unit_price),
       totalUsd: num(i.line_total),
+       unitPriceOriginal: num(i.original_unit_price),
+      totalOriginal: num(i.original_unit_price) * i.quantity,
     })),
     affiliateId: data.affiliate_id,
     affiliateName: data.affiliate_id

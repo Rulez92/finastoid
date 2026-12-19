@@ -37,7 +37,7 @@ const dateOnly = (iso: string) =>
     timeZone: "UTC",
   });
 
-const DETAIL_PATH = "/admin/stockist-payouts";
+const DETAIL_PATH = "/admin/associates-payouts";
 
 type Props = {
   list: AdminStockistPayoutList;

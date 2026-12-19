@@ -66,7 +66,6 @@ export default async function AdminStockistPayoutsPage({
       </header>
 
       <StockistPayoutFilters status={status} search={search} />
-
       <StockistPayoutTable list={list} status={status} search={search} />
     </div>
   );

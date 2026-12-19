@@ -22,7 +22,7 @@ export default async function StockistPayoutsPage() {
     bank,
     minPayoutUsd,
     requests,
-    window: payoutWindow,
+    // window: payoutWindow,
   } = data;
 
   return (
@@ -71,7 +71,7 @@ export default async function StockistPayoutsPage() {
         orders={eligibleOrders}
         bank={bank}
                 minPayoutUsd={minPayoutUsd}
-        payoutWindow={payoutWindow}
+        // payoutWindow={payoutWindow}
       />
       <PayoutRequestsList requests={requests} />
     </div>

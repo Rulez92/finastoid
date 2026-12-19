@@ -49,6 +49,10 @@
 .aff-range-popup .ant-picker-cell-today .ant-picker-cell-inner::before {
   border-color: var(--color-aff-gold-600);
 }
+/* Affiliate and stockist forms: red star on required fields */
+.aff-antd-card .ant-form-item-required::before {
+  color: #c8553d !important;
+}
 
 /* Phones: stack the two months and keep the popup inside the screen */
 @media (max-width: 640px) {

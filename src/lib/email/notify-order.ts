@@ -63,17 +63,19 @@ function buildOrderEmail(d: {
 
         <!-- Header -->
         <tr>
-          <td align="center" bgcolor="#10260F" style="background-color:#10260F;padding:34px 32px 30px 32px;">
-            <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center"><tr>
-              <td align="center" bgcolor="#F7F1E6" style="background-color:#F7F1E6;border-radius:16px;padding:12px 18px;">
-                <a href="${SITE}" target="_blank" style="text-decoration:none;">
-                  <img src="${SITE}/brand/finasto-logo.png" alt="FINASTO™" width="96" style="display:block;width:96px;height:auto;border:0;font-family:Georgia,'Times New Roman',serif;font-size:20px;letter-spacing:4px;color:#2B1810;" />
-                </a>
-              </td>
-            </tr></table>
-            <div style="margin-top:16px;font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#E0A56D;">Coffee &amp; Tea from Indonesia</div>
-          </td>
-        </tr>
+            <td align="center" bgcolor="#10260F" style="background-color:#10260F;background-image:linear-gradient(135deg,#10260F 0%,#1B4A24 100%);padding:34px 32px 30px 32px;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center">
+                <tr>
+                  <td align="center" style="padding:0;">
+                    <a href="https://www.finasto.id" target="_blank" style="text-decoration:none;font-family:Georgia,'Times New Roman',serif;font-size:34px;font-weight:bold;letter-spacing:8px;color:#E0A56D;">
+                      FINASTO™
+                    </a>
+                  </td>
+                </tr>
+              </table>
+              
+            </td>
+          </tr>
         <tr><td height="4" bgcolor="#C9803F" style="height:4px;line-height:4px;font-size:0;background-color:#C9803F;">&nbsp;</td></tr>
 
         <!-- Badge + title -->
@@ -179,8 +181,11 @@ export async function notifyNewOrder(orderId: string): Promise<void> {
   try {
     const apiKey = process.env.RESEND_KEY;
     const from = process.env.SUPPORT_FROM_EMAIL;
-    const to = process.env.ORDERS_NOTIFY_EMAIL;
-    if (!apiKey || !from || !to) {
+        const to = (process.env.ORDER_NOTIFY_EMAIL ?? "")
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+    if (!apiKey || !from || to.length === 0) {
       console.error("[order-notify] Missing env vars");
       return;
     }

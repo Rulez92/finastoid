@@ -49,7 +49,7 @@ import type { Metadata } from "next";
 import { requireRole } from "@/lib/auth/server";
 import { getMyRequests } from "@/lib/stockist/stockist-requests-queries";
 import { getMyAssignedAffiliates } from "@/lib/stockist/assigned-affiliates-queries";
-import { AssignedAffiliatesList } from "@/components/associate/requests/assigned-affiliates-list";
+// import { AssignedAffiliatesList } from "@/components/associate/requests/assigned-affiliates-list";
 import { RequestForm } from "@/components/associate/requests/request-form";
 import { RequestsList } from "@/components/associate/requests/requests-list";
 import { Reveal } from "@/components/affiliate/dashboard/reveal";
@@ -119,18 +119,15 @@ export default async function StockistRequestsPage() {
         <RequestForm />
       </section>
 
-            <section>
+              <section>
         <h2 className="mb-3 font-display text-[20px] font-semibold leading-tight text-aff-green-900">
           My affiliates ({affiliates.length})
         </h2>
-        <AssignedAffiliatesList affiliates={affiliates} />
+        <RequestsList requests={requests} affiliates={affiliates} />
       </section>
 
       <section>
-        <h2 className="mb-3 font-display text-[20px] font-semibold leading-tight text-aff-green-900">
-          My requests
-        </h2>
-        <RequestsList requests={requests} />
+        
       </section>
     </div>
   );

@@ -25,7 +25,7 @@ import type {
   EligibleOrder,
 } from "@/lib/stockist/stockist-payout-queries";
 import RequestPayoutDialog from "./request-payout-dialog";
-import { windowLabel, type PayoutWindow } from "@/lib/payout-window";
+
 
 
 const MAX_ORDERS = 200; // same limit as request_stockist_payout()
@@ -163,15 +163,14 @@ type Props = {
   orders: EligibleOrder[];
   bank: BankSummary | null;
   minPayoutUsd: number;
-  payoutWindow: PayoutWindow | null;
+  // payoutWindow: PayoutWindow | null;
 };
 
 export default function EligibleOrdersTable({
   summary,
   orders,
   bank,
-  minPayoutUsd,
-  payoutWindow,
+    minPayoutUsd,
 }: Props) {
   const [selectedKeys, setSelectedKeys] = useState<string[]>([]);
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -193,12 +192,8 @@ export default function EligibleOrdersTable({
   const tooMany = selectedKeys.length > MAX_ORDERS;
   const belowMin = !noneSelected && minPayoutUsd > 0 && total < minPayoutUsd;
   const notPositive = !noneSelected && total <= 0;
-  // Unknown window (null) is not blocked here; the database still enforces it.
-  const windowClosed = payoutWindow ? !payoutWindow.isOpen : false;
-  const windowText = payoutWindow ? windowLabel(payoutWindow) : null;
-  const canRequest =
+    const canRequest =
     !!bank &&
-    !windowClosed &&
     !noneSelected &&
     !tooMany &&
     !belowMin &&
@@ -209,12 +204,7 @@ export default function EligibleOrdersTable({
     ? null
     : !bank
       ? "Add your bank details in Settings first."
-      : windowClosed && windowText
-        ? windowText.title +
-          (windowText.text.includes("Next window: ")
-            ? `. Next window: ${windowText.text.split("Next window: ")[1]}`
-            : "")
-        : orders.length === 0
+            : orders.length === 0
           ? "No sales are ready for payout yet."
           : noneSelected
             ? "Select at least one order to request a payout."
@@ -314,15 +304,7 @@ export default function EligibleOrdersTable({
           ) : null
         }
       >
-        {windowText && (
-          <Alert
-            type={windowClosed ? "info" : "success"}
-            showIcon
-            style={{ marginBottom: 16 }}
-            message={windowText.title}
-            description={windowText.text}
-          />
-        )}
+       
 
         {!bank && (
           <Alert

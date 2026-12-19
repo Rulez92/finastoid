@@ -59,7 +59,7 @@ const dateTime = (iso: string | null) =>
     : "-";
 
 const EVENT_LABEL: Record<AdminStockistPayoutEvent["event"], string> = {
-  requested: "Requested by stockist",
+  requested: "Requested by associate",
   approved: "Approved",
   rejected: "Rejected",
   paid: "Marked as paid",
@@ -150,7 +150,7 @@ export default function StockistPayoutDetail({
               {
                 title: (
                   <Link
-                    href="/admin/stockist-payouts"
+                    href="/admin/associates-payouts"
                     className="text-aff-muted transition-colors hover:text-aff-gold-600"
                   >
                     Associate Payouts
@@ -193,10 +193,10 @@ export default function StockistPayoutDetail({
         <Descriptions size="small" bordered column={{ xs: 1, sm: 2 }}>
           <Descriptions.Item label="Name">
             <Link
-              href={`/admin/stockists/${d.stockistId}`}
+              href={`/admin/associates/${d.stockistId}`}
               className="font-medium text-aff-green-900 transition-colors hover:text-aff-gold-600"
             >
-              {d.stockistName || "Unnamed stockist"}
+              {d.stockistName || "Unnamed associate"}
             </Link>
           </Descriptions.Item>
           <Descriptions.Item label="Email">
@@ -357,7 +357,7 @@ export default function StockistPayoutDetail({
                 <br />
                 <Typography.Text type="secondary">
                   {dateTime(e.createdAt)}
-                  {e.actorRole ? ` · ${e.actorRole}` : ""}
+                  {/* {e.actorRole ? ` · ${e.actorRole}` : ""} */}
                 </Typography.Text>
                 {e.note && (
                   <>

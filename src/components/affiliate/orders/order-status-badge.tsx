@@ -106,7 +106,7 @@ const COMMISSION_STATE: Record<CommissionState, Entry> = {
       "Your commission becomes available once the refund window ends.",
   },
   ready: {
-    label: "Ready to request",
+    label: "Opens monthly, day 5",
     tone: "success",
     icon: BadgeCheck,
     description: "You can add this order to a payout request now.",
