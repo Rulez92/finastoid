@@ -19,7 +19,7 @@ import {
   type RateMap,
 } from "@/lib/currency";
 import { readCurrencyCookie } from "@/lib/currency-server";
-import { canChooseCurrency } from "@/lib/geo-server";
+// import { canChooseCurrency } from "@/lib/geo-server";
 
 // "Table does not exist yet" is not an error while the backend step is
 // still pending.
@@ -88,9 +88,9 @@ export async function getStorefrontCurrencyContext(): Promise<{
   currency: string;
 }> {
   const rates = await getRates();
-  if (!(await canChooseCurrency())) {
-    return { rates, currency: BASE_CURRENCY };
-  }
+  // if (!(await canChooseCurrency())) {
+  //   return { rates, currency: BASE_CURRENCY };
+  // }
   const currency = resolveCurrency(await readCurrencyCookie(), rates);
   return { rates, currency };
 }

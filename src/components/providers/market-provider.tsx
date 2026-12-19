@@ -40,7 +40,7 @@ const MarketContext = createContext<MarketContextValue | null>(null);
 //   const [market, setMarketState] = useState<Market>(defaultMarket);
 export function MarketProvider({
   children,
-  canChooseCurrency,
+  canChooseCurrency=true
 }: {
   children: ReactNode;
   canChooseCurrency: boolean;

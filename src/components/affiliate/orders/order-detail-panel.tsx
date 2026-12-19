@@ -75,11 +75,7 @@ function buildTimeline(order: MyOrderDetail): Step[] {
       done: order.paidAt !== null,
     },
     { label: "Shipped", at: order.shippedAt, done: order.shippedAt !== null },
-    {
-      label: windowOver ? "Refund window ended" : "Refund window ends",
-      at: order.refundWindowEndsAt,
-      done: windowOver,
-    },
+   
   ];
 
   if (order.refundedAt) {

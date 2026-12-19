@@ -12,7 +12,7 @@ import { CartDrawer } from "@/components/cart/cart-drawer";
 import { ScrollToTop } from "@/components/layout/scroll-to-top";
 // import { getStorefrontProducts } from "@/lib/storefront-queries";
 import { getStorefrontProducts } from "@/lib/storefront-queries";
-import { canChooseCurrency } from "@/lib/geo-server";
+// import { canChooseCurrency } from "@/lib/geo-server";
 import { ReferralDiscountBar } from "@/components/referral/referral-discount-bar";
 import { AuthLoadingProvider } from "@/components/AuthLoadingProvider";
 import { ProductsProvider } from "@/components/providers/products-provider";
@@ -56,9 +56,11 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   // const products = await getStorefrontProducts();
-     const [products, canChoose, referralCode] = await Promise.all([
+    //  const [products, canChoose, referralCode] = await Promise.all([
+     const [products, referralCode] = await Promise.all([
+
     getStorefrontProducts(),
-    canChooseCurrency(),
+    // canChooseCurrency(),
     readReferralCode(),
   ]);
   const referral = referralCode ? await resolveReferral(referralCode) : null;
@@ -83,7 +85,9 @@ export default async function RootLayout({
               <IntroGate />
               <AuthLoadingProvider>
                 {/* <MarketProvider> */}
-                                <MarketProvider canChooseCurrency={canChoose}>
+                                <MarketProvider canChooseCurrency={false}>
+                                
+                                 {/* <MarketProvider > */}
                                     <ReferralDiscountProvider percent={discountPercent}>
                     <ProductsProvider products={products}>
                       <CartProvider>
