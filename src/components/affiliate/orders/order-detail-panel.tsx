@@ -309,9 +309,9 @@ export function OrderDetailPanel({
               )}
 
               {/* Light chip: the badge colors are made for light backgrounds */}
-              <div className="mt-4 w-fit max-w-full rounded-2xl bg-aff-ivory p-1.5">
+              {/* <div className="mt-4 w-fit max-w-full rounded-2xl bg-aff-ivory p-1.5">
                 <CommissionStateBadge state={order.commissionState} />
-              </div>
+              </div> */}
               <p className="mt-3 font-sans text-[13px] leading-relaxed text-aff-cream-50/75">
                 {commissionNote(order)}
               </p>

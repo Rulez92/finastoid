@@ -23,7 +23,7 @@ type CartContextValue = {
 };
 
 const STORAGE_KEY = "finasto-cart";
-export const MAX_QUANTITY = 10;
+export const MAX_QUANTITY = 10000;
 
 const CartContext = createContext<CartContextValue | null>(null);
 

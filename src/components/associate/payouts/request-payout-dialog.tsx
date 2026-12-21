@@ -145,8 +145,7 @@ export default function RequestPayoutDialog({
           className="text-aff-muted"
           style={{ marginBottom: 0 }}
         >
-          The amount is calculated in USD. Your bank details are saved with this
-          request, so changing them later will not affect it.
+          Payouts are converted into your local currency at our designated exchange rate. Any applicable bank and transaction fees will be deducted from the payout amount.
         </Typography.Paragraph>
 
         {error && (

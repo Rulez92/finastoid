@@ -168,7 +168,7 @@ export function OrdersTable({
               {approx.commission(order)}
             </span>
           )} */}
-          <CommissionStateBadge state={order.commissionState} />
+          {/* <CommissionStateBadge state={order.commissionState} /> */}
         </div>
       ),
     },

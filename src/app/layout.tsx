@@ -17,6 +17,7 @@ import { ReferralDiscountBar } from "@/components/referral/referral-discount-bar
 import { AuthLoadingProvider } from "@/components/AuthLoadingProvider";
 import { ProductsProvider } from "@/components/providers/products-provider";
 import NextTopLoader from "nextjs-toploader";
+import { GoogleTranslateLoader } from "@/components/layout/google-translate-loader";
 import { ReferralDiscountProvider } from "@/components/providers/referral-discount-provider";
 import { readReferralCode } from "@/lib/referral/referral-cookie";
 import { resolveReferral } from "@/lib/referral/referral-queries";
@@ -93,7 +94,9 @@ export default async function RootLayout({
                     <ProductsProvider products={products}>
                       <CartProvider>
                         {children}
-                        <CartDrawer products={products} />
+                        <div className="notranslate" translate="no">
+  <CartDrawer products={products} />
+</div>
                         <ReferralDiscountBar />
                       </CartProvider>
                     </ProductsProvider>
@@ -101,6 +104,7 @@ export default async function RootLayout({
                 </MarketProvider>
               </AuthLoadingProvider>
               <ScrollToTop />
+               <GoogleTranslateLoader />
             </AntdTheme>
           </AntdRegistry>
         </ThemeProvider>

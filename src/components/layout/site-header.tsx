@@ -24,6 +24,7 @@ import { MobileNav } from "@/components/layout/mobile-nav";
 import { GlobalOutlined } from "@ant-design/icons";
 import { Flag } from "@/components/ui/flag";
 import { GlobeIcon } from "../ui/globe-icon";
+import { LanguageSwitcher } from "@/components/layout/language-switcher";
 // import { ThemeToggle } from "@/components/ThemeToggle";
 
 /**
@@ -188,7 +189,7 @@ const router = useRouter();
 
           {/* Utility cluster */}
           <div className="flex items-center gap-1 sm:gap-2">
-           
+                 <LanguageSwitcher className="hidden sm:block" />
             {/* <div ref={marketRef} className="relative block">
              */}
                          <div

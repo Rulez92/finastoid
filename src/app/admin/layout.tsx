@@ -16,10 +16,17 @@ export default async function AdminLayout({
   // Authoritative server-side gate for everything under /admin.
   const { user, name } = await requireRole("admin");
   return (
-        <MarketProvider canChooseCurrency>
-      <AdminShell name={name} email={user.email ?? ""}>
-        {children}
-      </AdminShell>
-    </MarketProvider>
+    //     <MarketProvider canChooseCurrency>
+    //   <AdminShell name={name} email={user.email ?? ""}>
+    //     {children}
+    //   </AdminShell>
+    // </MarketProvider>
+        <div className="notranslate contents" translate="no">
+      <MarketProvider canChooseCurrency>
+        <AdminShell name={name} email={user.email ?? ""}>
+          {children}
+        </AdminShell>
+      </MarketProvider>
+    </div>
   );
 }

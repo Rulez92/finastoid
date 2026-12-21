@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import { primaryNav } from "@/data/site";
 import { cn } from "@/lib/utils";
+import { MobileLanguageSwitcher } from "@/components/layout/language-switcher";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -368,6 +369,7 @@ export function MobileNav({
                   );
                 })}
               </ul>
+                         <MobileLanguageSwitcher className="mt-2.5" onSelected={onClose} />
             </nav>
 
             {/* Footer */}

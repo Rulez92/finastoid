@@ -44,7 +44,7 @@ const COMMISSION_LABEL: Record<CommissionState, string> = {
   unpaid: "Awaiting payment",
   awaiting_shipment: "Awaiting shipment",
   in_window: "In refund window",
-  ready: "Opens monthly, day 5",
+  ready: "Monthly Payout Access",
 };
 
 // Badge colours for each state. Full class names, so Tailwind can see them.

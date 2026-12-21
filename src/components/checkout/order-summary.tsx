@@ -256,7 +256,7 @@ export function OrderSummary({
       </div>
 
       <div className="p-5 sm:p-8">
-        <ul className="flex max-h-[340px] flex-col gap-4 overflow-y-auto pr-1">
+        <ul className="flex max-h-[340px] flex-col gap-4 overflow-y-auto px-2 pt-2">
           {items.map(({ product, quantity }) => {
             const unitPrice = getPriceInfo(product, currency).amount;
             return (
@@ -276,7 +276,7 @@ export function OrderSummary({
                       className="object-contain p-1.5"
                     />
                   </div>
-                  <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-espresso px-1 font-sans text-[11px] font-medium text-cream ring-2 ring-white">
+                  <span className="absolute -right-2 -top-2 z-10 flex h-5 min-w-5 items-center justify-center whitespace-nowrap rounded-full bg-espresso px-1.5 font-sans text-[11px] font-medium leading-none text-cream ring-2 ring-white">
                     {quantity}
                   </span>
                 </div>

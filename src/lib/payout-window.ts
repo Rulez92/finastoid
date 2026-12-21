@@ -42,13 +42,13 @@ export function ordinal(n: number): string {
 export function windowLabel(w: PayoutWindow): { title: string; text: string } {
   const city = w.timezone.split("/").pop()?.replace(/_/g, " ") ?? w.timezone;
   const day = ordinal(w.day);
-  const rule = `Requests are accepted only on the ${day} of each month `;
+  const rule = `Payout requests are accepted exclusively ${day} of each month `;
 
   if (w.isOpen) {
     return { title: "Payout requests are open today", text: rule };
   }
   return {
     title: `Payout requests open on the ${day} of each month`,
-    text: `${rule} Next window: ${formatWindowDate(w.nextOpenDate)}.`,
+    text: `${rule} Next Payout Window: ${formatWindowDate(w.nextOpenDate)}.`,
   };
 }

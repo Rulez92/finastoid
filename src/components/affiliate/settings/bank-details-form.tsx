@@ -202,7 +202,7 @@ export function BankDetailsForm({
                 { max: 120, message: "Keep it under 120 characters" },
               ]}
             >
-              <Input placeholder="e.g. HBL, Barclays, Chase" />
+              <Input placeholder="e.g. BCA, Mandiri, BNI, BRI, Chase" />
             </Form.Item>
           </Col>
         </Row>

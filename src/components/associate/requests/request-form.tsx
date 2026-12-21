@@ -45,7 +45,7 @@ export function RequestForm() {
       });
 
       if (result.success) {
-        message.success("Request sent. Finasto will review it.");
+        message.success("Request sent. Finasto™ Team will review it.");
         form.resetFields();
         setPhoneKey((k) => k + 1);
         router.refresh();

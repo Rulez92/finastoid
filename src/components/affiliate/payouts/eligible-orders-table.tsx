@@ -219,12 +219,6 @@ export default function EligibleOrdersTable({
     ? null
     : !bank
       ? "Add your bank details in Settings first."
-      : windowClosed && payoutWindow
-        ? `Payout requests open on the ${payoutWindow.day}${
-            [11, 12, 13].includes(payoutWindow.day % 100)
-              ? "th"
-              : ["th", "st", "nd", "rd"][payoutWindow.day % 10] ?? "th"
-          } of each month. Next window: ${windowText?.text.split("Next window: ")[1] ?? ""}`
         : orders.length === 0
           ? "No orders are ready for payout yet."
           : noneSelected
@@ -232,7 +226,7 @@ export default function EligibleOrdersTable({
             : tooMany
               ? `Select at most ${MAX_ORDERS} orders.`
               : belowMin
-                ? `Minimum payout is ${usd(minPayoutUsd)}.`
+                ? `Minimum payout is ${usd(minPayoutUsd)} USD.`
                 : notPositive
                   ? "Your total after refund adjustments is not positive yet."
                   : null;
@@ -288,7 +282,7 @@ export default function EligibleOrdersTable({
           // approx={amount(summary.availableUsd).approx}
           icon={Wallet}
          accent="hero"
-          badge="Opens monthly, day 5"
+          badge="Monthly Payout Access"
           note={
             summary.refundAdjustmentsUsd < 0
               ? `Includes ${usd(summary.refundAdjustmentsUsd)} refund adjustment`
@@ -324,11 +318,11 @@ export default function EligibleOrdersTable({
         className="aff-card aff-payout-card"
         bordered={false}
        
-        title="Orders ready for payout"
+        title="Orders Eligible for Payout"
         extra={
           minPayoutUsd > 0 ? (
             <Typography.Text type="secondary">
-              Minimum payout: {usd(minPayoutUsd)}
+              Minimum payout: {usd(minPayoutUsd)} USD
             </Typography.Text>
           ) : null
         }
@@ -451,7 +445,7 @@ export default function EligibleOrdersTable({
             type="warning"
             showIcon
             style={{ marginTop: 12 }}
-            message={`The minimum payout is ${usd(minPayoutUsd)}. Select more orders.`}
+            message={`The minimum payout is ${usd(minPayoutUsd)} USD. Select more orders.`}
           />
         )}
         {notPositive && (

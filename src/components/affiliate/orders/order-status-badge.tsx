@@ -105,12 +105,7 @@ const COMMISSION_STATE: Record<CommissionState, Entry> = {
     description:
       "Your commission becomes available once the refund window ends.",
   },
-  ready: {
-    label: "Opens monthly, day 5",
-    tone: "success",
-    icon: BadgeCheck,
-    description: "You can add this order to a payout request now.",
-  },
+  
   in_request: {
     label: "In payout request",
     tone: "info",
@@ -171,7 +166,7 @@ export const PAYMENT_STATUS_OPTIONS = toOptions(PAYMENT_STATUS, [
 ]);
 
 export const COMMISSION_STATE_OPTIONS = toOptions(COMMISSION_STATE, [
-  "ready",
+  // "ready",
   "in_window",
   "awaiting_shipment",
   "in_request",

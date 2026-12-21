@@ -777,8 +777,35 @@ html {
   animation: finasto-border-flow 6s linear infinite;
 }
 
+/* ===== Google Translate: hide the default UI (we use our own switcher) ===== */
 
+/* Top banner ("Translated to…") and its iframe */
+.goog-te-banner-frame,
+.goog-te-banner-frame.skiptranslate,
+iframe.skiptranslate,
+body > .skiptranslate {
+  display: none !important;
+}
 
+/* Google pushes the whole page down 40px when the banner shows */
+body {
+  top: 0 !important;
+}
+
+/* Hover tooltip with the original text, and the highlight on translated text */
+#goog-gt-tt,
+.goog-tooltip,
+.goog-tooltip:hover,
+.goog-te-balloon-frame {
+  display: none !important;
+}
+
+.goog-text-highlight {
+  background: none !important;
+  box-shadow: none !important;
+}
+/* Google's loading spinner */
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf, .VIpgJd-ZVi9od-aZ2wEe-OiiCO, .VIpgJd-ZVi9od-ORHb-OEVmcd, .VIpgJd-yAWNEb-L7lbkb { display: none !important; }
 /* Marquee for announcement bar */
 @keyframes finasto-marquee {
   from {
@@ -1039,3 +1066,4 @@ html {
     overflow-x: auto;
   }
 }
+

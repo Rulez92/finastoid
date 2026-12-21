@@ -32,9 +32,9 @@ const MAX_ORDERS = 200; // same limit as request_stockist_payout()
 const SETTINGS_PATH = "/associate/settings";
 
 const usd = (n: number) =>
-  new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(
-    n,
-  );
+  new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" })
+    .format(n)
+    .replace("$", "US$");
 
 // Fixed time zone, so the server and the browser print the same text.
 const shortDate = (iso: string | null) =>
@@ -295,7 +295,7 @@ export default function EligibleOrdersTable({
       <Card
         className="aff-card aff-payout-card"
         bordered={false}
-        title="Orders ready for payout"
+        title="Orders Eligible for Payout"
         extra={
           minPayoutUsd > 0 ? (
             <Typography.Text type="secondary">
