@@ -123,9 +123,10 @@ export function AffiliateNotificationBell() {
       onOpenChange={setOpen}
       trigger="click"
       placement="bottomRight"
+classNames={{ root: "aff-bell-popover" }}
       arrow={false}
       content={
-        <div className="w-[340px] max-w-[90vw] py-1">
+        <div className="w-full py-1 sm:w-[340px]">
           <div className="flex items-center justify-between px-3 py-2">
             <h3 className="font-sans text-[14px] font-medium text-espresso">
               Notifications

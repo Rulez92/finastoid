@@ -875,7 +875,24 @@ body {
 }
 
 
-
+@media (max-width: 640px) {
+  .aff-range-popup .ant-picker-panels {
+    flex-direction: column;
+  }
+  .aff-range-popup .ant-picker-panel-container {
+    max-height: 60vh;
+    overflow-y: auto;
+  }
+  .aff-range-popup .ant-picker-range-arrow {
+    display: none;
+  }
+}
+@media (max-width: 639px) {
+  .aff-bell-popover {
+    left: 12px !important;
+    right: 12px !important;
+  }
+}
 
 /* ===== Shared glow: mouse hover + finger touch (driven by usePointerActive) ===== */
 
