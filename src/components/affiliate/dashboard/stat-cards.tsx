@@ -652,7 +652,7 @@ function HeroCard({
             <Wallet className="h-5 w-5" strokeWidth={1.7} />
           </span>
           <p className="font-sans text-[14px] font-medium text-aff-cream-50/80">
-          Available for Payout
+         Eligible for Payout
           </p>
         </div>
 

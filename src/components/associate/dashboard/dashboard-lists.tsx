@@ -139,7 +139,7 @@ export function TopAffiliatesCard({
           appear here.
         </EmptyState>
       ) : (
-        <ul className="mt-3 max-h-[320px] divide-y divide-white/10 overflow-y-auto pr-1">
+        <ul className="mt-3 max-h-[194px] divide-y divide-white/10 overflow-y-auto pr-1">
           {affiliates.map((a, i) => (
             <li
               key={`${a.name}-${i}`}
@@ -210,7 +210,7 @@ export function RecentCommissionsCard({
           No commissions yet. They appear here when an affiliate order is paid.
         </EmptyState>
       ) : (
-        <ul className="mt-3 divide-y divide-white/10">
+        <ul className="mt-3 max-h-[194px] divide-y divide-white/10 overflow-y-auto pr-1">
           {items.map((r) => (
             <li
               key={r.orderNumber}
