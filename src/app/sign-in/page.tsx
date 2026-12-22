@@ -9,6 +9,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { AnimatePresence, motion } from "motion/react";
+import { SimpleCaptcha } from "@/components/SimpleCaptcha";
 import {
   Eye,
   EyeOff,
@@ -116,6 +117,8 @@ export default function SignInPage() {
   const [serverError, setServerError] = useState<string | null>(null);
   const [redirecting, setRedirecting] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [captchaOk, setCaptchaOk] = useState(false);
+const [captchaKey, setCaptchaKey] = useState(0);
   // Starts true so the intro covers the page from the very first paint (no flash)
   const [intro, setIntro] = useState(true);
   const authLoading = useAuthLoading();
@@ -130,13 +133,19 @@ export default function SignInPage() {
   }, []);
 
   async function onSubmit(values: SignInValues) {
-    setServerError(null);
+        setServerError(null);
+    if (!captchaOk) {
+      setServerError("Captcha does not match.");
+      return;
+    }
     authLoading.show(); // full-page loading starts immediately
     try {
       const result = await signInAction(values);
       if ("error" in result) {
         authLoading.hide();
-        setServerError(result.error);
+                setServerError(result.error);
+        setCaptchaOk(false);
+        setCaptchaKey((k) => k + 1); // new code after a failed login
         return;
       }
       setRedirecting(true); // keep the page covered until the dashboard opens
@@ -502,7 +511,9 @@ export default function SignInPage() {
                       {...register("password")}
                     />
                   </motion.div>
-
+<motion.div variants={rise}>
+  <SimpleCaptcha key={captchaKey} onValid={setCaptchaOk} />
+</motion.div>
                   <motion.div variants={rise} className="-mt-1 flex justify-end">
                     <Link
                       href="/forgot-password"

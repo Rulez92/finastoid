@@ -11,6 +11,7 @@ import { TopProducts } from "./dashboard/top-products";
 import { SalesBreakdown } from "./dashboard/sales-breakdown";
 import { TopAffiliates, TopStockists } from "./dashboard/top-performers";
 import { RecentOrders } from "./dashboard/recent-orders";
+import { QuickLinks } from "./dashboard/quick-links";
 
 
 
@@ -89,6 +90,7 @@ export default async function AdminHomePage({
           </div>
         </div>
       </header>
+       <QuickLinks />
 
       <section aria-label="Performance" className="flex flex-col gap-4">
         <SectionLabel

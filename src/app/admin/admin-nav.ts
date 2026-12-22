@@ -30,12 +30,18 @@ export const adminNav: AdminNavItem[] = [
   { label: "Orders", href: "/admin/orders", icon: ShoppingCart },
   { label: "Inventory", href: "/admin/inventory", icon: Boxes },
   
-  {
-    label: "Associates Payouts",
-    href: "/admin/associates-payouts",
-    icon: Banknote,
-  },
-   { label: "Affiliates  Payouts", href: "/admin/payouts", icon: Wallet },
+  // {
+  //   label: "Associates Payouts",
+  //   href: "/admin/associates-payouts",
+  //   icon: Banknote,
+  // },
+  //  { label: "Affiliates  Payouts", href: "/admin/payouts", icon: Wallet },
+  // { label: "New Affiliate Requests", href: "/admin/requests", icon: Inbox },
+  // { label: "Announcements", href: "/admin/announcement", icon: Megaphone },
+];
+export const adminQuickNav: AdminNavItem[] = [
+  { label: "Associates Payouts", href: "/admin/associates-payouts", icon: Banknote },
+  { label: "Affiliates Payouts", href: "/admin/payouts", icon: Wallet },
   { label: "New Affiliate Requests", href: "/admin/requests", icon: Inbox },
   { label: "Announcements", href: "/admin/announcement", icon: Megaphone },
 ];

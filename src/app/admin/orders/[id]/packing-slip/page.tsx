@@ -138,7 +138,7 @@ export default async function PackingSlipPage({
               {order.trackingCode}
             </span>
           </Field>
-          <Field label="Order date">{dateFmt.format(new Date(order.createdAt))}</Field>
+          {/* <Field label="Order date">{dateFmt.format(new Date(order.createdAt))}</Field> */}
           <Field label="Total items">
             <span className="font-semibold tabular-nums">{totalUnits}</span>
           </Field>
