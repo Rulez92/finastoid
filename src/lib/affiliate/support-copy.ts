@@ -24,7 +24,7 @@ export const SUPPORT_TEXT = {
   },
   response: {
     title: "Response time",
-    body: "Our team typically responds within one business day. For urgent enquiries, contact us via WhatsApp for faster assistance.",
+    body: "Our team typically responds within one business day."
   },
   tips: {
     title: "Get help faster",

@@ -31,7 +31,7 @@ export function CheckoutClient({
       </Col>
       <Col xs={24} lg={8}>
         {/* Stays in view while the form scrolls on desktop */}
-        <div className="lg:sticky lg:top-6">
+        <div className="lg:sticky lg:top-6 lg:mt-[58px]">
           <OrderSummary codePreview={codePreview} />
         </div>
       </Col>

@@ -326,7 +326,10 @@ export default function EligibleOrdersTable({
           className="aff-orders-table"
           rowKey="orderId"
           columns={columns}
-          dataSource={orders}
+          // dataSource={orders}
+           dataSource={[...orders].sort((a, b) =>
+            (b.shippedAt ?? "").localeCompare(a.shippedAt ?? ""),
+          )}
           pagination={false}
           scroll={{ x: "100%", y: 420 }}
           locale={{

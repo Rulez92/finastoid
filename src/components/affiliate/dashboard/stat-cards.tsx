@@ -709,7 +709,7 @@ function HeroCard({
                 aria-hidden
                 className="h-2 w-2 rounded-full bg-aff-cream-50/60"
               />
-              In review
+              In Review
             </dt>
             <dd className="font-semibold text-aff-cream-50 [font-variant-numeric:tabular-nums]">
               {inReview}

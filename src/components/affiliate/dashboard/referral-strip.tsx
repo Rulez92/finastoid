@@ -145,7 +145,7 @@
 
 import { useState } from "react";
 import { message } from "antd";
-import { Check, Copy, Link2, Send } from "lucide-react";
+import { Camera, Check, Copy, Link2, Music2 } from "lucide-react";
 import { motion } from "motion/react";
 import type { MyReferralLink } from "@/lib/affiliate/referral-link-queries";
 
@@ -206,14 +206,24 @@ export function ReferralStrip({ link, discountPercent }: Props) {
       ? Number(discountPercent.toFixed(2))
       : null;
 
-  // Professional share note.
-  const shareNote = percent
-    ? `Enjoy ${percent}% off Premium Bali botanical tea at Finasto™ . Your discount is applied automatically at checkout.`
-    : "Discover Premium Bali botanical tea at Finasto™ . Your referral discount is applied automatically at checkout.";
+    const shareNote = [
+    "Discover the Art of Premium Botanical Tea",
+    "Experience the finest botanical tea selection at FINASTO™.",
+    "✨ Enjoy an exclusive referral discount, automatically applied at checkout.",
+    "FINASTO™ — Signature of Nature.",
+  ].join("\n\n");
 
   const encodedNote = encodeURIComponent(shareNote);
   const encodedUrl = encodeURIComponent(link.url);
-  const encodedBoth = encodeURIComponent(`${shareNote} ${link.url}`);
+  const encodedBoth = encodeURIComponent(`${shareNote}\n\n${link.url}`);
+
+  // Instagram and TikTok: copy the message so it can be pasted there
+  function copyForPaste(app: string) {
+    navigator.clipboard
+      .writeText(`${shareNote}\n\n${link.url}`)
+      .then(() => message.success(`Message copied. Paste it in ${app}.`))
+      .catch(() => message.error("Couldn't copy the message automatically."));
+  }
 
   const shareTargets = [
     {
@@ -227,14 +237,21 @@ export function ReferralStrip({ link, discountPercent }: Props) {
       icon: <FacebookIcon className="h-4 w-4 text-[#1877F2]" />,
     },
     {
+      label: "Instagram",
+      href: "https://www.instagram.com/",
+      icon: <Camera className="h-4 w-4 text-[#E1306C]" aria-hidden="true" />,
+      copyFirst: true,
+    },
+    {
+      label: "TikTok",
+      href: "https://www.tiktok.com/",
+      icon: <Music2 className="h-4 w-4 text-black" aria-hidden="true" />,
+      copyFirst: true,
+    },
+    {
       label: "Twitter",
       href: `https://twitter.com/intent/tweet?text=${encodedNote}&url=${encodedUrl}`,
       icon: <XIcon className="h-3.5 w-3.5 text-black" />,
-    },
-    {
-      label: "Telegram",
-      href: `https://t.me/share/url?url=${encodedUrl}&text=${encodedNote}`,
-      icon: <Send className="h-4 w-4 text-[#229ED9]" aria-hidden="true" />,
     },
   ];
 
@@ -327,6 +344,7 @@ export function ReferralStrip({ link, discountPercent }: Props) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Share your referral link on ${t.label}`}
+                                onClick={t.copyFirst ? () => copyForPaste(t.label) : undefined}
                 className="inline-flex h-10 touch-manipulation items-center gap-2 rounded-lg border border-aff-gold-500/40 bg-aff-ivory px-3.5 font-sans text-[13px] font-medium text-aff-green-900 transition-colors hover:border-aff-gold-600 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aff-gold-600"
               >
                 {t.icon}

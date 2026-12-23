@@ -23,7 +23,7 @@ export const SUPPORT_TEXT = {
   },
   response: {
     title: "Response time",
-    body: "We usually reply within 1 business day. WhatsApp is the fastest way for urgent questions.",
+    body: "We usually reply within 1 business day.",
   },
   tips: {
     title: "Get help faster",

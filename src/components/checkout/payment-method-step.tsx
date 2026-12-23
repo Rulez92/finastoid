@@ -42,7 +42,7 @@ export function PaymentMethodStep({
     {
       id: "offline",
       title: "Offline payment",
-      text: "Bank transfer. You get our bank details, then send us the payment slip on WhatsApp.",
+      text: "Bank transfer. You get our bank details, then send us the payment slip on Email.",
       icon: Landmark,
       disabled: false,
     },

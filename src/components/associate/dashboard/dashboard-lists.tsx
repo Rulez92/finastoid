@@ -234,15 +234,15 @@ export function RecentCommissionsCard({
               </div>
 
                            <div className="flex items-center gap-4">
-                <div className="flex flex-col items-end gap-0.5 text-right">
-                  <p className="flex items-center gap-1 font-sans text-[14px] font-semibold tabular-nums text-white">
+                <div className="flex flex-col items-end gap-1.5 text-right">
+                  <div className="inline-flex flex-row items-center gap-2.5 whitespace-nowrap font-sans text-[14px] font-semibold tabular-nums text-white">
                     <Wallet
-                      className="h-3.5 w-3.5 text-aff-gold-600"
-                      strokeWidth={1.8}
+                      className="!mr-2 !inline-block h-3.5 w-3.5 shrink-0 text-aff-gold-600"
+                      strokeWidth={1.8} 
                       aria-hidden="true"
                     />
-                    {formatPrice(r.commissionUsd, "USD")}
-                  </p>
+                    <span>{formatPrice(r.commissionUsd, "USD")}</span>
+                  </div>
                
                       <p className="font-sans text-[11px] tabular-nums text-white/60">
   {r.commissionPercent}% of {formatPrice(r.orderTotalUsd, "USD")}

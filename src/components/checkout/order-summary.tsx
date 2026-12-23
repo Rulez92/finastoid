@@ -117,7 +117,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Mail, ShoppingBag, Truck } from "lucide-react";
+import { ArrowRight, Mail, ShoppingBag, Truck } from "lucide-react";
 import { useCart } from "@/components/providers/cart-provider";
 import { useMarket } from "@/components/providers/market-provider";
 import { useReferralDiscount } from "@/components/providers/referral-discount-provider";
@@ -214,26 +214,41 @@ export function OrderSummary({
     );
   }
 
-  if (items.length === 0) {
+    if (items.length === 0) {
     return (
-      <div
-        className={`${CARD} border-dashed border-border-strong p-8 text-center sm:p-10`}
-      >
-        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-cream-soft text-copper">
-          <ShoppingBag className="h-6 w-6" strokeWidth={1.6} aria-hidden="true" />
+      <div className="relative isolate overflow-hidden rounded-3xl border border-green/15 bg-gradient-to-b from-[#f7f1e6] via-cream to-[#eef3ea] px-6 py-12 text-center shadow-[0_1px_2px_rgba(16,38,15,0.04),0_24px_48px_-24px_rgba(16,38,15,0.25)] sm:px-10 sm:py-14">
+        {/* Top accent line */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-green-deep via-copper to-green"
+        />
+        {/* Soft dot pattern */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 opacity-[0.05] [background-image:radial-gradient(#234d2a_1px,transparent_1px)] [background-size:20px_20px]"
+        />
+
+        <span className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-green-deep to-green text-cream shadow-[0_16px_32px_-16px_rgba(16,38,15,0.6)] ring-8 ring-white/70">
+          <ShoppingBag className="h-8 w-8" strokeWidth={1.4} aria-hidden="true" />
         </span>
-        <p className="mt-4 font-display text-[20px] text-espresso">
+
+        <h2 className="mt-7 font-display text-[24px] leading-tight text-green-deep sm:text-[28px]">
           Your bag is empty
-        </p>
-        <p className="mt-1 font-sans text-[13px] text-warm-gray">
+        </h2>
+        <p className="mx-auto mt-2 max-w-[280px] font-sans text-[14px] leading-relaxed text-warm-gray">
           Add something you love to get started.
         </p>
+
         <Link
-          href="/shop"
-          className="mt-5 inline-flex h-11 items-center justify-center rounded-full bg-espresso px-6 font-sans text-[13px] font-medium text-cream transition-colors hover:bg-espresso-deep"
-        >
-          Browse the collection
-        </Link>
+  href="/shop"
+  className="group mt-7 inline-flex h-12 touch-manipulation items-center justify-center gap-2 rounded-full bg-gradient-to-b from-green-deep to-green px-8 font-sans text-[14px] font-medium !text-white shadow-sm transition-all duration-200 hover:from-espresso hover:to-espresso hover:shadow-lg active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper"
+>
+  Browse the collection
+  <ArrowRight
+    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+    aria-hidden="true"
+  />
+</Link>
       </div>
     );
   }

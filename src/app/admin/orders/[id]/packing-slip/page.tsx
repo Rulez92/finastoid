@@ -132,13 +132,13 @@ export default async function PackingSlipPage({
         </div>
 
         {/* Order summary */}
-        <div className="grid grid-cols-2 gap-5 border-b border-aff-border bg-aff-ivory px-8 py-5 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 border-b border-aff-border bg-aff-ivory px-8 py-5 sm:grid-cols-[1.6fr_1fr_1fr]">
           <Field label="Order number">
-            <span className="break-all text-[17px] font-bold tabular-nums">
+            <span className="block !overflow-visible !text-clip whitespace-nowrap text-[17px] font-bold tabular-nums">
               {order.trackingCode}
             </span>
           </Field>
-          {/* <Field label="Order date">{dateFmt.format(new Date(order.createdAt))}</Field> */}
+          <Field label="Order date">{dateFmt.format(new Date(order.createdAt))}</Field>
           <Field label="Total items">
             <span className="font-semibold tabular-nums">{totalUnits}</span>
           </Field>

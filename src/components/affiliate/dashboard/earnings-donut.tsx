@@ -456,12 +456,12 @@ export function EarningsDonut({
       color: SLICE_COLOR.pending,
     },
     {
-      name: "In review",
+      name: "In Review",
       value: Math.max(earnings.inReviewUsd, 0),
       color: SLICE_COLOR.inReview,
     },
     {
-      name: "Paid out",
+      name: "Paid Out",
       value: Math.max(earnings.paidUsd, 0),
       color: SLICE_COLOR.paidOut,
     },
@@ -479,7 +479,7 @@ export function EarningsDonut({
         ? "text-[24px]"
         : "text-[28px]";
   const longTotal = totalText.length > 16;
-  const paidOut = slices.find((s) => s.name === "Paid out")?.value ?? 0;
+  const paidOut = slices.find((s) => s.name === "Paid Out")?.value ?? 0;
   const paidPct = total > 0 ? Math.round((paidOut / total) * 100) : 0;
 
   return (
@@ -541,7 +541,7 @@ export function EarningsDonut({
           <div
             className="relative mx-auto mt-3 h-[160px] w-full"
             role="img"
-            aria-label={`Earnings Breakdown, total ${totalText}, ${paidPct}% paid out. ${slices
+            aria-label={`Earnings Breakdown, total ${totalText}, ${paidPct}% Paid Out. ${slices
               .map((s) => `${s.name} ${usd(s.value)}`)
               .join(", ")}.`}
           >
@@ -598,7 +598,7 @@ export function EarningsDonut({
                 {paidPct}%
               </span>
               <span className="mt-1.5 font-sans text-[12px] font-medium text-aff-cream-50/70">
-                paid out
+                Paid Out
               </span>
             </div>
           </div>

@@ -16,7 +16,15 @@
 # next.js
 /.next/
 /out/
+# Supabase exported queries (may contain emails, keys, one-off fixes)
+supabase/snippets/
 
+# Secrets
+.env
+.env.*
+!.env.example
+sbtoken.txt
+*.bak
 # production
 /build
 

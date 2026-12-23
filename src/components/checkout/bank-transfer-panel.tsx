@@ -18,6 +18,7 @@ import {
   Copy,
   Landmark,
   MessageCircle,
+  Mail,
   ShieldCheck,
 } from "lucide-react";
 import { formatPrice } from "@/lib/utils";
@@ -26,6 +27,43 @@ import {
   buildWhatsappLink,
   type BankAccount,
 } from "@/lib/checkout/bank-accounts";
+const SUPPORT_EMAIL = "support@finasto.id";
+function buildGmailLink(trackingCode: string, amountText: string) {
+  const params = new URLSearchParams({
+    view: "cm",
+    fs: "1",
+    to: SUPPORT_EMAIL,
+    su: `Payment slip for order ${trackingCode}`,
+    body: [
+      "Hello Finasto™ Team,",
+      "",
+      "I have completed my bank transfer. My payment slip is attached.",
+      "",
+      `Tracking code: ${trackingCode}`,
+      `Amount: ${amountText}`,
+      "",
+      "Thank you.",
+    ].join("\n"),
+  });
+
+  return `https://mail.google.com/mail/?${params.toString()}`;
+}
+
+function buildSupportMailto(trackingCode: string, amountText: string) {
+  const subject = `Payment slip for order ${trackingCode}`;
+  const body = [
+    "Hello Finasto™ Team,",
+    "",
+    "I have completed my bank transfer. My payment slip is attached.",
+    "",
+    `Tracking code: ${trackingCode}`,
+    `Amount: ${amountText}`,
+    "",
+    "Thank you.",
+  ].join("\r\n");
+
+  return `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
 
 const CARD =
   "rounded-3xl border border-border bg-cream-soft shadow-[0_1px_2px_rgba(60,40,25,0.04),0_18px_40px_-18px_rgba(60,40,25,0.18)]";
@@ -154,13 +192,12 @@ export function BankTransferPanel({
           <h2 className="mt-1 font-display text-[26px] leading-tight text-espresso sm:text-[30px]">
             Thank you for choosing Finasto™
           </h2>
-          <p className="mx-auto mt-3 max-w-[480px] font-sans text-[14px] leading-relaxed text-warm-gray">
-            Your order has been successfully placed. To complete it, please
-            transfer the total amount using the bank details below, then send
-            your payment slip to us on WhatsApp. Our team will verify your
-            payment and confirm your order by email at{" "}
-            <span className="font-medium text-espresso">{email}</span>.
-          </p>
+         <p className="mx-auto mt-3 max-w-[480px] font-sans text-[14px] leading-relaxed text-warm-gray">
+  Your order has been placed. Please transfer the total amount using the bank
+  details below, then email us your payment slip. Once we verify your payment,
+  we will send your order confirmation to{" "}
+  <span className="font-medium text-espresso">{email}</span>.
+</p>
           <div className="mx-auto mt-5 inline-flex items-center gap-2 rounded-full bg-cream px-4 py-2 font-sans text-[12px] text-espresso/80 ring-1 ring-border">
             <ShieldCheck className="h-4 w-4 text-green" aria-hidden="true" />
             Keep your tracking code safe to follow your order anytime
@@ -168,7 +205,7 @@ export function BankTransferPanel({
         </div>
 
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
-          <div className="rounded-2xl bg-espresso px-4 py-4 text-center shadow-[0_10px_24px_-12px_rgba(0,0,0,0.4)]">
+          <div className="rounded-2xl bg-gradient-to-br from-green-deep to-green px-4 py-4 text-center shadow-[0_10px_24px_-12px_rgba(16,38,15,0.5)]">
             <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-cream/70">
               Amount to pay
             </p>
@@ -199,8 +236,64 @@ export function BankTransferPanel({
           reference.
         </p>
         <BankAccountList currency={orderCurrency} />
-
         <h3 className="mt-8 font-display text-[18px] text-espresso">
+  How to complete your payment
+</h3>
+<ol className="mt-3 flex flex-col gap-3 rounded-2xl bg-cream/70 p-4 ring-1 ring-border sm:p-5">
+  {[
+    "Transfer the exact amount to the bank account above.",
+    "Take a screenshot or photo of your payment slip.",
+    "Email the slip to our support team using the button below.",
+    "We verify your payment, confirm your order and prepare it for dispatch.",
+  ].map((text, i) => (
+    <li key={text} className="flex items-start gap-3">
+      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-green font-sans text-[12px] font-semibold text-white">
+        {i + 1}
+      </span>
+      <span className="font-sans text-[13px] leading-relaxed text-espresso/85">
+        {text}
+      </span>
+    </li>
+  ))}
+</ol>
+
+{/* Computers: open Gmail in a new tab */}
+<a
+  href={buildGmailLink(trackingCode, amountText)}
+  target="_blank"
+  rel="noopener noreferrer"
+  className="mt-6 hidden h-[52px] w-full items-center justify-center gap-2 rounded-full bg-gradient-to-b from-green-deep to-green font-sans text-[15px] font-medium !text-white shadow-[0_10px_24px_-10px_rgba(16,38,15,0.45)] transition-all hover:from-espresso hover:to-espresso active:scale-[0.99] sm:inline-flex"
+>
+  <Mail className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
+  Send Payment Slip with Gmail
+</a>
+
+{/* Phones: open the email app */}
+<a
+  href={buildSupportMailto(trackingCode, amountText)}
+  className="mt-6 inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-full bg-gradient-to-b from-green-deep to-green font-sans text-[15px] font-medium !text-white active:scale-[0.99] sm:hidden"
+>
+  <Mail className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
+  Email your Payment Slip
+</a>
+
+{/* Computers without Gmail */}
+<a
+  href={buildSupportMailto(trackingCode, amountText)}
+  className="mt-3 hidden text-center font-sans text-[13px] text-espresso/70 underline underline-offset-4 hover:text-copper sm:block"
+>
+  Use another email app
+</a>
+<p className="mt-2 text-center font-sans text-[12px] text-warm-gray">
+  Please attach your payment slip before sending.
+</p>
+
+<div className="mt-3 flex items-center justify-center gap-2 font-sans text-[13px] text-espresso">
+  <span className="break-all">{SUPPORT_EMAIL}</span>
+  <CopyButton value={SUPPORT_EMAIL} label="support email" />
+</div>
+
+        {/* <h3 className="mt-8 font-display text-[18px] text-espresso">
           How to complete your payment
         </h3>
         <ol className="mt-3 flex flex-col gap-3 rounded-2xl bg-cream/70 p-4 ring-1 ring-border">
@@ -233,28 +326,28 @@ export function BankTransferPanel({
         <p className="mt-2 text-center font-sans text-[12px] text-warm-gray">
           WhatsApp opens with your order number typed in. Attach the slip
           yourself before sending.
-        </p>
+        </p> */}
 
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
           <Link
             href={`/track-order?code=${encodeURIComponent(trackingCode)}&email=${encodeURIComponent(email)}`}
-            className="inline-flex h-12 items-center justify-center rounded-full bg-espresso px-7 font-sans text-[14px] font-medium text-cream transition-colors hover:bg-espresso-deep"
+            className="inline-flex h-12 items-center justify-center rounded-full  px-7 font-sans text-[14px] font-medium bg-gradient-to-b from-green-deep to-green font-sans text-[15px] font-medium !text-white shadow-[0_10px_24px_-10px_rgba(16,38,15,0.45)] transition-all hover:from-espresso hover:to-espresso active:scale-[0.99]"
           >
             Track this order
           </Link>
           <Link
             href="/shop"
-            className="inline-flex h-12 items-center justify-center rounded-full border border-border-strong bg-white px-7 font-sans text-[14px] font-medium text-espresso transition-colors hover:border-copper hover:text-copper"
+            className="inline-flex h-12 items-center justify-center rounded-full border border-border-strong  px-7 font-sans text-[14px] font-medium bg-gradient-to-b from-espresso-deep to-copper font-sans text-[15px] font-medium !text-white shadow-[0_10px_24px_-10px_rgba(16,38,15,0.45)] transition-all hover:from-espresso hover:to-espresso active:scale-[0.99]"
           >
-            Continue shopping
+            Continue Shopping
           </Link>
         </div>
 
-        <p className="mt-5 text-center font-sans text-[12px] leading-relaxed text-warm-gray">
-          Your order is dispatched once we have confirmed your payment. Need
-          help? Message us on WhatsApp with your tracking code and we will be
-          happy to assist. Thank you for choosing Finasto™.
-        </p>
+        <p className="mt-6 border-t border-border pt-5 text-center font-sans text-[12px] leading-relaxed text-warm-gray">
+  Your order is dispatched after payment is confirmed. Need help? Email us with
+  your tracking code and we will be happy to assist. Thank you for choosing
+  Finasto™.
+</p>
       </div>
     </div>
   );
