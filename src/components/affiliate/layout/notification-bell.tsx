@@ -75,9 +75,17 @@ export function AffiliateNotificationBell() {
   const [open, setOpen] = useState(false);
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
+  // Stops an older response from undoing a change the user just made.
+  const pendingRef = useRef(0);
+  const versionRef = useRef(0);
+
   const refresh = useCallback(async () => {
+    const version = versionRef.current;
     try {
-      setData(await getAffiliateBellData());
+      const next = await getAffiliateBellData();
+      if (version === versionRef.current && pendingRef.current === 0) {
+        setData(next);
+      }
     } catch {
       // keep the last data; the next poll will try again
     }
@@ -90,30 +98,88 @@ export function AffiliateNotificationBell() {
       if (pollRef.current) clearInterval(pollRef.current);
     };
   }, [refresh]);
-
-  async function handleMarkAllRead() {
-    await markAllAffiliateNotificationsRead();
-    void refresh();
-  }
-
-  async function handleClear(id: string) {
-    await clearAffiliateNotification(id);
-    void refresh();
-  }
-
-  async function handleClearAll() {
-    await clearAllAffiliateNotifications();
-    void refresh();
-  }
-
-  async function handleNotificationClick(n: Notification) {
-    if (!n.isRead) {
-      await markAffiliateNotificationRead(n.id);
-      void refresh();
+    // Save in the background, then sync once with the server.
+  async function save(action: () => Promise<void>) {
+    pendingRef.current += 1;
+    versionRef.current += 1;
+    try {
+      await action();
+    } catch {
+      // the refresh below restores the real state
+    } finally {
+      pendingRef.current -= 1;
+      if (pendingRef.current === 0) void refresh();
     }
+  }
+
+  // Updates one notification on screen and keeps the badge count right.
+  function updateOne(id: string, remove: boolean) {
+    setData((prev) => {
+      const target = prev.notifications.find((n) => n.id === id);
+      if (!target) return prev;
+      return {
+        notifications: remove
+          ? prev.notifications.filter((n) => n.id !== id)
+          : prev.notifications.map((n) =>
+              n.id === id ? { ...n, isRead: true } : n,
+            ),
+        unreadCount: target.isRead
+          ? prev.unreadCount
+          : Math.max(0, prev.unreadCount - 1),
+      };
+    });
+  }
+
+  function handleMarkAllRead() {
+    setData((prev) => ({
+      notifications: prev.notifications.map((n) => ({ ...n, isRead: true })),
+      unreadCount: 0,
+    }));
+    void save(markAllAffiliateNotificationsRead);
+  }
+
+  function handleClear(id: string) {
+    updateOne(id, true);
+    void save(() => clearAffiliateNotification(id));
+  }
+
+  function handleClearAll() {
+    setData({ notifications: [], unreadCount: 0 });
+    void save(clearAllAffiliateNotifications);
+  }
+
+  function handleNotificationClick(n: Notification) {
     setOpen(false);
+    if (!n.isRead) {
+      updateOne(n.id, false);
+      void save(() => markAffiliateNotificationRead(n.id));
+    }
     if (n.link) router.push(n.link);
   }
+
+  // async function handleMarkAllRead() {
+  //   await markAllAffiliateNotificationsRead();
+  //   void refresh();
+  // }
+
+  // async function handleClear(id: string) {
+  //   await clearAffiliateNotification(id);
+  //   void refresh();
+  // }
+
+  // async function handleClearAll() {
+  //   await clearAllAffiliateNotifications();
+  //   void refresh();
+  // }
+
+  // async function handleNotificationClick(n: Notification) {
+  //   if (!n.isRead) {
+  //     await markAffiliateNotificationRead(n.id);
+  //     void refresh();
+  //   }
+  //   setOpen(false);
+  //   if (n.link) router.push(n.link);
+  // }
 
   const hasAnything = data.notifications.length > 0;
 

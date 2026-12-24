@@ -13,13 +13,17 @@ const regionNames = new Intl.DisplayNames(["en"], { type: "region" });
 export type CountryOption = { code: CountryCode; name: string };
 
 // Built once when the file loads, not on every render.
-// const EXCLUDED = new Set<string>(["ID"]); // Indonesia; add more codes here if needed
-const EXCLUDED = new Set<string>([]);
-export const COUNTRIES: CountryOption[] = getCountries()
-  .filter((code) => !EXCLUDED.has(code))
+const EXCLUDED = new Set<string>(["ID"]); // Indonesia; add more codes here if needed
+// const EXCLUDED = new Set<string>([]);
+// export const COUNTRIES: CountryOption[] = getCountries()
+//   .filter((code) => !EXCLUDED.has(code))
+//   .map((code) => ({ code, name: regionNames.of(code) ?? code }))
+//   .sort((a, b) => a.name.localeCompare(b.name));
+const ALL_COUNTRIES: CountryOption[] = getCountries()
   .map((code) => ({ code, name: regionNames.of(code) ?? code }))
   .sort((a, b) => a.name.localeCompare(b.name));
 
+export const COUNTRIES = ALL_COUNTRIES.filter((c) => !EXCLUDED.has(c.code));
 const NAME_BY_CODE = new Map(COUNTRIES.map((c) => [c.code as string, c.name]));
 
 export const countryName = (code?: string | null): string =>
@@ -34,6 +38,7 @@ type Props = {
   size?: SelectProps["size"];
   className?: string;
   status?: SelectProps["status"];
+  includeHidden?: boolean;
 };
 
 export function CountrySelect({
@@ -45,6 +50,7 @@ export function CountrySelect({
   size,
   className,
   status,
+  includeHidden,
 }: Props) {
   return (
     <Select<string>
@@ -55,7 +61,7 @@ export function CountrySelect({
       onChange={(v) => onChange?.(v ?? "")}
       placeholder={placeholder}
       optionFilterProp="search"
-      options={COUNTRIES.map((c) => ({
+      options={(includeHidden ? ALL_COUNTRIES : COUNTRIES).map((c) => ({
         value: c.code,
         search: `${c.name} ${c.code}`,
         label: (

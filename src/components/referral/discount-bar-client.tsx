@@ -60,7 +60,7 @@ export function DiscountBarClient({ percent }: { percent: number }) {
             animate={{ y: 0 }}
             exit={{ y: "100%" }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-x-0 bottom-0 z-30 border-t border-copper/40 bg-green-deep pb-[env(safe-area-inset-bottom)] text-cream shadow-[0_-10px_30px_-12px_rgba(0,0,0,0.5)]"
+            className="fixed inset-x-0 bottom-0 z-30 border-t-2 border-[#c9a15a] bg-green-deep pb-[env(safe-area-inset-bottom)] text-cream shadow-[0_-10px_30px_-12px_rgba(0,0,0,0.5)]"
           >
             <div className="mx-auto flex max-w-[1440px] items-center justify-center gap-3 px-4 py-3 sm:px-8">
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-copper/20 text-copper-light">

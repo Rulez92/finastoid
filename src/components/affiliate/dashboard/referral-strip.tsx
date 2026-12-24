@@ -209,7 +209,7 @@ export function ReferralStrip({ link, discountPercent }: Props) {
     const shareNote = [
     "Discover the Art of Premium Botanical Tea",
     "Experience the finest botanical tea selection at FINASTO™.",
-    "✨ Enjoy an exclusive referral discount, automatically applied at checkout.",
+    "✨ Enjoy an exclusive  discount, automatically applied at checkout.",
     "FINASTO™ — Signature of Nature.",
   ].join("\n\n");
 
@@ -256,7 +256,7 @@ export function ReferralStrip({ link, discountPercent }: Props) {
   ];
 
   return (
-    <div className="relative isolate flex flex-wrap items-center gap-x-5 gap-y-3 overflow-hidden rounded-2xl border border-aff-border bg-gradient-to-b from-aff-ivory to-white px-4 py-3.5 shadow-[0_6px_16px_-12px_rgba(3,24,7,0.3)] sm:px-5">
+    <div className="relative isolate flex flex-col gap-3 overflow-hidden rounded-2xl border border-aff-border bg-gradient-to-b from-aff-ivory to-white px-4 py-3.5 shadow-[0_6px_16px_-12px_rgba(3,24,7,0.3)] sm:px-5">
       {/* thin gold line on top, same as the other cards */}
       <span
         aria-hidden="true"
@@ -267,32 +267,26 @@ export function ReferralStrip({ link, discountPercent }: Props) {
         <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-aff-green-900 text-aff-gold-300 ring-1 ring-aff-gold-500/40">
           <Link2 className="h-5 w-5" strokeWidth={1.7} aria-hidden="true" />
         </span>
-        <div className="min-w-0">
-          <p className="flex flex-wrap items-center gap-2 font-sans text-[13px] font-semibold text-aff-green-900">
-            Your Referral Link
-            {percent && link.isActive && (
-              <span className="rounded-full bg-aff-gold-300 px-2.5 py-0.5 font-sans text-[11px] font-semibold text-aff-green-950 ring-1 ring-aff-gold-600/40">
-                Customers get {percent}% off
-              </span>
-            )}
-          </p>
-          <p className="mt-0.5 flex items-center gap-2 font-sans text-[12px] text-aff-muted">
-            <span
-              aria-hidden="true"
-              className={`h-2 w-2 shrink-0 rounded-full ${
-                link.isActive
-                  ? "bg-[#2F9E6B] ring-2 ring-[#2F9E6B]/20"
-                  : "bg-[#C8553D] ring-2 ring-[#C8553D]/20"
-              }`}
-            />
-            {link.isActive
-              ? "Purchases made through your referral link will be tracked and credited to your account."
-              : "Your account is not active, so orders are not credited."}
-          </p>
-        </div>
+       <div className="min-w-0 flex-1">
+  <div className="flex flex-wrap items-center justify-between gap-2">
+    <p className="font-sans text-[17px] font-semibold text-aff-green-900">
+      Your Referral Link
+    </p>
+    {percent && link.isActive && (
+      <span className="rounded-full bg-aff-gold-300 px-3 py-1 font-sans text-[12px] font-semibold text-aff-green-950 ring-1 ring-aff-gold-600/40">
+        Customers get {percent}% off
+      </span>
+    )}
+  </div>
+  {!link.isActive && (
+    <p className="mt-0.5 font-sans text-[12px] text-[#C8553D]">
+      Your account is not active, so orders are not credited.
+    </p>
+  )}
+</div>
       </div>
 
-      <div className="flex min-w-[220px] flex-1 items-center gap-2 rounded-xl border border-aff-gold-500/40 bg-aff-ivory p-1.5 transition-all focus-within:border-aff-gold-600 focus-within:ring-4 focus-within:ring-aff-gold-500/20">
+      <div className="flex w-full items-center gap-2 rounded-xl border border-aff-gold-500/40 bg-aff-ivory p-1.5 transition-all focus-within:border-aff-gold-600 focus-within:ring-4 focus-within:ring-aff-gold-500/20">
         <input
           readOnly
           value={link.url}

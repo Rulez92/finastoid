@@ -121,8 +121,8 @@ export function HeroSection() {
       </div>
 
       {/* COPY LAYER */} 
-      <div className="relative z-10 mx-auto flex min-h-[640px] w-full max-w-[1440px] flex-col justify-end px-4 pb-20 pt-[300px] sm:px-6 sm:pt-[300px] md:px-8 lg:min-h-[min(660px,calc(100svh-80px))] lg:justify-center lg:pb-20 lg:pt-20">
-        <div className="grid max-w-xl">
+      <div dir="ltr" className="relative z-10 mx-auto flex min-h-[640px] w-full max-w-[1440px] flex-col justify-end px-4 pb-20 pt-[300px] sm:px-6 sm:pt-[300px] md:px-8 lg:min-h-[min(660px,calc(100svh-80px))] lg:justify-center lg:pb-20 lg:pt-20">
+       <div className="grid max-w-xl [[dir=rtl]_&]:[direction:rtl] [.translated-rtl_&]:[direction:rtl]">
           {heroSlides.map((s, i) => {
             const isActive = i === active;
             const Heading = i === 0 ? "h1" : "h2"; // one H1 per page
@@ -170,7 +170,7 @@ export function HeroSection() {
                       <li
                         key={f.label}
                         className={`flex w-[88px] flex-col items-center gap-2 px-2 text-center sm:w-[104px] ${
-                          k > 0 ? "border-l border-border-strong" : ""
+                          k > 0 ? "border-s border-border-strong" : ""
                         }`}
                       >
                         <Icon

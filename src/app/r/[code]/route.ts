@@ -49,7 +49,7 @@ export async function GET(
         (process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/\/+$/, "") ||
         new URL(request.url).origin;
       const label = Number(percent.toFixed(2));
-      const title = `Get ${label}% off at Finasto`;
+      const title = `Get ${label}% off at Finasto™`;
       const description =
         "Premium Bali botanical tea. Your discount is applied automatically at checkout.";
       const url = `${origin}/r/${resolved.referralCode}`;

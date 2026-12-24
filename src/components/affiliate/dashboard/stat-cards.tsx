@@ -776,7 +776,7 @@ export function StatCards({
           icon={ShoppingBag}
           value={counts.totalOrders}
           format={(n) => count.format(Math.round(n))}
-          hint={`${count.format(counts.paidOrders)} paid`}
+          hint={`${count.format(counts.paidOrders)} Paid`}
         />
         {/* <QuietCard
           index={2}

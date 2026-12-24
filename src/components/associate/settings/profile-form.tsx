@@ -383,7 +383,7 @@ export function StockistProfileForm({ profile }: { profile: StockistProfile }) {
             <div className="font-display text-[18px] font-semibold text-aff-green-900">
               Profile
             </div>
-            <div className="mt-1.5 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-aff-gold-600">
+            <div className="mt-1.5 font-sans text-[10px] font-semibold uppercase tracking-[0.06em] text-aff-gold-600 sm:text-[11px] sm:tracking-[0.16em]">
               Finasto™ · Brand Associate
             </div>
           </div>

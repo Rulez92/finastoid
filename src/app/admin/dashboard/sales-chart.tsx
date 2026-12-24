@@ -181,7 +181,7 @@ export function SalesChart({
         <div
           role="img"
           aria-label={`Chart of ${bucket === "month" ? "monthly" : "daily"} ${metric} from ${from} to ${to}. Total ${totalMoney.text} from ${count.format(totalOrders)} orders.`}
-          className="mt-5 h-[260px] w-full sm:h-[300px]"
+          className="mt-5 h-[260px] w-full sm:h-[300px] lg:flex-1 [&_*:focus:not(:focus-visible)]:outline-none [&_*:focus-visible]:outline-2 [&_*:focus-visible]:outline-aff-gold-600"
         >
           <ResponsiveContainer width="100%" height="100%" minWidth={0}>
             {metric === "sales" ? (
