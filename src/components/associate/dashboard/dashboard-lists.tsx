@@ -84,7 +84,7 @@ const STATUS: Record<CommissionStatus, { label: string; cls: string }> = {
     cls: "border-[#2F9E6B]/40 bg-[rgba(47,158,107,0.12)] text-[#6FD3A4]",
   },
   in_review: {
-    label: "In review",
+    label: "In Review",
     cls: "border-[#2E6F86]/40 bg-[rgba(46,111,134,0.10)] text-[#8CC7DB]",
   },
   paid: {
@@ -176,7 +176,7 @@ export function TopAffiliatesCard({
                   {formatPrice(a.commissionUsd, "USD")}
                 </p>
                 <p className="font-sans text-[11px] text-white/60">
-                  commission
+                  Commission
                 </p>
               </div>
             </li>

@@ -204,7 +204,7 @@ export function MobileLanguageSwitcher({
         className="flex min-h-[60px] w-full items-center gap-4 px-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-copper-light"
       >
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-cream/90 to-copper-light/60">
-          {/* <Globe className="h-5 w-5 text-green-deep" strokeWidth={1.7} aria-hidden="true" /> */}
+          <Globe className="h-5 w-5 text-green-deep" strokeWidth={1.7} aria-hidden="true" />
         </span>
         <span className="flex flex-1 items-center gap-2.5 font-display text-[20px] font-semibold leading-tight text-white/90">
           <FlagIcon flag={active.flag} className="text-[16px]" />

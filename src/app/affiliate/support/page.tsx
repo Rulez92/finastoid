@@ -298,7 +298,7 @@ export default async function AffiliateSupportPage() {
                 </h2>
               </div>
               <p className="mt-3 font-sans text-[13px] leading-relaxed text-aff-cream-50/65">
-                {T.response.body}
+                <span className="flex items-start gap-2.5"><span aria-hidden="true" className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-aff-gold-300" /><span className="min-w-0">{T.response.body}</span></span>
               </p>
             </section>
           </Reveal>

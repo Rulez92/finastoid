@@ -43,14 +43,14 @@ function commissionNote(order: MyOrderDetail): string {
       return "Payment is confirmed. The refund window starts when the order ships.";
     case "in_window":
       return order.refundWindowEndsAt
-        ? `Your commission becomes available after the refund window ends on ${fmtDateTime(order.refundWindowEndsAt)}.`
-        : "Your commission becomes available once the refund window ends.";
+        ? `Your Commission becomes available after the refund window ends on ${fmtDateTime(order.refundWindowEndsAt)}.`
+        : "Your Commission becomes available once the refund window ends.";
     case "ready":
       return "This order is ready. You can add it to a payout request.";
     case "in_request":
       return "This order is part of a payout request that is being reviewed.";
     case "paid_out":
-      return "Your commission for this order has been paid.";
+      return "Your Commission for this order has been paid.";
     case "refunded":
       return "This order was refunded, so no commission is paid on it.";
     case "cancelled":
@@ -288,7 +288,7 @@ export function OrderDetailPanel({
               />
 
               <h2 className="font-sans text-[13px] font-medium text-aff-cream-50/80">
-                Your commission
+                Your Commission
               </h2>
 
               <p className="mt-3 break-words font-display text-[30px] font-semibold leading-tight tabular-nums text-aff-gold-300 sm:text-[36px]">

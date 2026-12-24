@@ -105,8 +105,8 @@ export default async function StockistRequestsPage() {
                     className="h-1.5 w-1.5 shrink-0 rounded-full bg-aff-gold-300 shadow-[0_0_8px_2px_rgba(241,204,156,0.6)]"
                   />
                   <span className="truncate">
-                    {pendingCount} pending{" "}
-                    {pendingCount === 1 ? "request" : "requests"}
+                    {pendingCount} Pending{" "}
+                    {pendingCount === 1 ? "Request" : "Requests"}
                   </span>
                 </p>
               )}

@@ -23,7 +23,7 @@ export const SUPPORT_TEXT = {
   },
   response: {
     title: "Response time",
-    body: "We usually reply within 1 business day.",
+    body: "We aim to respond within 1–3 business days, providing attentive and reliable support.",
   },
   tips: {
     title: "Get help faster",

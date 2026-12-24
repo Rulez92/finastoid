@@ -262,7 +262,7 @@ export default function EligibleOrdersTable({
           value={usd(summary.availableUsd)}
           icon={Wallet}
           accent="hero"
-          badge="Ready for payout"
+          badge="Ready for Payout"
           note={
             summary.refundAdjustmentsUsd < 0
               ? `Includes ${usd(summary.refundAdjustmentsUsd)} refund adjustment`
@@ -277,11 +277,11 @@ export default function EligibleOrdersTable({
           badge="Processing"
         />
         <EarningsCard
-          title="In review"
+          title="In Review"
           value={usd(summary.inReviewUsd)}
           icon={ShieldCheck}
           accent="teal"
-          badge="Under review"
+          badge="Under Review"
         />
         <EarningsCard
           title="Paid"
@@ -295,13 +295,15 @@ export default function EligibleOrdersTable({
       <Card
         className="aff-card aff-payout-card"
         bordered={false}
-        title="Orders Eligible for Payout"
-        extra={
-          minPayoutUsd > 0 ? (
-            <Typography.Text type="secondary">
-              Minimum payout: {usd(minPayoutUsd)}
-            </Typography.Text>
-          ) : null
+        title={
+          <div className="flex flex-col gap-1 whitespace-normal py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+            <span>Orders Eligible for Payout</span>
+            {minPayoutUsd > 0 && (
+              <Typography.Text type="secondary" className="!font-sans !text-[13px] !font-normal">
+                Minimum payout: {usd(minPayoutUsd)}
+              </Typography.Text>
+            )}
+          </div>
         }
       >
        

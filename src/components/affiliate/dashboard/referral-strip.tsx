@@ -269,7 +269,7 @@ export function ReferralStrip({ link, discountPercent }: Props) {
         </span>
         <div className="min-w-0">
           <p className="flex flex-wrap items-center gap-2 font-sans text-[13px] font-semibold text-aff-green-900">
-            Your referral link
+            Your Referral Link
             {percent && link.isActive && (
               <span className="rounded-full bg-aff-gold-300 px-2.5 py-0.5 font-sans text-[11px] font-semibold text-aff-green-950 ring-1 ring-aff-gold-600/40">
                 Customers get {percent}% off
@@ -298,7 +298,7 @@ export function ReferralStrip({ link, discountPercent }: Props) {
           value={link.url}
           onFocus={(e) => e.target.select()}
           onClick={(e) => e.currentTarget.select()}
-          aria-label="Your referral link"
+          aria-label="Your Referral Link"
           className="min-w-0 flex-1 truncate bg-transparent px-3 font-sans text-[13px] font-medium text-aff-green-900 outline-none"
         />
         <motion.button
@@ -343,7 +343,7 @@ export function ReferralStrip({ link, discountPercent }: Props) {
                 href={t.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Share your referral link on ${t.label}`}
+                aria-label={`Share your Referral Link on ${t.label}`}
                                 onClick={t.copyFirst ? () => copyForPaste(t.label) : undefined}
                 className="inline-flex h-10 touch-manipulation items-center gap-2 rounded-lg border border-aff-gold-500/40 bg-aff-ivory px-3.5 font-sans text-[13px] font-medium text-aff-green-900 transition-colors hover:border-aff-gold-600 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aff-gold-600"
               >

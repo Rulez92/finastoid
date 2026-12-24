@@ -14,6 +14,7 @@ import {
   Banknote,
   Layers,
   Ticket,
+    Truck,
 } from "lucide-react";
 
 export type AdminNavItem = { label: string; href: string; icon: LucideIcon };
@@ -28,7 +29,7 @@ export const adminNav: AdminNavItem[] = [
   { label: "Affiliates", href: "/admin/affiliates", icon: Users },
   { label: "Order Codes", href: "/admin/order-codes", icon: Ticket },
   { label: "Orders", href: "/admin/orders", icon: ShoppingCart },
-  { label: "Inventory", href: "/admin/inventory", icon: Boxes },
+  
   
   // {
   //   label: "Associates Payouts",
@@ -44,6 +45,8 @@ export const adminQuickNav: AdminNavItem[] = [
   { label: "Affiliates Payouts", href: "/admin/payouts", icon: Wallet },
   { label: "New Affiliate Requests", href: "/admin/requests", icon: Inbox },
   { label: "Announcements", href: "/admin/announcement", icon: Megaphone },
+  { label: "Inventory", href: "/admin/inventory", icon: Boxes },
+    { label: "Shipping Rates", href: "/admin/shipping-rates", icon: Truck },
 ];
 
 export function isNavActive(pathname: string, href: string) {

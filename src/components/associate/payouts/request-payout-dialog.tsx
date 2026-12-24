@@ -82,7 +82,7 @@ export default function RequestPayoutDialog({
         open={open}
         onCancel={handleClose}
         onOk={handleSend}
-        okText="Send request"
+        okText="Send Request"
         cancelText="Cancel"
         confirmLoading={submitting}
         cancelButtonProps={{ disabled: submitting }}

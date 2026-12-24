@@ -203,8 +203,8 @@ export function OrdersChart({
           </motion.p>
           <p className="mt-1.5 break-words font-sans text-[12px] text-aff-muted">
             {metric === "commission"
-              ? `${totalOrders} orders`
-              : `${commissionText(totalCommission)} commission`}
+              ? `${totalOrders} Orders`
+              : `${commissionText(totalCommission)} Commission`}
             {" · "}
             <span className="text-aff-muted/80">
               {bucket === "month" ? "Months " : "Days "}
@@ -265,9 +265,9 @@ export function OrdersChart({
         </div>
       ) : (
         <div
-          className="mt-4 min-h-[220px] w-full flex-1"
+                    className="mt-4 min-h-[220px] w-full flex-1 [&_*:focus:not(:focus-visible)]:outline-none [&_*:focus-visible]:outline-2 [&_*:focus-visible]:outline-aff-gold-600"
           role="img"
-          aria-label={`Chart, ${label.toLowerCase()}: ${totalOrders} orders and ${amount(totalCommission).original} commission.`}
+          aria-label={`Chart, ${label.toLowerCase()}: ${totalOrders} Orders and ${amount(totalCommission).original} Commission.`}
         >
           <ResponsiveContainer width="100%" height="100%">
             {metric === "commission" ? (

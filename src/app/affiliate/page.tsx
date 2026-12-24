@@ -173,7 +173,7 @@ if (!data || !settings) {
                     <p className="font-display text-[26px] leading-none tabular-nums text-aff-gold-300 md:text-[30px]">
                                            {settings.commissionPercent}%
                     </p>
-                    <p className="mt-1 font-sans text-[10px] uppercase tracking-[0.14em] text-aff-cream-50/75">
+                    <p className="mt-1 font-sans text-[8.5px] uppercase tracking-[0.04em] text-aff-cream-50/75 md:text-[10px] md:tracking-[0.14em]">
                                           {settings.commissionTier} 
                     </p>
                   </div>

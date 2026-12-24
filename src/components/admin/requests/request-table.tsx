@@ -29,7 +29,7 @@ const dateFmt = new Intl.DateTimeFormat("en-GB", {
 
 const EMPTY_TEXT: Record<RequestStatus, { title: string; hint: string }> = {
   pending: {
-    title: "No pending requests",
+    title: "No Pending Requests",
     hint: "Nothing is waiting for review right now.",
   },
   approved: {

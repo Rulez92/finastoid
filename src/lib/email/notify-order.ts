@@ -21,6 +21,7 @@ const row = (label: string, value: string, last = false) => `
 function buildOrderEmail(d: {
   orderNumber: string;
   total: string;
+  shipping: string;
   paymentStatus: string;
   customerName: string;
   customerEmail: string;
@@ -130,6 +131,7 @@ function buildOrderEmail(d: {
               ${row("Email", d.customerEmail)}
               ${row("Phone", d.customerPhone)}
               ${row("Country", d.country)}
+              ${row("Shipping", d.shipping)}
               ${row("Payment", d.paymentStatus, true)}
             </table>
           </td>
@@ -195,7 +197,8 @@ export async function notifyNewOrder(orderId: string): Promise<void> {
       .from("orders")
       .select(
         `order_number, customer_name, customer_email, customer_phone, country,
-         order_currency, total_amount, payment_status, affiliate_id, stockist_id,
+         order_currency, total_amount, shipping_amount, shipping_is_free,
+         payment_status, affiliate_id, stockist_id,
          created_at,
          order_items ( product_name, variant_name, quantity ),
          order_codes!order_code_id ( code )`,
@@ -229,6 +232,15 @@ export async function notifyNewOrder(orderId: string): Promise<void> {
       currency: o.order_currency,
     }).format(Number(o.total_amount));
 
+    const shipping = o.shipping_is_free
+      ? "Free"
+      : new Intl.NumberFormat("en-US", {
+          style: "currency",
+          currency: o.order_currency,
+        }).format(Number(o.shipping_amount));
+
+   
+
     const createdAt = new Intl.DateTimeFormat("en-GB", {
       day: "numeric",
       month: "short",
@@ -250,6 +262,7 @@ export async function notifyNewOrder(orderId: string): Promise<void> {
     const html = buildOrderEmail({
       orderNumber: o.order_number,
       total,
+      shipping,
       paymentStatus: o.payment_status,
       customerName: o.customer_name,
       customerEmail: o.customer_email,
@@ -267,7 +280,7 @@ export async function notifyNewOrder(orderId: string): Promise<void> {
 
     const text = [
       `FINASTO™ - New order ${o.order_number} (payment pending)`,
-      `Total: ${total}`,
+      `Total: ${total} (shipping: ${shipping})`,
       `Customer: ${o.customer_name} (${o.customer_email})`,
       `Affiliate: ${affiliateName}`,
       `Associate: ${associateName}`,

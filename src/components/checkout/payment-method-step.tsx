@@ -34,14 +34,14 @@ export function PaymentMethodStep({
   }[] = [
     {
       id: "online",
-      title: "Pay online",
+      title: "Pay Online",
       text: "Card, e-wallet or virtual account through Midtrans.",
       icon: CreditCard,
       disabled: !onlineEnabled,
     },
     {
       id: "offline",
-      title: "Offline payment",
+      title: "Offline Payment",
       text: "Bank transfer. You get our bank details, then send us the payment slip on Email.",
       icon: Landmark,
       disabled: false,

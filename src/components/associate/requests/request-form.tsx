@@ -180,7 +180,7 @@ export function RequestForm() {
             icon={<Send className="h-4 w-4" aria-hidden="true" />}
             className="w-full sm:w-auto sm:min-w-[160px]"
           >
-            Send request
+            Send Request
           </Button>
         </div>
       </Form>

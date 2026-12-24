@@ -82,6 +82,8 @@ export type OrderDetail = {
   shippingCity: string | null;
   shippingState: string | null;
   shippingPostalCode: string | null;
+  shippingAmount: number; // in the order's currency
+  shippingIsFree: boolean;
   orderStatus: OrderStatus;
   paymentStatus: PaymentStatus;
   items: OrderItemDetail[];
@@ -223,7 +225,7 @@ export async function getOrderById(id: string): Promise<OrderDetail | null> {
       id, order_number, customer_name, customer_email, order_currency,
       customer_phone, country, shipping_line1, shipping_line2,
       shipping_city, shipping_state, shipping_postal_code,
-      total_base, total_amount, status, payment_status,
+           total_base, total_amount, shipping_amount, shipping_is_free, status, payment_status,
       affiliate_id, affiliate_commission_percent,
       stockist_id, stockist_profit_percent,
       created_at, updated_at,
@@ -259,7 +261,9 @@ export async function getOrderById(id: string): Promise<OrderDetail | null> {
     shippingLine2: data.shipping_line2 ?? null,
     shippingCity: data.shipping_city ?? null,
     shippingState: data.shipping_state ?? null,
-    shippingPostalCode: data.shipping_postal_code ?? null,
+        shippingPostalCode: data.shipping_postal_code ?? null,
+    shippingAmount: num(data.shipping_amount),
+    shippingIsFree: data.shipping_is_free === true,
     orderStatus: data.status,
     paymentStatus: data.payment_status,
     items: (data.order_items ?? []).map((i) => ({

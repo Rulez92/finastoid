@@ -126,6 +126,7 @@ import { getPriceInfo } from "@/data/products";
 import { useProducts } from "@/components/providers/products-provider";
 import { formatPrice } from "@/lib/utils";
 import { CodePreview } from "@/lib/checkout/offline-order-actions";
+import type { ShippingQuote } from "@/lib/checkout/shipping-quote";
 
 // Read-only order summary for the checkout page. Deliberately reuses the
 // exact same data/calculation pattern as CartDrawer (products prop +
@@ -141,9 +142,26 @@ const CARD =
 
 export function OrderSummary({
   codePreview,
+  shipping,
+  shippingLoading,
 }: {
   codePreview?: CodePreview | null;
+  shipping: ShippingQuote | null;
+  shippingLoading: boolean;
 }) {
+  const shippingText = () => {
+    if (shippingLoading) return "Calculating...";
+    if (!shipping) return "Select a country";
+    if (!shipping.available) {
+      return shipping.reason === "unavailable"
+        ? "Not available right now"
+        : "No delivery to this country";
+    }
+    return shipping.isFree ? "Free Delivery" : formatPrice(shipping.amount, shipping.currency);
+  };
+  // Added to a total only when known and in the same currency.
+  const shippingIn = (cur: string) =>
+    shipping?.available && shipping.currency === cur ? shipping.amount : null;
   const products = useProducts();
   const { lines } = useCart();
     const { market } = useMarket();
@@ -198,17 +216,22 @@ export function OrderSummary({
               <span className="line-through">{money(regularTotal)}</span>
             </div>
           )}
-          <div className="flex items-end justify-between">
+                    <div className="flex items-center justify-between font-sans text-[14px] text-espresso/80">
+            <span>Your code price</span>
+            <span>{money(total)}</span>
+          </div>
+          <div className="flex items-center justify-between font-sans text-[14px] text-espresso/80">
+            <span>Shipping</span>
+            <span>{shippingText()}</span>
+          </div>
+          <div className="flex items-end justify-between border-t border-dashed border-border-strong pt-4">
             <span className="font-display text-[18px] text-espresso">
-              Your code price
+              {shippingIn(codePreview.currency) === null ? "Total before shipping" : "Total"}
             </span>
             <span className="font-display text-[26px] leading-none text-espresso">
-              {money(total)}
+              {money(total + (shippingIn(codePreview.currency) ?? 0))}
             </span>
           </div>
-          <p className="font-sans text-[12px] text-warm-gray">
-            Shipping and taxes are arranged after payment.
-          </p>
         </div>
       </div>
     );
@@ -233,10 +256,10 @@ export function OrderSummary({
         </span>
 
         <h2 className="mt-7 font-display text-[24px] leading-tight text-green-deep sm:text-[28px]">
-          Your bag is empty
+          Your cart is empty
         </h2>
         <p className="mx-auto mt-2 max-w-[280px] font-sans text-[14px] leading-relaxed text-warm-gray">
-          Add something you love to get started.
+          Discover our teas and add your favorites.
         </p>
 
         <Link
@@ -337,25 +360,21 @@ export function OrderSummary({
               </span>
             </div>
           )}
-          <div className="flex items-center justify-between">
-            <span className="font-sans text-[14px] text-espresso/80">
-              Shipping
-            </span>
-            <span className="font-sans text-[13px] text-warm-gray">
-              Arranged after payment
-            </span>
+          <div className="flex items-center justify-between font-sans text-[14px] text-espresso/80">
+            <span>Shipping</span>
+            <span>{shippingText()}</span>
           </div>
           <div className="flex items-end justify-between border-t border-dashed border-border-strong pt-4">
             <span className="font-display text-[18px] text-espresso">
-              Total
+              {shippingIn(currency) === null ? "Total before shipping" : "Total"}
             </span>
-                       <span className="font-display text-[26px] leading-none text-espresso">
-              {formatPrice(discount.total, currency)}
+            <span className="font-display text-[26px] leading-none text-espresso">
+              {formatPrice(
+                Math.round((discount.total + (shippingIn(currency) ?? 0)) * 100) / 100,
+                currency,
+              )}
             </span>
           </div>
-          <p className="font-sans text-[12px] leading-relaxed text-warm-gray">
-                       Shipping and taxes are arranged after payment.
-          </p>
         </div>
 
         <div className="mt-6 grid gap-3 rounded-2xl bg-cream/70 px-4 py-4 ring-1 ring-border sm:grid-cols-2">

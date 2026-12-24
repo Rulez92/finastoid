@@ -254,7 +254,7 @@ export function SalesChart({
         </div>
       ) : (
         <div
-                    className="mt-4 h-[240px] w-full sm:h-[300px] lg:h-full lg:min-h-[280px] lg:flex-1"
+                    className="mt-4 h-[240px] w-full sm:h-[300px] lg:h-full lg:min-h-[280px] lg:flex-1 [&_*:focus:not(:focus-visible)]:outline-none [&_*:focus-visible]:outline-2 [&_*:focus-visible]:outline-aff-gold-600"
           role="img"
           aria-label={`Chart, ${label.toLowerCase()}: ${totalOrders} orders and ${formatPrice(totalCommission, "USD")} in commission.`}
         >

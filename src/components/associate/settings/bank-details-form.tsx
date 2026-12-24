@@ -260,7 +260,9 @@ export function StockistBankDetailsForm({
           label="Account number or IBAN"
           name="accountNumberOrIban"
           rules={[
+            
             {
+                 required: true,
               validator: async (_, value?: string) => {
                 const v = (value ?? "").trim();
                 if (!v) throw new Error("Enter an account number or IBAN");

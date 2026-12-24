@@ -24,7 +24,7 @@ export default async function AffiliateLinksPage() {
         <ReferralLinkCard link={link} />
       ) : (
         <div className="rounded-2xl border border-border-strong bg-white px-6 py-10 text-center font-sans text-[14px] text-warm-gray shadow-[0_1px_2px_rgba(50,30,24,0.06)] dark:border-border dark:shadow-none">
-          Your referral link isn&apos;t ready yet. Please contact support.
+          Your Referral Link isn&apos;t ready yet. Please contact support.
         </div>
       )}
     </div>

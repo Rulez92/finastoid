@@ -18,7 +18,7 @@ import {
   X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { markPartnerAnnouncementRead } from "@/lib/partner/announcement-actions";
+import { markPartnerAnnouncementsRead } from "@/lib/partner/announcement-actions";
 import type {
   PartnerAnnouncementView,
   PartnerFileView,
@@ -113,14 +113,43 @@ export function StockistAnnouncementsList({
     else groups.push({ label, items: [item] });
   }
 
-  const markRead = useCallback((id: string) => {
-    if (sentRef.current.has(id)) return;
-    sentRef.current.add(id);
-    setReadIds((prev) => new Set(prev).add(id));
+  // IDs waiting to be saved together in one request.
+  const pendingRef = useRef<Set<string>>(new Set());
+  const flushTimerRef = useRef<number | null>(null);
+
+  const flushReads = useCallback(() => {
+    if (flushTimerRef.current !== null) {
+      window.clearTimeout(flushTimerRef.current);
+      flushTimerRef.current = null;
+    }
+
+    const ids = Array.from(pendingRef.current);
+    if (ids.length === 0) return;
+    pendingRef.current.clear();
+
     startTransition(async () => {
-      await markPartnerAnnouncementRead("stockist", id);
+      const result = await markPartnerAnnouncementsRead("stockist", ids);
+      // If saving failed, allow these cards to be tried again.
+      if (!result.success) ids.forEach((id) => sentRef.current.delete(id));
     });
   }, []);
+
+  const markRead = useCallback(
+    (id: string) => {
+      if (sentRef.current.has(id)) return;
+      sentRef.current.add(id);
+      pendingRef.current.add(id);
+      setReadIds((prev) => new Set(prev).add(id)); // update the screen at once
+
+      if (flushTimerRef.current === null) {
+        flushTimerRef.current = window.setTimeout(flushReads, 800);
+      }
+    },
+    [flushReads],
+  );
+
+  // Save anything still waiting when the user leaves the page.
+  useEffect(() => () => flushReads(), [flushReads]);
 
   // Mark as read after a card has been visible for ~1 second.
   useEffect(() => {

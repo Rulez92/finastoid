@@ -392,8 +392,8 @@ export function StockistProfileForm({ profile }: { profile: StockistProfile }) {
       extra={
         verified ? (
           <span className="inline-flex items-center gap-1.5 rounded-full border border-aff-gold-500/50 bg-aff-ivory px-3 py-1 font-sans text-[12px] text-aff-green-900">
-            <ShieldCheck className="h-3.5 w-3.5 text-aff-gold-600" strokeWidth={1.8} aria-hidden="true" />
-            Verified profile
+                       <ShieldCheck className="h-3.5 w-3.5 text-aff-gold-600" strokeWidth={1.8} aria-hidden="true" />
+            <span className="sr-only sm:not-sr-only">Verified profile</span>
           </span>
         ) : (
           <span className="font-sans text-[12px] text-aff-muted sm:text-[13px]">

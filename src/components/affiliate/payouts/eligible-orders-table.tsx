@@ -218,7 +218,7 @@ export default function EligibleOrdersTable({
   const disabledReason: string | null = canRequest
     ? null
     : !bank
-      ? "Add your bank details in Settings first."
+      ? "Add your bank details in settings first."
         : orders.length === 0
           ? "No orders are ready for payout yet."
           : noneSelected
@@ -303,7 +303,7 @@ export default function EligibleOrdersTable({
           // approx={amount(summary.inReviewUsd).approx}
           icon={ShieldCheck}
           accent="teal"
-          badge="Under review"
+          badge="Under Review"
         />
         <EarningsCard
           title="Paid"
@@ -318,13 +318,15 @@ export default function EligibleOrdersTable({
         className="aff-card aff-payout-card"
         bordered={false}
        
-        title="Orders Eligible for Payout"
-        extra={
-          minPayoutUsd > 0 ? (
-            <Typography.Text type="secondary">
-              Minimum payout: {usd(minPayoutUsd)} USD
-            </Typography.Text>
-          ) : null
+        title={
+          <div className="flex flex-col gap-1 whitespace-normal py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+            <span>Orders Eligible for Payout</span>
+            {minPayoutUsd > 0 && (
+              <Typography.Text type="secondary" className="!font-sans !text-[13px] !font-normal">
+                Minimum payout: {usd(minPayoutUsd)} USD
+              </Typography.Text>
+            )}
+          </div>
         }
       >
         {windowText && (

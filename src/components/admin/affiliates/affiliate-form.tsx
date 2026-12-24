@@ -98,7 +98,7 @@ export function AffiliateForm({
     stockistId: affiliate?.stockistId ?? undefined,
     status: affiliate?.status ?? "active",
     notes: affiliate?.notes ?? "",
-   discountPercent: affiliate?.discountPercent ?? 0,
+   discountPercent: affiliate?.discountPercent ?? 3,
   };
 
   function handleFinish(values: FormValues) {
@@ -234,7 +234,7 @@ export function AffiliateForm({
                   { required: true, message: "Enter a discount (0 for none)" },
                 ]}
                 extra={<span className="text-[11px]">
-                  Percent off the product price for customers who buy through this affiliate's link. 0 = no discount. Maximum ${MAX_DISCOUNT_PERCENT}. 
+                  Percent off the product price for customers who buy through this affiliate's link. 0 = no discount. Maximum ${MAX_DISCOUNT_PERCENT}%. 
                 </span>}
               >
                 <InputNumber

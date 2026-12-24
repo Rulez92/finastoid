@@ -286,6 +286,17 @@ export function OrderDetailPanel({ order }: { order: OrderDetail }) {
 
         <Divider className="!my-4 !border-aff-border" />
 
+        <div className="mb-3 flex items-center justify-between font-sans text-[14px] text-white">
+          <span>Shipping</span>
+          <span className="tabular-nums text-aff-gold-300">
+            {order.shippingIsFree
+              ? "Free"
+              : order.shippingAmount > 0
+                ? moneyFmt(order.shippingAmount, order.currency)
+                : "Not charged"}
+          </span>
+        </div>
+
         <div className="flex items-center justify-between">
           <span className="font-sans text-[14px] text-white">Total</span>
           {/* <span className="font-display text-[20px] font-semibold tabular-nums text-aff-gold-300">

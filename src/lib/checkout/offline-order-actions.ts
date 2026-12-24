@@ -225,7 +225,7 @@ export async function redeemCodeOrder(
    const orderCurrency: "USD" | "IDR" = "USD";
 
   const supabase = await createClient();
-  const { data, error } = await supabase.rpc("redeem_order_code", {
+  const { data, error } = await supabase.rpc("redeem_order_code_with_shipping", {
     p_code: d.code,
     p_currency: orderCurrency,
     p_name: d.customerName,

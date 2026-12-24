@@ -34,6 +34,7 @@ import {
 import { createAdminClient } from "../supabase/admin";
 import { after } from "next/server";
 import { notifyNewOrder } from "@/lib/email/notify-order";
+import { getShippingQuote } from "@/lib/checkout/shipping-quote";
 /* ------------------------------------------------------------------ */
 /* Validation                                                          */
 /* ------------------------------------------------------------------ */
@@ -460,6 +461,23 @@ export async function createOrder(
       : subtotalUsd / discount.subtotal;
 
   // 4) Tracking code = order_number, collision-checked before insert.
+    // Shipping: looked up on the server, never taken from the browser. It is
+  // added after the discount and is NOT part of total_base.
+  const shipping = await getShippingQuote(data.shippingCountry, orderCurrency);
+  if (!shipping.available) {
+    const message =
+      shipping.reason === "unavailable"
+        ? "We could not calculate shipping right now. Please try again."
+        : "We don't deliver to this country yet.";
+    return {
+      success: false,
+      error: message,
+      fieldErrors: { shippingCountry: [message] },
+    };
+  }
+  const orderTotal = Math.round((discount.total + shipping.amount) * 100) / 100;
+
+  // 4) Tracking code = order_number, collision-checked before insert.
   const trackingCode = await generateTrackingCode();
 
   // 5) Write the order. No stock decrement here: that happens once
@@ -492,8 +510,13 @@ export async function createOrder(
     subtotal_amount: discount.subtotal,
     referral_discount_percent: referral ? discount.discountPercent : null,
     discount_amount: discount.discountAmount,
-       total_amount: discount.total,
-    // USD value of the total after the discount, for reports and commissions.
+      //  total_amount: discount.total,
+          shipping_amount: shipping.amount,
+    shipping_usd: shipping.usd,
+    shipping_is_free: shipping.isFree,
+    total_amount: orderTotal,
+        // USD value of the PRODUCTS after the discount (no shipping), for reports
+    // and commissions.
     total_base:
       discount.subtotal > 0
         ? Math.round(subtotalUsd * (discount.total / discount.subtotal) * 100) / 100
@@ -547,5 +570,5 @@ export async function createOrder(
     // Runs after the response is sent, so checkout is never slowed down.
   after(() => notifyNewOrder(orderId));
 
-  return { success: true, orderId, trackingCode, orderCurrency, total: discount.total };
+   return { success: true, orderId, trackingCode, orderCurrency, total: orderTotal };
 }

@@ -855,6 +855,7 @@ import { BankTransferPanel } from "@/components/checkout/bank-transfer-panel";
 import { PhoneInput } from "@/components/ui/phone-input"; // adjust path
 import { CountrySelect } from "@/components/ui/country-select"; // adjust path
 import TextArea from "antd/es/input/TextArea";
+import type { ShippingQuote } from "@/lib/checkout/shipping-quote";
 
 // 3-step checkout:
 //   1) choose a payment method (Online is "Coming soon" until
@@ -1004,13 +1005,19 @@ type OrderResult = {
 type Props = {
   canUseCodes?: boolean;
   initialCode?: string;
-  onCodePreviewChange?: (preview: CodePreview | null) => void;
+   onCodePreviewChange?: (preview: CodePreview | null) => void;
+  onCountryChange: (country: string | undefined) => void;
+  shipping: ShippingQuote | null;
+  shippingLoading: boolean;
 };
 
 export function CheckoutForm({
   canUseCodes = false,
   initialCode,
-  onCodePreviewChange,
+   onCodePreviewChange,
+  onCountryChange,
+  shipping,
+  shippingLoading,
 }: Props) {
   const { lines, clearCart } = useCart();
   const [isPending, startTransition] = useTransition();
@@ -1022,7 +1029,7 @@ export function CheckoutForm({
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [country, setCountry] = useState<string | undefined>(undefined);
+    const [country, setCountryState] = useState<string | undefined>(undefined);
   const [line1, setLine1] = useState("");
   const [line2, setLine2] = useState("");
   const [city, setCity] = useState("");
@@ -1044,7 +1051,29 @@ export function CheckoutForm({
   const [codeError, setCodeError] = useState<string | null>(null);
   const [looking, setLooking] = useState(false);
 
-  const codeMode = canUseCodes && mode === "code";
+    const codeMode = canUseCodes && mode === "code";
+
+  // Block the order while the price is loading or the country has no delivery.
+  const shippingBlocked =
+    shippingLoading || shipping?.available === false;
+  const deliveryError =
+    shipping?.available === false
+      ? shipping.reason === "unavailable"
+        ? "We could not calculate shipping. Please refresh and try again."
+        : "We don't deliver to this country yet."
+      : undefined;
+
+  function setCountry(next: string | undefined) {
+    setCountryState(next);
+    onCountryChange(next);
+    // Clear the old country's error messages.
+    setFormError(null);
+    setFieldErrors((prev) => {
+      const rest = { ...prev };
+      delete rest.shippingCountry;
+      return rest;
+    });
+  }
 
   function updatePreview(next: CodePreview | null) {
     setPreview(next);
@@ -1388,7 +1417,7 @@ export function CheckoutForm({
           subtitle="Where should we deliver your order?"
         >
           <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-            <Field label="Country" error={fieldErrors.shippingCountry?.[0]}>
+            <Field label="Country" error={deliveryError ?? fieldErrors.shippingCountry?.[0]}>
               <CountrySelect
                 value={country}
                 onChange={setCountry}
@@ -1561,7 +1590,7 @@ export function CheckoutForm({
             </button>
             <button
               type="submit"
-              disabled={isPending}
+                            disabled={isPending || shippingBlocked}
               aria-busy={isPending}
               className="inline-flex h-[52px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-green font-sans text-[15px] font-medium text-cream shadow-[0_10px_24px_-10px_rgba(0,0,0,0.35)] transition-all hover:bg-espresso-deep active:scale-[0.99] disabled:cursor-not-allowed disabled:bg-disabled disabled:shadow-none"
             >
