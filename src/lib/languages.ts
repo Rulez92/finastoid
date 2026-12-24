@@ -41,7 +41,7 @@ export const LANGUAGES: readonly Language[] = [
   { code: "fr", label: "French", nativeLabel: "Français", flag: "fr", dir: "ltr" },
 
   // ---- Others (alphabetical by English label) -----------------------------
-  // { code: "ar", label: "Arabic", nativeLabel: "العربية", flag: "sa", dir: "rtl" },
+  { code: "ar", label: "Arabic", nativeLabel: "العربية", flag: "sa", dir: "rtl" },
 //   { code: "bn", label: "Bengali", nativeLabel: "বাংলা", flag: "bd", dir: "ltr" },
 //   { code: "zh-CN", label: "Chinese (Simplified)", nativeLabel: "中文 (简体)", flag: "cn", dir: "ltr" },
 //   { code: "nl", label: "Dutch", nativeLabel: "Nederlands", flag: "nl", dir: "ltr" },
@@ -53,7 +53,7 @@ export const LANGUAGES: readonly Language[] = [
 //   { code: "ms", label: "Malay", nativeLabel: "Bahasa Melayu", flag: "my", dir: "ltr" },
 //   { code: "pt", label: "Portuguese", nativeLabel: "Português", flag: "pt", dir: "ltr" },
 //   { code: "ru", label: "Russian", nativeLabel: "Русский", flag: "ru", dir: "ltr" },
-  { code: "es", label: "Spanish", nativeLabel: "Español", flag: "es", dir: "ltr" },
+  // { code: "es", label: "Spanish", nativeLabel: "Español", flag: "es", dir: "ltr" },
 //   { code: "th", label: "Thai", nativeLabel: "ไทย", flag: "th", dir: "ltr" },
 //   { code: "tr", label: "Turkish", nativeLabel: "Türkçe", flag: "tr", dir: "ltr" },
 //   { code: "ur", label: "Urdu", nativeLabel: "اردو", flag: "pk", dir: "rtl" },
