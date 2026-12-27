@@ -23,7 +23,15 @@ export async function GET(
   const label = `${Number(percent.toFixed(2))}%`;
 
   return new ImageResponse(
-    (
+    (<div
+        style={{
+          width: "100%",
+          height: "100%",
+          display: "flex",
+          padding: 40,
+          background: "#0c2411",
+        }}
+      >
       <div
         style={{
           width: "100%",
@@ -64,6 +72,7 @@ export async function GET(
         <div style={{ display: "flex", fontSize: 34, marginTop: 36, opacity: 0.85 }}>
           Applied automatically at checkout
         </div>
+      </div>
       </div>
       </div>
       </div>

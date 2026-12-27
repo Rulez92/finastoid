@@ -396,7 +396,7 @@ export function StockistProfileForm({ profile }: { profile: StockistProfile }) {
             <span className="sr-only sm:not-sr-only">Verified profile</span>
           </span>
         ) : (
-          <span className="font-sans text-[12px] text-aff-muted sm:text-[13px]">
+          <span className="hidden font-sans text-[13px] text-aff-muted sm:inline">
             Your contact details
           </span>
         )

@@ -169,7 +169,7 @@ export function ProfileForm({
             <div className="font-display text-[18px] font-semibold text-aff-green-900">
               Profile
             </div>
-            <div className="mt-1.5 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-aff-gold-600">
+            <div className="mt-1.5 font-sans text-[10px] font-semibold uppercase tracking-[0.06em] text-aff-gold-600 sm:text-[11px] sm:tracking-[0.16em]">
               Finasto™ · Brand Affiliate
             </div>
           </div>
@@ -182,7 +182,7 @@ export function ProfileForm({
             <span className="sr-only sm:not-sr-only">Verified profile</span>
           </span>
         ) : (
-          <span className="font-sans text-[12px] text-aff-muted sm:text-[13px]">
+           <span className="hidden font-sans text-[13px] text-aff-muted sm:inline">
             Your contact details
           </span>
         )
@@ -266,7 +266,7 @@ export function ProfileForm({
             type="warning"
             showIcon
             message="Complete your profile"
-            description="Choose your username, phone number and country carefully. They can only be set once. Your country also decides the currency your prices are shown in."
+            description="Add your phone number and country so the Finasto™ Team can reach you."
             className="mb-4"
           />
         )}
