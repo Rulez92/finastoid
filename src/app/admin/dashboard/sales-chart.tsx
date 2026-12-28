@@ -46,14 +46,14 @@ const MUTED = "var(--color-aff-muted)";
 const shortFmt = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",
   month: "short",
-  timeZone: "UTC",
+  timeZone: "Asia/Jakarta",
 });
 const longFmt = new Intl.DateTimeFormat("en-GB", {
   weekday: "short",
   day: "numeric",
   month: "short",
   year: "numeric",
-  timeZone: "UTC",
+  timeZone: "Asia/Jakarta",
 });
 const compact = new Intl.NumberFormat("en-US", {
   notation: "compact",
@@ -62,12 +62,12 @@ const compact = new Intl.NumberFormat("en-US", {
 const monthShortFmt = new Intl.DateTimeFormat("en-GB", {
   month: "short",
   year: "2-digit",
-  timeZone: "UTC",
+  timeZone: "Asia/Jakarta",
 });
 const monthLongFmt = new Intl.DateTimeFormat("en-GB", {
   month: "long",
   year: "numeric",
-  timeZone: "UTC",
+  timeZone: "Asia/Jakarta",
 });
 const count = new Intl.NumberFormat("en-US");
 

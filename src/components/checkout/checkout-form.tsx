@@ -1405,7 +1405,7 @@ export function CheckoutForm({
                 error={fieldErrors.customerPhone?.[0]}
                 
               >
-                <PhoneInput value={phone} onChange={setPhone} disabled={isPending} />
+                <PhoneInput includeHidden value={phone} onChange={setPhone} disabled={isPending} />
               </Field>
             </div>
           </div>

@@ -142,7 +142,7 @@ export function formatRangeLabel(range: DateRange): string {
     day: "numeric",
     month: "short",
     year: "numeric",
-    timeZone: "UTC",
+    timeZone: "Asia/Jakarta",
   });
   return range.from === range.to
     ? fmt.format(range.fromDate)

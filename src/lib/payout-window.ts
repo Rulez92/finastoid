@@ -29,7 +29,7 @@ export function formatWindowDate(iso: string): string {
         day: "numeric",
         month: "long",
         year: "numeric",
-        timeZone: "UTC",
+        timeZone: "Asia/Jakarta",
       });
 }
 export function ordinal(n: number): string {

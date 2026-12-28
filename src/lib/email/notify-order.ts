@@ -247,7 +247,7 @@ export async function notifyNewOrder(orderId: string): Promise<void> {
       year: "numeric",
       hour: "2-digit",
       minute: "2-digit",
-      timeZone: "UTC",
+      timeZone: "Asia/Jakarta",
     }).format(new Date(o.created_at)) + " UTC";
 
     const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? SITE).replace(/\/$/, "");

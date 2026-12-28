@@ -18,7 +18,7 @@ const dateFmt = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",
   month: "long",
   year: "numeric",
-  timeZone: "UTC",
+  timeZone: "Asia/Jakarta",
 });
 
 const money = (n: number, currency: string) =>

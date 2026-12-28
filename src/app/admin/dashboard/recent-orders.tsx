@@ -22,7 +22,7 @@ const dateFmt = new Intl.DateTimeFormat("en-GB", {
   month: "short",
   hour: "2-digit",
   minute: "2-digit",
-  timeZone: "UTC",
+  timeZone: "Asia/Jakarta",
 });
 
 function formatDate(value: string): string {

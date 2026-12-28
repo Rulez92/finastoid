@@ -39,7 +39,7 @@ const shortDate = (iso: string | null) =>
         day: "2-digit",
         month: "short",
         year: "numeric",
-        timeZone: "UTC",
+        timeZone: "Asia/Jakarta",
       })
     : "-";
 

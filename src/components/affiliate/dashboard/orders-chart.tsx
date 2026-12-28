@@ -48,14 +48,14 @@ import { withApprox, type RateMap } from "@/lib/currency";
 const dayFmt = new Intl.DateTimeFormat("en-GB", {
   day: "2-digit",
   month: "short",
-  timeZone: "UTC",
+  timeZone: "Asia/Jakarta",
 });
 
 // Monthly bars are labelled with the month and year, e.g. "Oct 2026".
 const monthFmt = new Intl.DateTimeFormat("en-GB", {
   month: "short",
   year: "numeric",
-  timeZone: "UTC",
+  timeZone: "Asia/Jakarta",
 });
 
 function formatBucket(day: string, bucket: "day" | "month"): string {

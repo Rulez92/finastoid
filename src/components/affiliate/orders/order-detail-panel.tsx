@@ -29,7 +29,7 @@ const dateTimeFmt = new Intl.DateTimeFormat("en-GB", {
   hour: "2-digit",
   minute: "2-digit",
   hour12: false,
-  timeZone: "UTC",
+  timeZone: "Asia/Jakarta",
 });
 
 const fmtDateTime = (iso: string) => `${dateTimeFmt.format(new Date(iso))} UTC`;

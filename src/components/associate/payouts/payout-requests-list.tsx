@@ -34,7 +34,7 @@ const dateOnly = (iso: string | null) =>
         day: "2-digit",
         month: "short",
         year: "numeric",
-        timeZone: "UTC",
+        timeZone: "Asia/Jakarta",
       })
     : "-";
 
@@ -47,7 +47,7 @@ const dateTime = (iso: string | null) =>
         hour: "2-digit",
         minute: "2-digit",
         hour12: false,
-        timeZone: "UTC",
+        timeZone: "Asia/Jakarta",
       }) + " UTC"
     : "-";
 

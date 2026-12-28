@@ -40,12 +40,12 @@ import {
 const dayFmt = new Intl.DateTimeFormat("en-GB", {
   day: "2-digit",
   month: "short",
-  timeZone: "UTC",
+  timeZone: "Asia/Jakarta",
 });
 const monthFmt = new Intl.DateTimeFormat("en-GB", {
   month: "short",
   year: "numeric",
-  timeZone: "UTC",
+  timeZone: "Asia/Jakarta",
 });
 
 function formatBucket(day: string, bucket: "day" | "month"): string {

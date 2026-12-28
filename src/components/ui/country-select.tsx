@@ -19,12 +19,13 @@ const EXCLUDED = new Set<string>(["ID"]); // Indonesia; add more codes here if n
 //   .filter((code) => !EXCLUDED.has(code))
 //   .map((code) => ({ code, name: regionNames.of(code) ?? code }))
 //   .sort((a, b) => a.name.localeCompare(b.name));
-const ALL_COUNTRIES: CountryOption[] = getCountries()
+export const ALL_COUNTRIES: CountryOption[] = getCountries()
   .map((code) => ({ code, name: regionNames.of(code) ?? code }))
   .sort((a, b) => a.name.localeCompare(b.name));
 
 export const COUNTRIES = ALL_COUNTRIES.filter((c) => !EXCLUDED.has(c.code));
-const NAME_BY_CODE = new Map(COUNTRIES.map((c) => [c.code as string, c.name]));
+// const NAME_BY_CODE = new Map(COUNTRIES.map((c) => [c.code as string, c.name]));
+const NAME_BY_CODE = new Map(ALL_COUNTRIES.map((c) => [c.code as string, c.name]));
 
 export const countryName = (code?: string | null): string =>
   NAME_BY_CODE.get((code ?? "").toUpperCase()) ?? "";

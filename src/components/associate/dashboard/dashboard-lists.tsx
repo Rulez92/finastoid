@@ -18,7 +18,7 @@ import type {
 const dateFmt = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",
   month: "short",
-  timeZone: "UTC",
+  timeZone: "Asia/Jakarta",
 });
 
 const CARD =

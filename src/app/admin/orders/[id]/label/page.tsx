@@ -23,7 +23,7 @@ const dateFmt = new Intl.DateTimeFormat("en-GB", {
   day: "2-digit",
   month: "short",
   year: "numeric",
-  timeZone: "UTC",
+  timeZone: "Asia/Jakarta",
 });
 
 function Tag({ children }: { children: React.ReactNode }) {

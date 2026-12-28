@@ -14,7 +14,8 @@ import {
   type CountryCode,
 } from "libphonenumber-js";
 import { Flag } from "@/components/ui/flag";
-import { COUNTRIES } from "./country-select";
+// import { COUNTRIES } from "./country-select";
+import { ALL_COUNTRIES, COUNTRIES } from "./country-select";
 
 // Use in <Form.Item rules={[phoneRule]}>. Empty passes (use `required`
 // for that); anything filled in must be a real number for that country.
@@ -30,7 +31,8 @@ type Props = {
   onChange?: (value: string) => void;
   defaultCountry?: string; // used when there is no saved number yet
   disabled?: boolean;
-  placeholder?: string;
+   placeholder?: string;
+  includeHidden?: boolean; // also list the hidden countries (checkout only)
 };
 
 export function PhoneInput({
@@ -38,7 +40,8 @@ export function PhoneInput({
   onChange,
   defaultCountry = "US",
   disabled,
-  placeholder = "+1 202 555 0123",
+   placeholder = "+1 202 555 0123",
+  includeHidden,
 }: Props) {
   // Split a saved +E.164 number into country + national part once, when
   // the field first appears. After that the two parts are the field's
@@ -79,7 +82,7 @@ export function PhoneInput({
         optionLabelProp="short"
         popupMatchSelectWidth={280}
         style={{ width: 118, flexShrink: 0 }}
-        options={COUNTRIES.map((c) => ({
+                options={(includeHidden ? ALL_COUNTRIES : COUNTRIES).map((c) => ({
           value: c.code,
           search: `${c.name} ${c.code} +${getCountryCallingCode(c.code)}`,
           short: (

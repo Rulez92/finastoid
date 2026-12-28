@@ -34,7 +34,7 @@ const dateOnly = (iso: string) =>
     day: "2-digit",
     month: "short",
     year: "numeric",
-    timeZone: "UTC",
+    timeZone: "Asia/Jakarta",
   });
 
 const DETAIL_PATH = "/admin/associates-payouts";
