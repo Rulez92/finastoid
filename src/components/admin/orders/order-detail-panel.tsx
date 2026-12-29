@@ -286,8 +286,27 @@ export function OrderDetailPanel({ order }: { order: OrderDetail }) {
 
         <Divider className="!my-4 !border-aff-border" />
 
+        {order.discountAmount > 0 && (
+          <>
+                        {order.items.length > 1 && (
+              <div className="mb-3 flex items-center justify-between font-sans text-[14px] text-white">
+                <span>Subtotal</span>
+                <span className="tabular-nums text-aff-gold-300">
+                  {moneyFmt(order.subtotalAmount, order.currency)}
+                </span>
+              </div>
+            )}
+            <div className="mb-3 flex items-center justify-between font-sans text-[14px] text-white">
+              <span>Customer Discount ({order.discountPercent}%)</span>
+              <span className="tabular-nums text-aff-gold-300">
+                −{moneyFmt(order.discountAmount, order.currency)}
+              </span>
+            </div>
+          </>
+        )}
+
         <div className="mb-3 flex items-center justify-between font-sans text-[14px] text-white">
-          <span>Shipping</span>
+          <span>Shipping Rate</span>
           <span className="tabular-nums text-aff-gold-300">
             {order.shippingIsFree
               ? "Free"
@@ -298,7 +317,9 @@ export function OrderDetailPanel({ order }: { order: OrderDetail }) {
         </div>
 
         <div className="flex items-center justify-between">
-          <span className="font-sans text-[14px] text-white">Total</span>
+          <span className="font-sans text-[14px] text-white">
+            Total Paid by Customer
+          </span>
           {/* <span className="font-display text-[20px] font-semibold tabular-nums text-aff-gold-300">
             {moneyFmt(order.totalOriginal, order.currency)}
           </span>

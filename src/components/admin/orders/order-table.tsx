@@ -24,7 +24,8 @@ const moneyFmt = (amount: number, currency: string) =>
   new Intl.NumberFormat("en-US", {
     style: "currency",
     currency,
-    maximumFractionDigits: 0,
+    minimumFractionDigits: currency === "USD" ? 2 : 0,
+    maximumFractionDigits: currency === "USD" ? 2 : 0,
   }).format(amount);
 
 export function OrderTable({
@@ -126,11 +127,31 @@ export function OrderTable({
       title: "Total",
       dataIndex: "totalOriginal",
       width: 130,
-      render: (_, item) => (
-        <span className="font-sans text-[13px] font-semibold tabular-nums text-aff-green-900">
-          {moneyFmt(item.totalOriginal, item.currency)}
-        </span>
-      ),
+      render: (_, item) => {
+        const extras: string[] = [];
+        if (item.discountAmount > 0) {
+          extras.push(`−${item.discountPercent}% off`);
+        }
+        if (item.shippingIsFree) {
+          extras.push("Free shipping");
+        } else if (item.shippingAmount > 0) {
+          extras.push(
+            `+ ${moneyFmt(item.shippingAmount, item.currency)}  `,
+          );
+        }
+        return (
+          <div className="min-w-0">
+            <span className="font-sans text-[13px] font-semibold tabular-nums text-aff-green-900">
+              {moneyFmt(item.totalOriginal, item.currency)}
+            </span>
+            {extras.length > 0 && (
+              <p className="font-sans text-[11px] leading-snug text-aff-muted">
+                {extras.join(" · ")}
+              </p>
+            )}
+          </div>
+        );
+      },
     },
     {
       title: "Status",

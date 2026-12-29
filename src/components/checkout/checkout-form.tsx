@@ -1419,6 +1419,7 @@ export function CheckoutForm({
           <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
             <Field label="Country" error={deliveryError ?? fieldErrors.shippingCountry?.[0]}>
               <CountrySelect
+                includeHidden
                 value={country}
                 onChange={setCountry}
                 disabled={isPending}

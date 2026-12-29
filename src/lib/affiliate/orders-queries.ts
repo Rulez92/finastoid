@@ -66,7 +66,12 @@ export type MyOrderItem = {
   lineTotalUsd: number;
 };
 
-export type MyOrderDetail = MyOrderRow & { items: MyOrderItem[] };
+export type MyOrderDetail = MyOrderRow & {
+  items: MyOrderItem[];
+  subtotalUsd: number;
+  discountPercent: number;
+  discountUsd: number;
+};
 
 export type MyOrdersResult = {
   rows: MyOrderRow[];
@@ -211,10 +216,18 @@ export async function getMyOrder(
   if (error) throw new Error(`Failed to load the order: ${error.message}`);
   if (!data) return null;
 
-  const raw = data as RawRow & { items?: RawItem[] };
+   const raw = data as RawRow & {
+    items?: RawItem[];
+    subtotal_usd?: number | string | null;
+    discount_percent?: number | string | null;
+    discount_usd?: number | string | null;
+  };
 
   return {
     ...mapRow(raw),
+    subtotalUsd: num(raw.subtotal_usd),
+    discountPercent: num(raw.discount_percent),
+    discountUsd: num(raw.discount_usd),
     items: (raw.items ?? []).map((i) => ({
       productName: i.product_name,
       variantName: i.variant_name ?? "",

@@ -134,7 +134,7 @@ export async function RecentOrders({
 
                   {/* Source */}
                   <div className="min-w-0 font-sans text-[12px] text-aff-muted">
-                    <p className="truncate text-[13px] text-aff-green-900/80">
+                    <p className="break-words text-[13px] text-aff-green-900/80">
                       {(() => {
                         const linked = extraById.get(row.id)?.order_codes;
                         const code = (
@@ -145,7 +145,7 @@ export async function RecentOrders({
                       })()}
                     </p>
                     {row.stockist && (
-                      <p className="truncate">Associate: {row.stockist}</p>
+                      <p className="break-words">Associate: {row.stockist}</p>
                     )}
                   </div>
 

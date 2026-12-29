@@ -204,7 +204,7 @@ export function RequestsList({
     {
       title: "Description",
       dataIndex: "description",
-      ellipsis: true,
+     width: 220,
            render: (v: string | null) => (
         <span className="font-sans text-[13px] text-aff-muted">{v ?? "-"}</span>
       ),
@@ -250,7 +250,7 @@ export function RequestsList({
               ? { pageSize: 10, hideOnSinglePage: true }
               : false
           }
-          scroll={{ x: 1070 }}
+          scroll={{ x: 1150 }}
           className="aff-orders-table"
         />
       </div>

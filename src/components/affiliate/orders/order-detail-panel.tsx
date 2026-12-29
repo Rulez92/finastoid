@@ -190,8 +190,26 @@ export function OrderDetailPanel({
             </ul>
 
             <dl className="mt-2 space-y-1.5 border-t border-aff-border pt-4 font-sans text-[13px]">
+              {order.discountUsd > 0 && (
+                <>
+                  <div className="flex justify-between gap-4">
+                    <dt className="text-aff-muted">Subtotal</dt>
+                    <dd className="text-right tabular-nums text-aff-green-900">
+                      {formatPrice(order.subtotalUsd, "USD")}
+                    </dd>
+                  </div>
+                  <div className="flex justify-between gap-4">
+                    <dt className="text-aff-muted">
+                      Customer Discount ({order.discountPercent}%)
+                    </dt>
+                    <dd className="text-right tabular-nums text-aff-green-900">
+                      −{formatPrice(order.discountUsd, "USD")}
+                    </dd>
+                  </div>
+                </>
+              )}
               <div className="flex justify-between gap-4">
-                <dt className="	text-aff-muted">Order total (USD)</dt>
+                <dt className="	text-aff-muted"> Total</dt>
                 <dd className="text-right tabular-nums text-aff-green-900">
                   {formatPrice(order.totalUsd, "USD")}
                   {/* {approxUsd(order.totalUsd) && (
@@ -204,7 +222,7 @@ export function OrderDetailPanel({
               {!sameCurrency && (
                 <div className="flex justify-between gap-4">
                   <dt className="	text-aff-muted">
-                    Customer paid ({order.orderCurrency})
+                    Customer Paid ({order.orderCurrency})
                   </dt>
                   <dd className="text-right tabular-nums text-aff-green-900">
                     {formatPrice(order.totalAmount, order.orderCurrency)}
@@ -217,9 +235,7 @@ export function OrderDetailPanel({
                 </div>
               )}
             </dl>
-            <p className="mt-3 font-sans text-[12px] 	text-aff-muted">
-              Item prices are shown in USD.
-            </p>
+            
           </section>
 
           {/* Timeline */}

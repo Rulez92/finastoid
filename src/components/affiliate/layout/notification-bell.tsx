@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Badge, Popover } from "antd";
+import { Badge, Drawer, Grid, Popover } from "antd";
 import {
   Bell,
   BadgeCheck,
@@ -73,6 +73,7 @@ export function AffiliateNotificationBell() {
     unreadCount: 0,
   });
   const [open, setOpen] = useState(false);
+const isMobile = Grid.useBreakpoint().md === false;
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   // Stops an older response from undoing a change the user just made.
@@ -183,16 +184,8 @@ export function AffiliateNotificationBell() {
 
   const hasAnything = data.notifications.length > 0;
 
-  return (
-    <Popover
-      open={open}
-      onOpenChange={setOpen}
-      trigger="click"
-      placement="bottomRight"
-classNames={{ root: "aff-bell-popover" }}
-      arrow={false}
-      content={
-        <div className="w-full py-1 sm:w-[340px]">
+  const panel = (
+        <div className="w-full py-1 md:w-[340px]">
           <div className="flex items-center justify-between px-3 py-2">
             <h3 className="font-sans text-[14px] font-medium text-espresso">
               Notifications
@@ -224,7 +217,7 @@ classNames={{ root: "aff-bell-popover" }}
             </div>
           </div>
 
-          <div className="max-h-[360px] overflow-y-auto">
+          <div className="md:max-h-[360px] overflow-y-auto">
             {!hasAnything ? (
               <div className="flex flex-col items-center justify-center px-4 py-10 text-center">
                 <Bell
@@ -286,11 +279,12 @@ classNames={{ root: "aff-bell-popover" }}
             )}
           </div>
         </div>
-      }
-      styles={{ container: { padding: 0, borderRadius: 16 } }}
-    >
+  );
+
+  const bellButton = (
       <button
         type="button"
+        onClick={isMobile ? () => setOpen(true) : undefined}
         aria-label={`Notifications${data.unreadCount > 0 ? `, ${data.unreadCount} unread` : ""}`}
         className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-espresso/80 transition-colors hover:bg-cream-soft hover:text-espresso"
       >
@@ -303,6 +297,37 @@ classNames={{ root: "aff-bell-popover" }}
           <Bell className="h-[19px] w-[19px]" strokeWidth={1.6} />
         </Badge>
       </button>
+  );
+
+  if (isMobile) {
+    return (
+      <>
+        {bellButton}
+        <Drawer
+          open={open}
+          onClose={() => setOpen(false)}
+          placement="right"
+          size="100%"
+          styles={{ body: { padding: 0 } }}
+        >
+          {panel}
+        </Drawer>
+      </>
+    );
+  }
+
+  return (
+    <Popover
+      open={open}
+      onOpenChange={setOpen}
+      trigger="click"
+      placement="bottomRight"
+      classNames={{ root: "aff-bell-popover" }}
+      arrow={false}
+      content={panel}
+      styles={{ container: { padding: 0, borderRadius: 16 } }}
+    >
+      {bellButton}
     </Popover>
   );
 }

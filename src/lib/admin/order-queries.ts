@@ -39,6 +39,10 @@ export type OrderListItem = {
   customerEmail: string;
   currency: string;
   totalOriginal: number;
+  discountPercent: number;
+  discountAmount: number;
+  shippingAmount: number;
+  shippingIsFree: boolean;
   orderStatus: OrderStatus;
   paymentStatus: PaymentStatus;
   affiliateName: string | null;
@@ -75,6 +79,9 @@ export type OrderDetail = {
   currency: string;
    totalUsd: number;
   totalOriginal: number;
+   subtotalAmount: number; // product price before the discount
+  discountPercent: number;
+  discountAmount: number;
   customerPhone: string | null;
   shippingCountry: string | null;
   shippingLine1: string | null;
@@ -141,6 +148,7 @@ export async function listOrders(params: {
     .select(
       `
       id, order_number, customer_name, customer_email, order_currency, total_amount,
+      referral_discount_percent, discount_amount, shipping_amount, shipping_is_free,
       status, payment_status, created_at,
               affiliate_id, stockist_id,
        order_items ( product_name, variant_name, quantity ),
@@ -187,6 +195,10 @@ export async function listOrders(params: {
     customerEmail: row.customer_email,
     currency: row.order_currency,
     totalOriginal: num(row.total_amount),
+    discountPercent: num(row.referral_discount_percent),
+    discountAmount: num(row.discount_amount),
+    shippingAmount: num(row.shipping_amount),
+    shippingIsFree: row.shipping_is_free === true,
     orderStatus: row.status,
     paymentStatus: row.payment_status,
     affiliateName: row.affiliate_id
@@ -225,7 +237,8 @@ export async function getOrderById(id: string): Promise<OrderDetail | null> {
       id, order_number, customer_name, customer_email, order_currency,
       customer_phone, country, shipping_line1, shipping_line2,
       shipping_city, shipping_state, shipping_postal_code,
-           total_base, total_amount, shipping_amount, shipping_is_free, status, payment_status,
+           subtotal_amount, referral_discount_percent, discount_amount,
+      total_base, total_amount, shipping_amount, shipping_is_free, status, payment_status,
       affiliate_id, affiliate_commission_percent,
       stockist_id, stockist_profit_percent,
       created_at, updated_at,
@@ -255,6 +268,9 @@ export async function getOrderById(id: string): Promise<OrderDetail | null> {
     currency: data.order_currency,
     totalUsd: num(data.total_base),
     totalOriginal: num(data.total_amount),
+        subtotalAmount: num(data.subtotal_amount),
+    discountPercent: num(data.referral_discount_percent),
+    discountAmount: num(data.discount_amount),
     customerPhone: data.customer_phone ?? null,
     shippingCountry: data.country ?? null,
     shippingLine1: data.shipping_line1 ?? null,
