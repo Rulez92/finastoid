@@ -128,12 +128,13 @@ export function OrdersTable({
     },
     {
       title: "Total",
-      dataIndex: "totalAmount",
+         dataIndex: "totalUsd",
       align: "right",
       render: (_, order) => (
         <div className="flex flex-col items-end">
           <span className="font-sans text-[13px] tabular-nums text-aff-green-900">
-            {formatPrice(order.totalAmount, order.orderCurrency)}
+            {/* {formatPrice(order.totalAmount, order.orderCurrency)} */}
+         {formatPrice(order.totalUsd, "USD")}
           </span>
           {/* {approx.total(order) && (
             <span className="font-sans text-[11px] text-aff-muted">
@@ -247,13 +248,14 @@ function OrderCard({
         </div>
         <div className="flex shrink-0 flex-col items-end">
           <span className="font-sans text-[14px] font-medium tabular-nums text-aff-green-900">
-            {formatPrice(order.totalAmount, order.orderCurrency)}
+           {formatPrice(order.totalUsd, "USD")}
+            {/* {formatPrice(order.totalAmount, order.orderCurrency)} */}
           </span>
-          {approx.total(order) && (
+          {/* {approx.total(order) && (
             <span className="font-sans text-[11px] text-aff-muted">
               {approx.total(order)}
             </span>
-          )}
+          )} */}
         </div>
       </div>
 

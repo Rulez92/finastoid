@@ -219,23 +219,13 @@ export function OrderDetailPanel({
                   )} */}
                 </dd>
               </div>
-              {!sameCurrency && (
-                <div className="flex justify-between gap-4">
-                  <dt className="	text-aff-muted">
-                    Customer Paid ({order.orderCurrency})
-                  </dt>
-                  <dd className="text-right tabular-nums text-aff-green-900">
-                    {formatPrice(order.totalAmount, order.orderCurrency)}
-                    {/* {approxPaid && (
-                      <span className="block text-[11px] 	text-aff-muted">
-                        {approxPaid}
-                      </span>
-                    )} */}
-                  </dd>
-                </div>
-              )}
-            </dl>
-            
+             
+                       </dl>
+
+            <p className="mt-3 font-sans text-[12px] text-aff-muted">
+              Shipping is not included. Your commission is calculated on the
+              product total.
+            </p>
           </section>
 
           {/* Timeline */}
