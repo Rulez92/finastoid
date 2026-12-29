@@ -10,6 +10,7 @@ import { z } from "zod";
 import { revalidatePath } from "next/cache";
 import { requireRole } from "@/lib/auth/server";
 import { createClient } from "@/lib/supabase/server";
+import { notifyPaymentConfirmed } from "@/lib/email/payment-confirmed-email";
 
 const orderStatusSchema = z.enum([
   "pending",
@@ -100,7 +101,9 @@ export async function confirmPayment(orderId: string): Promise<ActionResult> {
   const { error } = await supabase.rpc("confirm_order_payment", {
     p_order_id: orderId,
   });
-  if (error) return { success: false, error: error.message };
+    if (error) return { success: false, error: error.message };
+
+  await notifyPaymentConfirmed(orderId);
 
   revalidatePath("/admin/orders");
   revalidatePath(`/admin/orders/${orderId}`);
