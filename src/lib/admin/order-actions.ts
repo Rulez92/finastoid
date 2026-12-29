@@ -11,7 +11,7 @@ import { revalidatePath } from "next/cache";
 import { requireRole } from "@/lib/auth/server";
 import { createClient } from "@/lib/supabase/server";
 import { notifyPaymentConfirmed } from "@/lib/email/payment-confirmed-email";
-
+import { notifyOrderDelivered } from "@/lib/email/order-delivered-email";
 const orderStatusSchema = z.enum([
   "pending",
   "processing",
@@ -86,8 +86,8 @@ export async function updateOrderStatus(
       error: `Could not update status: ${updateError.message}`,
     };
   }
-  if (!updated?.length) {
-    return { success: false, error: "Order changed. Refresh and retry." };
+  if (parsed.data === "delivered") {
+    await notifyOrderDelivered(orderId);
   }
 
   revalidatePath("/admin/orders");

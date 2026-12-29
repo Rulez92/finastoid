@@ -34,6 +34,7 @@ import {
 import { createAdminClient } from "../supabase/admin";
 import { after } from "next/server";
 import { notifyNewOrder } from "@/lib/email/notify-order";
+import { notifyOrderPlaced } from "@/lib/email/order-placed-email";
 import { getShippingQuote } from "@/lib/checkout/shipping-quote";
 /* ------------------------------------------------------------------ */
 /* Validation                                                          */
@@ -568,7 +569,9 @@ export async function createOrder(
   }
 
     // Runs after the response is sent, so checkout is never slowed down.
-  after(() => notifyNewOrder(orderId));
+    after(() =>
+    Promise.all([notifyNewOrder(orderId), notifyOrderPlaced(orderId)]),
+  );
 
    return { success: true, orderId, trackingCode, orderCurrency, total: orderTotal };
 }
