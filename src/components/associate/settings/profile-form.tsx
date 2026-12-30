@@ -553,7 +553,7 @@ export function StockistProfileForm({ profile }: { profile: StockistProfile }) {
                 { max: 60, message: "Max 60 characters" },
               ]}
             >
-              <Input placeholder="e.g. Punjab, Lahore" size="middle" />
+              <Input placeholder="e.g. California, Los Angeles" size="middle" />
             </Form.Item>
           </Col>
         </Row>

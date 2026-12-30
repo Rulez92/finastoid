@@ -54,7 +54,9 @@ export async function notifyOrderDelivered(orderId: string): Promise<void> {
         <tr>
           <td align="center" style="${FONT}padding:34px 36px 0;font-size:15px;line-height:1.8;color:#5F554D;">
             <h1 style="margin:0 0 16px;font-family:Georgia,serif;font-size:28px;color:#2B1810;">Thank you, ${esc(o.customer_name)}</h1>
-            Your order <strong style="color:#2B1810;">${esc(o.order_number)}</strong> has been delivered.<br />
+            Your order <strong style="color:#2B1810;">${esc(o.order_number)}</strong>
+            <a href="${esc(`${siteUrl}/copy-order?code=${encodeURIComponent(String(o.order_number))}`)}" title="Copy order code" aria-label="Copy order code" style="display:inline-block;margin:0 4px;padding:0 7px;border:1px solid #C9803F;border-radius:6px;font-size:16px;line-height:24px;color:#C9803F;text-decoration:none;">&#10697;</a>
+            has been delivered.<br />
             We truly appreciate your trust in FINASTO™ and hope you enjoy your purchase.
             <p style="margin:16px 0 0;">If anything is not right with your order, simply reply to this email and we will be glad to help.</p>
           </td>
@@ -75,8 +77,6 @@ export async function notifyOrderDelivered(orderId: string): Promise<void> {
       `Thank you, ${o.customer_name}.`,
       `Your order ${o.order_number} has been delivered.`,
       `We truly appreciate your trust in FINASTO™ and hope you enjoy your purchase.`,
-      `If anything is not right with your order, simply reply to this email.`,
-      `Visit us: ${siteUrl}`,
       `Warm regards, The FINASTO™ Team`,
     ].join("\n");
 

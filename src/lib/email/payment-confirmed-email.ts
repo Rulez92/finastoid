@@ -91,7 +91,9 @@ export async function notifyPaymentConfirmed(orderId: string): Promise<void> {
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F7F1E6" style="border-radius:12px;">
               <tr><td align="center" style="${FONT}padding:18px;">
                 <div style="font-size:11px;letter-spacing:2px;color:#7A6F66;">TRACKING CODE</div>
-                <div style="margin-top:6px;font-size:20px;font-weight:bold;color:#2B1810;">${esc(o.order_number)}</div>
+                <div style="margin-top:6px;font-size:20px;font-weight:bold;color:#2B1810;">${esc(o.order_number)}
+                  <a href="${esc(`${siteUrl}/copy-order?code=${encodeURIComponent(o.order_number)}`)}" title="Copy tracking code" aria-label="Copy tracking code" style="display:inline-block;margin-left:8px;padding:0 7px;border:1px solid #8A5A1F;border-radius:6px;font-size:16px;line-height:24px;color:#8A5A1F;text-decoration:none;">&#10697;</a>
+                </div>
               </td></tr>
             </table>
           </td>

@@ -132,7 +132,9 @@ export async function notifyOrderPlaced(orderId: string): Promise<void> {
                 <div style="font-size:11px;letter-spacing:3px;color:#E0A56D;">AMOUNT TO PAY</div>
                 <div style="margin-top:6px;font-size:30px;font-weight:bold;">${esc(total)}</div>
                 <div style="margin-top:14px;font-size:11px;letter-spacing:3px;color:#E0A56D;">TRACKING CODE</div>
-                <div style="margin-top:6px;font-size:18px;font-weight:bold;">${esc(o.order_number)}</div>
+                <div style="margin-top:6px;font-size:18px;font-weight:bold;">${esc(o.order_number)}
+                  <a href="${esc(`${siteUrl}/copy-order?code=${encodeURIComponent(o.order_number)}`)}" title="Copy tracking code" aria-label="Copy tracking code" style="display:inline-block;margin-left:8px;padding:0 7px;border:1px solid #E0A56D;border-radius:6px;font-size:16px;line-height:24px;color:#E0A56D;text-decoration:none;">&#10697;</a>
+                </div>
               </td></tr>
             </table>
           </td>

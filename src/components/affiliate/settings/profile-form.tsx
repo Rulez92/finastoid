@@ -345,7 +345,7 @@ export function ProfileForm({
           name="region"
           rules={[{ required: !locked, max: 60, message: "Max 60 characters" }]}
         >
-          <Input disabled={locked} placeholder="e.g. Punjab, Lahore" />
+          <Input disabled={locked} placeholder="e.g. California, Los Angeles" />
         </Form.Item>
 
                 <div className="flex justify-end border-t border-aff-border pt-4">
