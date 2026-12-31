@@ -24,7 +24,8 @@ import {
 import type {
   StockistDetail,
   StockistFieldSuggestions,
-  TierOption,
+   TierOption,
+  MasterOption,
 } from "@/lib/admin/stockist-queries";
 import { StockistStatusBadge } from "@/components/admin/stockists/stockist-status-badge";
 
@@ -49,7 +50,8 @@ type FormValues = {
   phone: string;
   country: string;
   region: string;
-  tierId?: string;
+    tierId?: string;
+  masterId?: string;
 
   status: Status;
   notes: string;
@@ -62,7 +64,8 @@ const FORM_FIELDS: (keyof FormValues)[] = [
   "country",
   "region",
   // "defaultProfitPercent",
-    "tierId",
+        "tierId",
+  "masterId",
   "status",
   "notes",
 ];
@@ -81,12 +84,14 @@ export function StockistForm({
   mode,
   stockist,
   suggestions,
-  tiers,
+    tiers,
+  masters,
 }: {
   mode: "create" | "edit";
   stockist: StockistDetail | null;
   suggestions: StockistFieldSuggestions;
-  tiers: TierOption[];
+    tiers: TierOption[];
+  masters: MasterOption[];
 }) {
   const router = useRouter();
   const [form] = Form.useForm<FormValues>();
@@ -104,7 +109,8 @@ export function StockistForm({
     phone: stockist?.phone ?? "",
     country: stockist?.country ?? "",
     region: stockist?.region ?? "",
-    tierId: stockist?.tierId,
+       tierId: stockist?.tierId,
+    masterId: stockist?.masterId ?? undefined,
     // New stockists start active. Anything that is not "active" is shown
     // as inactive, so saving never silently activates a paused account.
     status: !stockist || stockist.status === "active" ? "active" : "inactive",
@@ -120,7 +126,8 @@ export function StockistForm({
       phone: trimOrNull(values.phone),
       country: trimOrNull(values.country),
       region: trimOrNull(values.region),
-      tierId: values.tierId as string,
+            tierId: values.tierId as string,
+      masterId: values.masterId ?? null,
       notes: trimOrNull(values.notes),
       status: values.status,
     };
@@ -267,8 +274,7 @@ export function StockistForm({
                 name="tierId"
                 rules={[{ required: true, message: "Choose a tier" }]}
                 extra= {<span className="text-[11px]">Commission is earned on verified sales of assigned affiliates, at this tier's rate.</span>}
-                className="!mb-0"
-              >
+                              >
                 <Select
                   placeholder="Choose a tier"
                   notFoundContent="No tiers yet. Create one in Associate Tiers."
@@ -277,6 +283,28 @@ export function StockistForm({
                     label: `${t.name} · $${t.purchaseAmount.toLocaleString("en-US")} · ${t.commissionPercent}%${
                       t.status === "archived" ? " (archived)" : ""
                     }`,
+                  }))}
+                />
+              </Form.Item>
+              <Form.Item
+                label="Master"
+                name="masterId"
+                extra={
+                  <span className="text-[11px]">
+                    Optional. This master earns from the associate&apos;s future verified sales.
+                  </span>
+                }
+                className="!mb-0"
+              >
+                <Select
+                  allowClear
+                  showSearch
+                  optionFilterProp="label"
+                  placeholder="No master"
+                  notFoundContent="No masters found. Add one in Masters."
+                  options={masters.map((m) => ({
+                    value: m.id,
+                    label: `${m.name}${m.status === "inactive" ? " (inactive)" : ""}`,
                   }))}
                 />
               </Form.Item>

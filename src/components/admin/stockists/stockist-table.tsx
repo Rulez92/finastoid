@@ -35,6 +35,7 @@ const dateFmt = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",
   month: "short",
   year: "numeric",
+  timeZone: "Asia/Jakarta",
 });
 
 function locationLabel(item: StockistListItem) {
@@ -99,6 +100,15 @@ export function StockistTable({
             {item.email}
           </p>
         </div>
+      ),
+    },
+    {
+      title: "Master",
+      dataIndex: "masterName",
+      render: (_, item) => (
+        <span className="font-sans text-[13px] text-aff-muted">
+          {item.masterName ?? "—"}
+        </span>
       ),
     },
     {
@@ -174,7 +184,7 @@ export function StockistTable({
           rowKey="id"
           pagination={false}
           className="aff-orders-table"
-          scroll={{ x: 900 }}
+          scroll={{ x: 1050 }}
           locale={{
             emptyText: (
               <Empty
@@ -309,7 +319,7 @@ function RowActions({
         placement="bottomRight"
         menu={{ items, onClick: handleClick }}
         onOpenChange={(open) => {
-          if (open) router.prefetch(`/admin/stockists/${item.id}`);
+          if (open) router.prefetch(`/admin/associates/${item.id}`);
         }}
       >
         <Button

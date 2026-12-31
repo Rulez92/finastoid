@@ -35,6 +35,7 @@ export default async function StockistLayout({
           country: string | null;
           avatar_path: string | null;
           tier_name: string;
+          tier_icon: string | null;
           commission_percent: number | string | null;
         }[]
       | null
@@ -101,6 +102,7 @@ Your associate account is currently inactive or unavailable. If you believe this
       bankComplete={bankRow != null}
       avatarUrl={avatarUrl}
       tierName={stockist.tier_name}
+      tierIcon={stockist.tier_icon}
       commissionPercent={Number(stockist.commission_percent) || 0}
       unreadAnnouncements={unreadAnnouncements}
     >

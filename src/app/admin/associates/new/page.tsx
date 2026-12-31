@@ -3,6 +3,7 @@ import { StockistForm } from "@/components/admin/stockists/stockist-form";
 import {
   getStockistFieldSuggestions,
   listTierOptions,
+  listMasterOptions,
 } from "@/lib/admin/stockist-queries";
 export const metadata: Metadata = {
   title: "Add Associate — Finasto™",
@@ -10,9 +11,10 @@ export const metadata: Metadata = {
 };
 
 export default async function NewStockistPage() {
-  const [suggestions, tiers] = await Promise.all([
+  const [suggestions, tiers, masters] = await Promise.all([
     getStockistFieldSuggestions(),
     listTierOptions(),
+    listMasterOptions(),
   ]);
   return (
     <div className="mx-auto flex w-full max-w-[1100px] flex-col gap-6">
@@ -30,6 +32,7 @@ export default async function NewStockistPage() {
         stockist={null}
         suggestions={suggestions}
         tiers={tiers}
+        masters={masters}
       />
     </div>
   );

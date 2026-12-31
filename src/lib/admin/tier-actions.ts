@@ -19,6 +19,7 @@ import { z } from "zod";
 import { revalidatePath } from "next/cache";
 import { requireRole } from "@/lib/auth/server";
 import { createClient } from "@/lib/supabase/server";
+import { TIER_ICON_KEYS } from "@/lib/tier-icons";
 
 /* ------------------------------------------------------------------ */
 /* Validation                                                          */
@@ -29,6 +30,7 @@ const tierInputSchema = z.object({
   purchaseAmount: z.number().finite().min(0).max(1_000_000_000),
   commissionPercent: z.number().finite().min(0).max(100),
   sortOrder: z.number().int().min(0).max(9999),
+  iconKey: z.enum(TIER_ICON_KEYS).nullish(),
 });
 
 export type TierInput = z.infer<typeof tierInputSchema>;
@@ -80,6 +82,7 @@ export async function createTier(input: TierInput): Promise<TierActionResult> {
       purchase_amount: data.purchaseAmount,
       commission_percent: data.commissionPercent,
       sort_order: data.sortOrder,
+      icon_key: data.iconKey ?? null,
       // status defaults to 'active' in the database
     })
     .select("id")
@@ -140,6 +143,7 @@ export async function updateTier(
       purchase_amount: data.purchaseAmount,
       commission_percent: data.commissionPercent,
       sort_order: data.sortOrder,
+      icon_key: data.iconKey ?? null,
     })
     .eq("id", id)
     .select("id");

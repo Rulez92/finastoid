@@ -10,6 +10,7 @@ import { useFormStatus } from "react-dom";
 import { cn } from "@/lib/utils";
 import { signOutAction } from "@/lib/auth/actions";
 import { stockistNav, isNavActive } from "./stockist-nav";
+import { getTierIcon } from "@/lib/tier-icons";
 
 // Same design as affiliate-sidebar.tsx: logo, nav list, sign out pinned to
 // the bottom. onNavigate closes the mobile drawer when a link (or the close
@@ -49,6 +50,7 @@ export function StockistSidebar({
   onToggleCollapse,
    tierName,
   commissionPercent,
+  tierIcon,
   unreadAnnouncements = 0,
 }: {
   onNavigate?: () => void;
@@ -56,12 +58,12 @@ export function StockistSidebar({
   onToggleCollapse?: () => void;
    tierName: string;
   commissionPercent: number;
+  tierIcon?: string | null;
   unreadAnnouncements?: number;
 }) {
     const pathname = usePathname();
 
-  // Poster: Mobile Associate = person icon, Signature Associate = crown.
-  const TierIcon = /signature/i.test(tierName) ? Crown : UserRound;
+  const TierIcon = tierIcon ? getTierIcon(tierIcon) : null;
 
   return (
     <div className="relative h-full">
@@ -121,7 +123,7 @@ export function StockistSidebar({
         </div>
 
         {/* Associate tier badge (read-only, set by the admin) */}
-        <div className="  relative z-10 shrink-0 px-3.5 pb-1  ">
+        <div className={cn("relative z-10 shrink-0 px-3.5 pb-1", collapsed && !TierIcon && "lg:hidden")}>
           <Link
             href=""
             // onClick={onNavigate}
@@ -134,11 +136,13 @@ export function StockistSidebar({
               collapsed && "lg:justify-center lg:gap-0 lg:px-0",
             )}
           >
-            <TierIcon
-              className="h-[18px] w-[18px] shrink-0 text-aff-gold-300"
-              strokeWidth={1.8}
-              aria-hidden="true"
-            />
+            {TierIcon && (
+              <TierIcon
+                className="h-[18px] w-[18px] shrink-0 text-aff-gold-300"
+                strokeWidth={1.8}
+                aria-hidden="true"
+              />
+            )}
             <span className={cn("min-w-0", collapsed && "lg:hidden")}>
               <span className="block truncate font-sans text-[13px] font-semibold leading-tight text-aff-gold-300">
                 {tierName}

@@ -17,6 +17,7 @@ import { requireRole } from "@/lib/auth/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { isStockistEmailTaken } from "@/lib/admin/stockist-queries";
+import { syncLoginStatus } from "@/lib/admin/sync-login-status";
 
 /* ------------------------------------------------------------------ */
 /* Validation                                                          */
@@ -30,7 +31,8 @@ const stockistInputSchema = z.object({
   phone: z.string().trim().max(30).nullable(),
   country: z.string().trim().max(60).nullable(),
   region: z.string().trim().max(60).nullable(),
-  tierId: z.string().uuid("Choose a tier"),
+    tierId: z.string().uuid("Choose a tier"),
+  masterId: z.string().uuid("Invalid master").nullable(),
   notes: z.string().trim().max(2000).nullable(),
   status: z.enum(["active", "inactive"]), // "deleted" stays a separate action
 });
@@ -65,6 +67,35 @@ async function checkTierAssignable(
   }
   return "That tier is archived. Choose an active tier.";
 }
+// Only an ACTIVE master can be newly assigned. On edit, the associate may
+// keep their current master even if that master was paused since.
+async function checkMasterAssignable(
+  masterId: string | null,
+  stockistId?: string,
+): Promise<string | null> {
+  if (!masterId) return null;
+  const supabase = await createClient();
+
+  if (stockistId) {
+    const { data: current } = await supabase
+      .from("stockists")
+      .select("master_id")
+      .eq("id", stockistId)
+      .maybeSingle();
+    if (current?.master_id === masterId) return null;
+  }
+
+  const { data: master, error } = await supabase
+    .from("masters")
+    .select("status")
+    .eq("id", masterId)
+    .maybeSingle();
+
+  if (error) return `Could not verify the master: ${error.message}`;
+  if (!master) return "That master no longer exists.";
+  return master.status === "active" ? null : "That master is not active.";
+}
+
 export type ActionResult =
   | { success: true; stockistId: string }
   | { success: false; error: string; fieldErrors?: Record<string, string[]> };
@@ -99,6 +130,15 @@ export async function createStockist(
     };
   }
 
+  const masterError = await checkMasterAssignable(data.masterId);
+  if (masterError) {
+    return {
+      success: false,
+      error: masterError,
+      fieldErrors: { masterId: [masterError] },
+    };
+  }
+
   const tierError = await checkTierAssignable(data.tierId);
   if (tierError) {
     return {
@@ -120,6 +160,7 @@ export async function createStockist(
       country: data.country,
       region: data.region,
       tier_id: data.tierId,
+      master_id: data.masterId,
       notes: data.notes,
       status: data.status,
     })
@@ -258,6 +299,15 @@ export async function updateStockist(
     };
   }
 
+  const masterError = await checkMasterAssignable(data.masterId, id);
+  if (masterError) {
+    return {
+      success: false,
+      error: masterError,
+      fieldErrors: { masterId: [masterError] },
+    };
+  }
+
   const tierError = await checkTierAssignable(data.tierId, id);
   if (tierError) {
     return {
@@ -277,6 +327,7 @@ export async function updateStockist(
       country: data.country,
       region: data.region,
       tier_id: data.tierId,
+      master_id: data.masterId,
       notes: data.notes,
       status: data.status,
       updated_at: new Date().toISOString(),
@@ -287,6 +338,14 @@ export async function updateStockist(
     return {
       success: false,
       error: `Could not update stockist: ${error.message}`,
+    };
+  }
+
+  const syncError = await syncLoginStatus("stockists", id, data.status);
+  if (syncError) {
+    return {
+      success: false,
+      error: `Saved, but the login status could not be updated: ${syncError}`,
     };
   }
 
@@ -313,6 +372,14 @@ export async function setStockistStatus(
     .eq("id", id);
 
   if (error) return { success: false, error: error.message };
+
+  const syncError = await syncLoginStatus("stockists", id, status);
+  if (syncError) {
+    return {
+      success: false,
+      error: `Status saved, but the login status could not be updated: ${syncError}`,
+    };
+  }
 
   revalidatePath("/admin/stockists");
   return { success: true, stockistId: id };

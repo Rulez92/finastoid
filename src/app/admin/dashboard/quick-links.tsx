@@ -5,7 +5,7 @@ import { adminQuickNav } from "../admin-nav";
 export function QuickLinks() {
   return (
     <nav aria-label="Quick access">
-      <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-3">
+      <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5">
         {adminQuickNav.map(({ label, href, icon: Icon }) => (
             <li key={href}>
               <Link

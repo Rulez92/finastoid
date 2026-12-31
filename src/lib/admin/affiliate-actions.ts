@@ -22,6 +22,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 // import { isAffiliateEmailTaken } from "@/lib/admin/affiliate-queries";
 import { isAffiliateEmailTaken } from "@/lib/admin/affiliate-queries";
 import { MAX_DISCOUNT_PERCENT } from "@/lib/checkout/discount";
+import { syncLoginStatus } from "@/lib/admin/sync-login-status";
 
 /* ------------------------------------------------------------------ */
 /* Validation                                                          */
@@ -372,6 +373,14 @@ export async function updateAffiliate(
     };
   }
 
+  const syncError = await syncLoginStatus("affiliates", id, data.status);
+  if (syncError) {
+    return {
+      success: false,
+      error: `Saved, but the login status could not be updated: ${syncError}`,
+    };
+  }
+
   revalidatePath("/admin/affiliates");
   revalidatePath(`/admin/affiliates/${id}`);
   revalidatePath("/admin/stockists");
@@ -403,6 +412,14 @@ export async function setAffiliateStatus(
     .eq("id", id);
 
   if (error) return { success: false, error: error.message };
+
+  const syncError = await syncLoginStatus("affiliates", id, parsedStatus.data);
+  if (syncError) {
+    return {
+      success: false,
+      error: `Status saved, but the login status could not be updated: ${syncError}`,
+    };
+  }
 
   revalidatePath("/admin/affiliates");
   revalidatePath(`/admin/affiliates/${id}`);

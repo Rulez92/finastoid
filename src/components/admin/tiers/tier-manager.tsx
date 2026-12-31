@@ -10,11 +10,15 @@ import {
   InputNumber,
   Modal,
   Popconfirm,
+  Select,
   Space,
   Table,
   Tag,
   message,
 } from "antd";
+import {
+  TIER_ICON_KEYS, DEFAULT_TIER_ICON, getTierIcon, type TierIconKey,
+} from "@/lib/tier-icons";
 import {
   createTier,
   updateTier,
@@ -41,6 +45,7 @@ export function TierManager({ tiers }: { tiers: TierListItem[] }) {
       purchaseAmount: 0,
       commissionPercent: 0,
       sortOrder: tiers.length + 1,
+      
     });
     setOpen(true);
   }
@@ -52,6 +57,7 @@ export function TierManager({ tiers }: { tiers: TierListItem[] }) {
       purchaseAmount: t.purchaseAmount,
       commissionPercent: t.commissionPercent,
       sortOrder: t.sortOrder,
+            iconKey: (t.iconKey ?? undefined) as TierIconKey | undefined,
     });
     setOpen(true);
   }
@@ -122,7 +128,19 @@ export function TierManager({ tiers }: { tiers: TierListItem[] }) {
           pagination={false}
           scroll={{ x: 760 }}
           columns={[
-            { title: "Name", dataIndex: "name" },
+            {
+              title: "Name",
+              dataIndex: "name",
+              render: (name: string, t) => {
+                const Icon = t.iconKey ? getTierIcon(t.iconKey) : null;
+                return (
+                  <Space>
+                    {Icon && <Icon size={16} />}
+                    {name}
+                  </Space>
+                );
+              },
+            },
             {
               title: "Purchase amount",
               dataIndex: "purchaseAmount",
@@ -183,19 +201,18 @@ export function TierManager({ tiers }: { tiers: TierListItem[] }) {
       </Card>
 
       <Modal
-        title={editing ? `Edit ${editing.name}` : "Add Tier"}
-        open={open}
-        onCancel={() => setOpen(false)}
-        onOk={() => form.submit()}
-        okText={editing ? "Save changes" : "Create Tier"}
-        confirmLoading={isPending}
-        forceRender
-      >
+  title={editing ? `Edit ${editing.name}` : "Add Tier"}
+  open={open}
+  onCancel={() => setOpen(false)}
+  footer={null}
+  forceRender
+>
         <Form<TierInput>
           form={form}
           layout="vertical"
           onFinish={handleFinish}
           disabled={isPending}
+          className="grid grid-cols-1 md:grid-cols-2 gap-x-4 content-start"
         >
           <Form.Item
             label="Tier name"
@@ -203,6 +220,30 @@ export function TierManager({ tiers }: { tiers: TierListItem[] }) {
             rules={[{ required: true, whitespace: true, message: "Enter a Tier Name" }]}
           >
             <Input maxLength={80} placeholder="e.g. Gold" />
+          </Form.Item>
+
+          <Form.Item
+            label="Tier icon"
+            name="iconKey"
+            rules={[{ required: true, message: "Choose an icon" }]}
+          >
+            <Select
+              showSearch
+              optionFilterProp="value"
+              placeholder="Search icons"
+              options={TIER_ICON_KEYS.map((key) => {
+                const Icon = getTierIcon(key);
+                return {
+                  value: key,
+                  label: (
+                    <Space>
+                      <Icon size={16} />
+                      {key}
+                    </Space>
+                  ),
+                };
+              })}
+            />
           </Form.Item>
 
           <Form.Item
@@ -217,11 +258,7 @@ export function TierManager({ tiers }: { tiers: TierListItem[] }) {
             label="Commission %"
             name="commissionPercent"
             rules={[{ required: true, message: "Enter a Percentage" }]}
-            extra={
-              <span className="text-[11px]">
-                Changes only affect future verified sales.
-              </span>
-            }
+            tooltip="Changes only affect future verified sales."
           >
             <InputNumber min={0} max={100} className="!w-full" suffix="%" />
           </Form.Item>
@@ -232,6 +269,22 @@ export function TierManager({ tiers }: { tiers: TierListItem[] }) {
             rules={[{ required: true, message: "Enter a number" }]}
           >
             <InputNumber min={0} max={9999} precision={0} className="!w-full" />
+            
+          </Form.Item>
+          <Form.Item label=" " colon={false} required={false}>
+            <div className="flex justify-end items-end gap-2">
+  <Button onClick={() => setOpen(false)}>
+    Cancel
+  </Button>
+
+  <Button
+    type="primary"
+    htmlType="submit"
+    loading={isPending}
+  >
+    {editing ? "Update" : "Create Tier"}
+  </Button>
+</div>
           </Form.Item>
         </Form>
       </Modal>

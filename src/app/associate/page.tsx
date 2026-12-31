@@ -14,6 +14,7 @@ import {
   TopAffiliatesCard,
 } from "@/components/associate/dashboard/dashboard-lists";
 import { Reveal } from "@/components/affiliate/dashboard/reveal";
+import { getTierIcon } from "@/lib/tier-icons";
 
 // Server component. The period comes from the URL (?range=30d) and is
 // cleaned by parseRange(), so an unknown value falls back to the default
@@ -50,6 +51,8 @@ export default async function StockistDashboardPage({
 
   // Same source the Settings form uses, with the auth name as a fallback.
   const displayName = profile?.name || name;
+  const TierIcon = profile?.tierIcon ? getTierIcon(profile.tierIcon) : null;
+  
 
   return (
     <div className="flex flex-col gap-4 sm:gap-6">
@@ -89,11 +92,13 @@ export default async function StockistDashboardPage({
 
                 {profile && (
                   <p className="mt-3 inline-flex max-w-full items-center gap-2 rounded-full border border-aff-gold-400/40 bg-aff-green-950/60 px-3.5 py-1.5 font-sans text-[12px] font-medium text-aff-gold-300">
-                    <BadgePercent
-                      className="h-3.5 w-3.5 shrink-0"
-                      strokeWidth={1.8}
-                      aria-hidden="true"
-                    />
+                    {TierIcon && (
+                      <TierIcon
+                        className="h-3.5 w-3.5 shrink-0"
+                        strokeWidth={1.8}
+                        aria-hidden="true"
+                      />
+                    )}
                     <span className="truncate">{profile.tierName}</span>
                     <span
                       aria-hidden="true"

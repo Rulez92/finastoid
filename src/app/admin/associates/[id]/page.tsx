@@ -4,6 +4,7 @@ import {
   getStockistById,
   getStockistFieldSuggestions,
   listTierOptions,
+  listMasterOptions,
 } from "@/lib/admin/stockist-queries";
 import { StockistForm } from "@/components/admin/stockists/stockist-form";
 import { AssignedAffiliatesPanel } from "@/components/admin/stockists/assigned-affiliates-panel";
@@ -29,14 +30,19 @@ export default async function EditStockistPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const [stockist, { rates, currency }, suggestions, tiers] = await Promise.all([
+  const [stockist, { rates, currency }, suggestions] = await Promise.all([
     getStockistById(id),
     getCurrencyContext(),
     getStockistFieldSuggestions(),
-    listTierOptions(), // see note below
   ]);
 
   if (!stockist) notFound();
+
+  // Needs the associate first, so the current tier and master stay selectable.
+  const [tiers, masters] = await Promise.all([
+    listTierOptions(stockist.tierId),
+    listMasterOptions(stockist.masterId),
+  ]);
 
   return (
     <div className="mx-auto flex w-full max-w-[1100px] flex-col gap-6">
@@ -50,6 +56,7 @@ export default async function EditStockistPage({
             day: "numeric",
             month: "short",
             year: "numeric",
+            timeZone: "Asia/Jakarta",
           }).format(new Date(stockist.updatedAt))}
         </p>
       </header>
@@ -64,6 +71,7 @@ export default async function EditStockistPage({
         stockist={stockist}
         suggestions={suggestions}
         tiers={tiers}
+        masters={masters}
       />
     </div>
   );

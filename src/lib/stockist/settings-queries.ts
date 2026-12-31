@@ -19,6 +19,7 @@ export type StockistProfile = {
   region: string | null;
    status: string;
   tierName: string; // set by the admin, shown read-only
+  tierIcon: string | null;
   purchaseAmount: number;
   commissionPercent: number;
   avatarUrl: string | null; // short-lived signed link, null = no photo
@@ -47,6 +48,7 @@ type RawProfile = {
   region: string | null;
   status: string;
   tier_name: string;
+  tier_icon: string | null;
   purchase_amount: number | string | null;
   commission_percent: number | string | null;
   avatar_path: string | null;
@@ -121,6 +123,7 @@ export async function getMyStockistProfile(): Promise<StockistProfile | null> {
     region: row.region,
     status: row.status,
     tierName: row.tier_name,
+    tierIcon: row.tier_icon ?? null,
     purchaseAmount: num(row.purchase_amount),
     commissionPercent: num(row.commission_percent),
     avatarUrl: signedAvatar?.data?.signedUrl ?? null,

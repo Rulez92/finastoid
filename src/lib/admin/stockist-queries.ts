@@ -50,7 +50,8 @@ export type StockistListItem = {
   tierId: string;
   tierName: string;
   commissionPercent: number;
-  affiliateCount: number; // 0 until the Affiliates section exists
+    affiliateCount: number; // 0 until the Affiliates section exists
+  masterName: string | null;
   updatedAt: string;
   hasAccount: boolean;
 };
@@ -80,6 +81,7 @@ export type StockistDetail = {
   tierId: string;
   tierName: string;
   commissionPercent: number;
+  masterId: string | null;
   notes: string | null;
   // Populated once Affiliates/Orders exist; safe zeros/empty until then.
   assignedAffiliates: StockistAffiliateRow[];
@@ -114,7 +116,7 @@ export async function listStockists(params: {
   let query = supabase
     .from("stockists")
     .select(
-      "id, name, email, phone, country, region, status, tier_id, profile_id, updated_at, tier:associate_tiers ( name, commission_percent )",
+      "id, name, email, phone, country, region, status, tier_id, profile_id, updated_at, tier:associate_tiers ( name, commission_percent ), master:masters ( name )",
       {
         count: "exact",
       },
@@ -153,6 +155,9 @@ export async function listStockists(params: {
       tierName: pickTier(row.tier)?.name ?? "—",
       commissionPercent: num(pickTier(row.tier)?.commission_percent),
       affiliateCount: await countAffiliatesForStockist(row.id),
+      masterName:
+        (Array.isArray(row.master) ? row.master[0] : (row.master as { name?: string } | null))
+          ?.name ?? null,
       updatedAt: row.updated_at,
       hasAccount: row.profile_id != null,
     })),
@@ -190,7 +195,7 @@ export async function getStockistById(
   const { data, error } = await supabase
     .from("stockists")
     .select(
-      "id, name, email, phone, country, region, status, tier_id, profile_id, notes, created_at, updated_at, tier:associate_tiers ( name, commission_percent )",
+      "id, name, email, phone, country, region, status, tier_id, master_id, profile_id, notes, created_at, updated_at, tier:associate_tiers ( name, commission_percent )",
     )
     .eq("id", id)
      .neq("status", "deleted")
@@ -213,6 +218,7 @@ export async function getStockistById(
     region: data.region,
     status: data.status,
     tierId: data.tier_id,
+    masterId: data.master_id ?? null,
     tierName: pickTier(data.tier)?.name ?? "—",
     commissionPercent: num(pickTier(data.tier)?.commission_percent),
     notes: data.notes,
@@ -389,6 +395,7 @@ export async function listTierOptions(
 export type TierListItem = TierOption & {
   sortOrder: number;
   stockistCount: number;
+  iconKey: string;
   updatedAt: string;
 };
 
@@ -402,7 +409,7 @@ export async function listTiers(): Promise<TierListItem[]> {
     supabase
       .from("associate_tiers")
       .select(
-        "id, name, purchase_amount, commission_percent, status, sort_order, updated_at",
+        "id, name, purchase_amount, commission_percent, status, sort_order, updated_at, icon_key",
       )
       .order("sort_order")
       .order("created_at"),
@@ -428,5 +435,35 @@ export async function listTiers(): Promise<TierListItem[]> {
     sortOrder: t.sort_order,
     stockistCount: counts.get(t.id) ?? 0,
     updatedAt: t.updated_at,
+    iconKey: t.icon_key,
   }));
+}
+/* ------------------------------------------------------------------ */
+/* Masters (dropdown on the associate form)                             */
+/* ------------------------------------------------------------------ */
+
+export type MasterOption = { id: string; name: string; status: string };
+
+// Active masters, plus the associate's CURRENT master even if paused or
+// deleted, so the edit form never shows a raw id.
+export async function listMasterOptions(
+  currentMasterId?: string | null,
+): Promise<MasterOption[]> {
+  await requireRole("admin");
+  const supabase = await createClient();
+
+  let query = supabase.from("masters").select("id, name, status").order("name");
+
+  if (currentMasterId && UUID_RE.test(currentMasterId)) {
+    query = query.or(`status.eq.active,id.eq.${currentMasterId}`);
+  } else {
+    query = query.eq("status", "active");
+  }
+
+  const { data, error } = await query;
+  if (error) {
+    if (isMissingTableOrColumn(error)) return [];
+    throw new Error(`Failed to load masters: ${error.message}`);
+  }
+  return data ?? [];
 }

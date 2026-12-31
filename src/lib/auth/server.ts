@@ -73,6 +73,12 @@ export const getAuthContext = cache(async (): Promise<AuthContext | null> => {
 
   const role = claims.app_metadata?.role;
   if (!isRole(role)) return null;
+    const { data: profile } = await supabase
+    .from("profiles")
+    .select("status")
+    .eq("id", claims.sub)
+    .single();
+  if (!profile || profile.status !== "active") return null;
 
   return {
     user: { id: claims.sub, email: claims.email ?? null },

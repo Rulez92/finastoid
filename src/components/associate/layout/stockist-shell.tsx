@@ -194,6 +194,7 @@ export function StockistShell({
   avatarUrl,
   tierName,
   commissionPercent,
+  tierIcon,
   bankComplete,
   unreadAnnouncements = 0,
   children,
@@ -204,6 +205,7 @@ export function StockistShell({
   avatarUrl: string | null;
   tierName: string;
   commissionPercent: number;
+  tierIcon?: string | null;
   bankComplete: boolean;
   unreadAnnouncements?: number;
   children: React.ReactNode;
@@ -280,6 +282,7 @@ export function StockistShell({
           onToggleCollapse={() => setCollapsed((c) => !c)}
           tierName={tierName}
           commissionPercent={commissionPercent}
+          tierIcon={tierIcon}
           unreadAnnouncements={unreadAnnouncements}
         />
       </aside>
