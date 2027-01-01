@@ -1,6 +1,7 @@
 import {
   LayoutDashboard,
   Megaphone,
+  MessageCircle,
   Settings,
   Store,
   Wallet,
@@ -20,6 +21,7 @@ export const masterNav: MasterNavItem[] = [
   { label: "My Associates", href: "/master/my-associates", icon: Store },
   { label: "Earnings", href: "/master/earnings", icon: Wallet },
   { label: "Announcements", href: "/master/announcements", icon: Megaphone },
+  { label: "Support", href: "/master/support", icon: MessageCircle },
   { label: "Settings", href: "/master/settings", icon: Settings },
 ];
 

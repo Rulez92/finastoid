@@ -10,7 +10,8 @@ import { masterNav, isNavActive } from "./master-nav";
 
 export function MasterShell({
   name,
-  email,
+   email,
+  avatarUrl,
   tierName,
   tierIcon,
   joiningBonusUsd,
@@ -19,7 +20,8 @@ export function MasterShell({
   children,
 }: {
   name: string | null;
-  email: string;
+   email: string;
+  avatarUrl?: string | null;
   tierName: string;
   tierIcon?: string | null;
   joiningBonusUsd: number;
@@ -144,7 +146,16 @@ export function MasterShell({
                   aria-expanded={menuOpen}
                   className="flex h-10 w-10 shrink-0 cursor-pointer touch-manipulation items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-green-deep to-green font-sans text-[12px] font-semibold text-aff-cream-50 ring-2 ring-aff-gold-500/60 ring-offset-2 ring-offset-aff-ivory md:cursor-default"
                 >
-                  {initials}
+                                    {avatarUrl ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={avatarUrl}
+                      alt=""
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    initials
+                  )}
                 </button>
 
                 {menuOpen && (

@@ -47,7 +47,7 @@ export const adminNav: AdminNavItem[] = [
   // { label: "Announcements", href: "/admin/announcement", icon: Megaphone },
 ];
 export const adminQuickNav: AdminNavItem[] = [
-   { label: "Associates Requests", href: "/admin/requests", icon:UserPlus },
+   { label: "Associates Requests", href: "/admin/master-requests", icon:UserPlus },
     { label: "Affiliate Requests", href: "/admin/requests", icon:Users },
    { label: "Announcements", href: "/admin/announcement", icon: Megaphone },
     { label: "Shipping Rates", href: "/admin/shipping-rates", icon: Truck },

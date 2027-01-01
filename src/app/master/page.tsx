@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Gift, Percent } from "lucide-react";
-import { getMyMasterProfile } from "@/lib/master/profile-queries";
+import { getMyMasterProfile } from "@/lib/master/settings-queries";
 import { Reveal } from "@/components/affiliate/dashboard/reveal";
 import { ComingSoon } from "@/components/master/coming-soon";
 

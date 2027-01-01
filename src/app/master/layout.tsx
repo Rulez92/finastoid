@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { requireRole } from "@/lib/auth/server";
 import { signOutAction } from "@/lib/auth/actions";
-import { getMyMasterProfile } from "@/lib/master/profile-queries";
+import { getMyMasterProfile } from "@/lib/master/settings-queries";
 import { MasterShell } from "@/components/master/master-shell";
 
 export const metadata: Metadata = {
@@ -49,7 +49,8 @@ export default async function MasterLayout({
   return (
     <MasterShell
       name={profile.name || ctx.name}
-      email={profile.email || ctx.user.email || ""}
+            email={profile.email || ctx.user.email || ""}
+      avatarUrl={profile.avatarUrl}
       tierName={profile.tierName}
       tierIcon={profile.tierIcon}
       joiningBonusUsd={profile.joiningBonusUsd}
