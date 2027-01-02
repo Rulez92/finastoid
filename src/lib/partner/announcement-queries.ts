@@ -23,7 +23,7 @@ function isMissingTableOrColumn(error: { code?: string } | null): boolean {
 /* Types                                                                */
 /* ------------------------------------------------------------------ */
 
-export type PartnerRole = "affiliate" | "stockist";
+export type PartnerRole = "affiliate" | "stockist" | "master";
 
 export type PartnerFileView = {
   id: string;

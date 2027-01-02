@@ -201,9 +201,13 @@ export function PartnerAnnouncementForm({ open, editing, onClose }: Props) {
           >
             <Select
               options={[
+                               { value: "all", label: "Affiliates, associates and masters" },
                 { value: "both", label: "Affiliates and associates" },
+                { value: "affiliates_masters", label: "Affiliates and masters" },
+                { value: "stockists_masters", label: "Associates and masters" },
                 { value: "affiliates", label: "Affiliates only" },
                 { value: "stockists", label: "Associates only" },
+                { value: "masters", label: "Masters only" },
               ]}
             />
           </Form.Item>

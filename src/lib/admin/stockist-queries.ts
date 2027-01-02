@@ -230,30 +230,71 @@ export async function getStockistById(
     hasAccount: data.profile_id != null,
   };
 }
-
 async function getAssignedAffiliates(
   stockistId: string,
 ): Promise<StockistAffiliateRow[]> {
   const supabase = await createClient();
-  const { data, error } = await supabase
+
+  const { data: affiliates, error } = await supabase
     .from("affiliates")
-    // .select("id, status, profiles ( name )")
     .select("id, name, status")
     .eq("stockist_id", stockistId);
 
   if (error) {
     if (isMissingTableOrColumn(error)) return [];
-    return [];
+    throw new Error(`Failed to load affiliates: ${error.message}`);
+  }
+  if (!affiliates?.length) return [];
+
+  const { data: orders, error: ordersError } = await supabase
+    .from("orders")
+    .select("affiliate_id, total_base")
+    .in("affiliate_id", affiliates.map((a) => a.id))
+    .eq("payment_status", "paid")
+    .is("refunded_at", null);
+
+  if (ordersError) {
+    throw new Error(`Failed to load affiliate sales: ${ordersError.message}`);
   }
 
-  return (data ?? []).map((row) => ({
-    id: row.id,
-    name: row.name,
-    //   (row.profiles as { name?: string } | null)?.name ?? "Unnamed affiliate",
-    status: row.status,
-    sales: 0, // populated once Orders exists
+  const salesById = new Map<string, number>();
+  for (const o of orders ?? []) {
+    salesById.set(
+      o.affiliate_id,
+      (salesById.get(o.affiliate_id) ?? 0) + num(o.total_base),
+    );
+  }
+
+  return affiliates.map((a) => ({
+    id: a.id,
+    name: a.name,
+    status: a.status,
+    sales: salesById.get(a.id) ?? 0,
   }));
 }
+// async function getAssignedAffiliates(
+//   stockistId: string,
+// ): Promise<StockistAffiliateRow[]> {
+//   const supabase = await createClient();
+//   const { data, error } = await supabase
+//     .from("affiliates")
+//     // .select("id, status, profiles ( name )")
+//     .select("id, name, status")
+//     .eq("stockist_id", stockistId);
+
+//   if (error) {
+//     if (isMissingTableOrColumn(error)) return [];
+//     return [];
+//   }
+
+//   return (data ?? []).map((row) => ({
+//     id: row.id,
+//     name: row.name,
+//     //   (row.profiles as { name?: string } | null)?.name ?? "Unnamed affiliate",
+//     status: row.status,
+//     sales: 0, // populated once Orders exists
+//   }));
+// }
 
 /* ------------------------------------------------------------------ */
 /* Lookups used by the create/edit form                                 */

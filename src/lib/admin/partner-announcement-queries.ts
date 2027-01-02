@@ -18,7 +18,14 @@ function isMissingTableOrColumn(error: { code?: string } | null): boolean {
 /* Types                                                                */
 /* ------------------------------------------------------------------ */
 
-export type PartnerAudience = "affiliates" | "stockists" | "both";
+export type PartnerAudience =
+  | "affiliates"
+  | "stockists"
+  | "masters"
+  | "both"
+  | "affiliates_masters"
+  | "stockists_masters"
+  | "all";
 
 export type PartnerAnnouncementFile = {
   id: string;

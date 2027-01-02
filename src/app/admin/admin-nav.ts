@@ -54,7 +54,7 @@ export const adminQuickNav: AdminNavItem[] = [
    { label: "Order Codes", href: "/admin/order-codes", icon: Ticket },
    { label: "Orders", href: "/admin/orders", icon: ShoppingCart },
   { label: "Inventory", href: "/admin/inventory", icon: Boxes },
-  { label: "Masters Payouts", href: "/admin/masters-payouts", icon: HandCoins },
+  { label: "Masters Payouts", href: "/admin/master-payouts", icon: HandCoins },
   { label: "Associates Payouts", href: "/admin/associates-payouts", icon: Banknote },
   { label: "Affiliates Payouts", href: "/admin/payouts", icon: Wallet },
   

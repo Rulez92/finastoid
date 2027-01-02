@@ -51,10 +51,10 @@ export type StockistPromotionItem = {
 /* Stockist list                                                        */
 /* ------------------------------------------------------------------ */
 
-export async function listStockistPromotions(): Promise<
-  StockistPromotionItem[]
-> {
-  await requireRole("stockist");
+export async function listStockistPromotions(
+  role: "stockist" | "master" = "stockist",
+): Promise<StockistPromotionItem[]> {
+  await requireRole(role);
   const supabase = await createClient();
 
   // RLS already hides drafts and not-yet-started promotions. The filters

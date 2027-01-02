@@ -11,12 +11,12 @@ import { requireRole } from "@/lib/auth/server";
 import { createClient } from "@/lib/supabase/server";
 
 const idSchema = z.string().uuid();
-const roleSchema = z.enum(["affiliate", "stockist"]);
+const roleSchema = z.enum(["affiliate", "stockist", "master"]);
 
 export type ActionResult = { success: true } | { success: false; error: string };
 
 export async function markPartnerAnnouncementRead(
-  role: "affiliate" | "stockist",
+    role: "affiliate" | "stockist" | "master",
   announcementId: string,
 ): Promise<ActionResult> {
   const parsedRole = roleSchema.safeParse(role);
@@ -48,7 +48,7 @@ export async function markPartnerAnnouncementRead(
 const idsSchema = z.array(idSchema).min(1).max(100);
 
 export async function markPartnerAnnouncementsRead(
-  role: "affiliate" | "stockist",
+  role: "affiliate" | "stockist" | "master",
   announcementIds: string[],
 ): Promise<ActionResult> {
   const parsedRole = roleSchema.safeParse(role);
@@ -72,7 +72,8 @@ export async function markPartnerAnnouncementsRead(
   if (error) return { success: false, error: error.message };
 
   // Stockist pages live under /associate, not /stockist.
-  const base = parsedRole.data === "stockist" ? "/associate" : "/affiliate";
+  const base =
+    parsedRole.data === "stockist" ? "/associate" : `/${parsedRole.data}`;
   revalidatePath(base, "layout");
   return { success: true };
 }

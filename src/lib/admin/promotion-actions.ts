@@ -42,6 +42,7 @@ const promotionSchema = z
     rewardDetails: z.string().trim().max(1000),
     targetValue: z.number().positive("Must be more than 0").nullable(),
     targetUnit: z.enum(["units", "amount"]),
+    audience: z.enum(["stockists", "masters", "stockists_masters"]),
     terms: z.string().trim().max(5000),
     startsAt: z.string().datetime({ offset: true }).nullable(),
     endsAt: z.string().datetime({ offset: true }).nullable(),
@@ -73,6 +74,7 @@ export type ActionResult =
 function refresh() {
   revalidatePath("/admin/promotions");
   revalidatePath("/stockist/promotions");
+  revalidatePath("/master/promotions");
 }
 
 function toRow(d: PromotionInput) {
@@ -83,6 +85,7 @@ function toRow(d: PromotionInput) {
     reward_details: d.rewardDetails,
     target_value: d.targetValue,
     target_unit: d.targetUnit,
+    audience: d.audience,
     terms: d.terms,
     starts_at: d.startsAt,
     ends_at: d.endsAt,

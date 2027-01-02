@@ -74,8 +74,10 @@ function groupLabel(iso: string, now: number): string {
 
 export function StockistAnnouncementsList({
   items,
+  role = "stockist",
 }: {
   items: PartnerAnnouncementView[];
+  role?: "stockist" | "master";
 }) {
   const [filter, setFilter] = useState<Filter>("all");
   const [lightbox, setLightbox] = useState<LightboxState>(null);
@@ -128,11 +130,11 @@ export function StockistAnnouncementsList({
     pendingRef.current.clear();
 
     startTransition(async () => {
-      const result = await markPartnerAnnouncementsRead("stockist", ids);
+      const result = await markPartnerAnnouncementsRead(role, ids);
       // If saving failed, allow these cards to be tried again.
       if (!result.success) ids.forEach((id) => sentRef.current.delete(id));
     });
-  }, []);
+  }, [role]);
 
   const markRead = useCallback(
     (id: string) => {

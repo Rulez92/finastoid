@@ -36,9 +36,13 @@ import { PartnerAnnouncementForm } from "./partner-announcement-form";
 const DATE_FORMAT = "DD MMM YYYY, HH:mm";
 
 const AUDIENCE_LABEL: Record<PartnerAudience, string> = {
+   all: "Affiliates + Associates + Masters",
   both: "Affiliates + Associates",
+  affiliates_masters: "Affiliates + Masters",
+  stockists_masters: "Associates + Masters",
   affiliates: "Affiliates",
   stockists: "Associates",
+  masters: "Masters",
 };
 
 function getStatus(item: PartnerAnnouncementItem, now: number) {
@@ -91,7 +95,7 @@ export function PartnerAnnouncementTable({
     modal.confirm({
       title: "Delete this announcement?",
       content:
-        "It disappears for all affiliates and associates, and its files are removed. This cannot be undone.",
+        "It disappears for everyone it was sent to, and its files are removed. This cannot be undone.",
       okText: "Delete",
       okButtonProps: { danger: true },
       onOk: async () => {
@@ -220,7 +224,7 @@ export function PartnerAnnouncementTable({
           <h2 className="text-xl font-semibold">Partner announcements</h2>
           <p className="text-sm opacity-70">
             Messages and files shown in the Announcements section of your
-            affiliates and associates.
+            affiliates, associates and masters.
           </p>
         </div>
         <Button type="primary" icon={<PlusOutlined />} onClick={openCreate}>

@@ -32,6 +32,8 @@ export type PromotionOfferType =
 
 export type PromotionStatus = "draft" | "published" | "rewarded";
 
+export type PromotionAudience = "stockists" | "masters" | "stockists_masters";
+
 export type PromotionTargetUnit = "units" | "amount";
 
 export type PromotionItem = {
@@ -45,7 +47,8 @@ export type PromotionItem = {
   terms: string;
   bannerPath: string | null;
   bannerUrl: string | null; // short-lived signed URL, null if no banner
-  status: PromotionStatus;
+    status: PromotionStatus;
+  audience: PromotionAudience;
   startsAt: string | null;
   endsAt: string | null;
   createdAt: string;
@@ -62,7 +65,7 @@ export async function listPromotions(): Promise<PromotionItem[]> {
   const { data, error } = await supabase
     .from("promotions")
     .select(
-      "id, title, description, offer_type, reward_details, target_value, target_unit, terms, banner_path, status, starts_at, ends_at, created_at",
+      "id, title, description, offer_type, reward_details, target_value, target_unit, terms, banner_path, status, audience, starts_at, ends_at, created_at",
     )
     .order("created_at", { ascending: false });
 
@@ -100,7 +103,8 @@ export async function listPromotions(): Promise<PromotionItem[]> {
     terms: r.terms ?? "",
     bannerPath: r.banner_path,
     bannerUrl: r.banner_path ? (urlByPath.get(r.banner_path) ?? null) : null,
-    status: r.status as PromotionStatus,
+        status: r.status as PromotionStatus,
+    audience: r.audience as PromotionAudience,
     startsAt: r.starts_at,
     endsAt: r.ends_at,
     createdAt: r.created_at,

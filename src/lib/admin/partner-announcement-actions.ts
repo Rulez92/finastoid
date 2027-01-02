@@ -35,7 +35,15 @@ const announcementSchema = z
   .object({
     title: z.string().trim().min(1, "Title is required").max(150),
     body: z.string().trim().max(5000),
-    audience: z.enum(["affiliates", "stockists", "both"]),
+        audience: z.enum([
+      "affiliates",
+      "stockists",
+      "masters",
+      "both",
+      "affiliates_masters",
+      "stockists_masters",
+      "all",
+    ]),
     isActive: z.boolean(),
     startsAt: z.string().datetime({ offset: true }).nullable(),
     endsAt: z.string().datetime({ offset: true }).nullable(),
@@ -67,7 +75,8 @@ export type ActionResult =
 function refresh() {
   revalidatePath("/admin/announcement");
   revalidatePath("/affiliate/announcements");
-  revalidatePath("/stockist/announcements");
+    revalidatePath("/stockist/announcements");
+  revalidatePath("/master/announcements");
 }
 
 function toRow(d: PartnerAnnouncementInput) {

@@ -28,7 +28,8 @@ import {
 } from "@/lib/admin/promotion-actions";
 import type {
   PromotionItem,
-  PromotionOfferType,
+   PromotionOfferType,
+  PromotionAudience,
 } from "@/lib/admin/promotion-queries";
 import { PromotionForm } from "./promotion-form";
 
@@ -40,6 +41,12 @@ const OFFER_LABEL: Record<PromotionOfferType, string> = {
   bonus: "Bonus",
   discount: "Discount",
   other: "Other",
+};
+
+const AUDIENCE_LABEL: Record<PromotionAudience, string> = {
+  stockists_masters: "Associates + Masters",
+  stockists: "Associates",
+  masters: "Masters",
 };
 
 type Phase = "draft" | "scheduled" | "live" | "ended" | "rewarded";
@@ -113,7 +120,7 @@ export function PromotionTable({ items }: { items: PromotionItem[] }) {
     modal.confirm({
       title: "Delete this promotion?",
       content:
-        "It disappears for all associates and its banner is removed. This cannot be undone.",
+        "It disappears for everyone it was sent to and its banner is removed. This cannot be undone.",
       okText: "Delete",
       okButtonProps: { danger: true },
       onOk: async () => {
@@ -140,7 +147,7 @@ export function PromotionTable({ items }: { items: PromotionItem[] }) {
               item,
               "published",
               "Publish this promotion?",
-              "Associates will see it from its start date.",
+              "The selected audience will see it from its start date.",
               "Publish",
             )
           }
@@ -160,7 +167,7 @@ export function PromotionTable({ items }: { items: PromotionItem[] }) {
               item,
               "draft",
               "Unpublish this promotion?",
-              "It goes back to draft and associates stop seeing it.",
+              "It goes back to draft and the audience stops seeing it.",
               "Unpublish",
             )
           }
@@ -236,6 +243,13 @@ export function PromotionTable({ items }: { items: PromotionItem[] }) {
       width: 120,
       render: (t: PromotionOfferType) => <Tag>{OFFER_LABEL[t]}</Tag>,
     },
+       {
+      title: "Audience",
+      dataIndex: "audience",
+      key: "audience",
+      width: 170,
+      render: (a: PromotionAudience) => <Tag>{AUDIENCE_LABEL[a]}</Tag>,
+    },
     {
       title: "Status",
       key: "status",
@@ -308,7 +322,7 @@ export function PromotionTable({ items }: { items: PromotionItem[] }) {
         <div>
           <h2 className="text-xl font-semibold">Promotions</h2>
           <p className="text-sm opacity-70">
-            Offers and rewards shown to associates only.
+            Offers and rewards shown to associates and masters.
           </p>
         </div>
         <Button type="primary" icon={<PlusOutlined />} onClick={openCreate}>
@@ -321,7 +335,7 @@ export function PromotionTable({ items }: { items: PromotionItem[] }) {
         columns={columns}
         dataSource={items}
         pagination={{ pageSize: 10, hideOnSinglePage: true }}
-        scroll={{ x: 900 }}
+        scroll={{ x: 1070 }}
         locale={{ emptyText: "No promotions yet" }}
       />
 

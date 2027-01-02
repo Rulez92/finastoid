@@ -34,13 +34,15 @@ import {
 } from "@/lib/admin/promotion-actions";
 import type {
   PromotionItem,
-  PromotionOfferType,
+   PromotionOfferType,
   PromotionTargetUnit,
+  PromotionAudience,
 } from "@/lib/admin/promotion-queries";
 
 type FormValues = {
   title: string;
-  offerType: PromotionOfferType;
+    offerType: PromotionOfferType;
+  audience: PromotionAudience;
   description: string;
   rewardDetails: string;
   targetValue: number | null;
@@ -78,7 +80,8 @@ export function PromotionForm({ open, editing, onClose }: Props) {
   const initialValues: FormValues = editing
     ? {
         title: editing.title,
-        offerType: editing.offerType,
+                offerType: editing.offerType,
+        audience: editing.audience,
         description: editing.description,
         rewardDetails: editing.rewardDetails,
         targetValue: editing.targetValue,
@@ -89,7 +92,8 @@ export function PromotionForm({ open, editing, onClose }: Props) {
       }
     : {
         title: "",
-        offerType: "free_tour",
+                offerType: "free_tour",
+        audience: "stockists",
         description: "",
         rewardDetails: "",
         targetValue: null,
@@ -114,7 +118,8 @@ export function PromotionForm({ open, editing, onClose }: Props) {
   function handleFinish(values: FormValues) {
     const payload: PromotionInput = {
       title: values.title,
-      offerType: values.offerType,
+            offerType: values.offerType,
+      audience: values.audience,
       description: values.description ?? "",
       rewardDetails: values.rewardDetails ?? "",
       targetValue: values.targetValue ?? null,
@@ -219,6 +224,20 @@ export function PromotionForm({ open, editing, onClose }: Props) {
                 { value: "bonus", label: "Bonus" },
                 { value: "discount", label: "Discount" },
                 { value: "other", label: "Other" },
+              ]}
+            />
+          </Form.Item>
+
+                    <Form.Item
+            name="audience"
+            label="Send to"
+            rules={[{ required: true }]}
+          >
+            <Select
+              options={[
+                { value: "stockists_masters", label: "Associates and masters" },
+                { value: "stockists", label: "Associates only" },
+                { value: "masters", label: "Masters only" },
               ]}
             />
           </Form.Item>

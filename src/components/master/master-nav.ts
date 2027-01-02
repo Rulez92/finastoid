@@ -1,4 +1,5 @@
 import {
+  Gift,
   LayoutDashboard,
   Megaphone,
   MessageCircle,
@@ -19,8 +20,10 @@ export type MasterNavItem = {
 export const masterNav: MasterNavItem[] = [
   { label: "Dashboard", href: "/master", icon: LayoutDashboard },
   { label: "My Associates", href: "/master/my-associates", icon: Store },
-  { label: "Earnings", href: "/master/earnings", icon: Wallet },
+  { label: "Payout Requests", href: "/master/payouts", icon: Wallet },
   { label: "Announcements", href: "/master/announcements", icon: Megaphone },
+  //  { label: "Payouts Requests", href: "//payouts", icon: Wallet },
+  { label: "Promotions", href: "/master/promotions", icon: Gift },
   { label: "Support", href: "/master/support", icon: MessageCircle },
   { label: "Settings", href: "/master/settings", icon: Settings },
 ];
